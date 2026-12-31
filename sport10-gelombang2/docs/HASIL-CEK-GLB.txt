@@ -1,0 +1,30 @@
+toro_sto.glb
+  tris 189719 | PxLxT 4.65 x 2.02 x 1.27 m | alas y=0.000
+  node roda hilang: tidak ada | posisi/ukuran roda: OK | material hilang: tidak ada | LOLOS
+stuttgart_amg_one.glb
+  tris 204421 | PxLxT 4.85 x 2.01 x 1.33 m | alas y=0.000
+  node roda hilang: tidak ada | posisi/ukuran roda: OK | material hilang: tidak ada | LOLOS
+albion_valkyrie.glb
+  tris 191117 | PxLxT 4.55 x 1.97 x 1.09 m | alas y=0.000
+  node roda hilang: tidak ada | posisi/ukuran roda: OK | material hilang: tidak ada | LOLOS
+arjuna_jesko.glb
+  tris 186537 | PxLxT 4.72 x 2.10 x 1.30 m | alas y=0.000
+  node roda hilang: tidak ada | posisi/ukuran roda: OK | material hilang: tidak ada | LOLOS
+veloce_huayra.glb
+  tris 203588 | PxLxT 4.71 x 2.11 x 1.18 m | alas y=0.000
+  node roda hilang: tidak ada | posisi/ukuran roda: OK | material hilang: tidak ada | LOLOS
+toro_sto_mobile.glb
+  tris 48493 | PxLxT 4.65 x 2.02 x 1.27 m | alas y=0.000
+  node roda hilang: tidak ada | posisi/ukuran roda: OK | material hilang: tidak ada | LOLOS
+stuttgart_amg_one_mobile.glb
+  tris 48496 | PxLxT 4.85 x 2.01 x 1.33 m | alas y=-0.000
+  node roda hilang: tidak ada | posisi/ukuran roda: OK | material hilang: tidak ada | LOLOS
+albion_valkyrie_mobile.glb
+  tris 48498 | PxLxT 4.55 x 1.97 x 1.09 m | alas y=0.000
+  node roda hilang: tidak ada | posisi/ukuran roda: OK | material hilang: tidak ada | LOLOS
+arjuna_jesko_mobile.glb
+  tris 48494 | PxLxT 4.72 x 2.10 x 1.30 m | alas y=0.000
+  node roda hilang: tidak ada | posisi/ukuran roda: OK | material hilang: tidak ada | LOLOS
+veloce_huayra_mobile.glb
+  tris 48497 | PxLxT 4.71 x 2.11 x 1.18 m | alas y=-0.000
+  node roda hilang: tidak ada | posisi/ukuran roda: OK | material hilang: tidak ada | LOLOS
