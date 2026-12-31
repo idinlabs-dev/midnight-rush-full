@@ -1,0 +1,4103 @@
+{
+ "meta": {
+  "arena": "Cikampek ke Purwakarta",
+  "sumber": "OpenStreetMap ODbL (c) OpenStreetMap contributors + Pasar/Fly Over Cikampek Google Maps",
+  "titik_asal": [
+   -6.413,
+   107.447
+  ],
+  "satuan": "meter, x=timur, z=selatan (positif ke Purwakarta), asal Cikampek -6.413,107.447",
+  "total_objek": 267,
+  "total_tri": 10916,
+  "total_byte_glb": 318124,
+  "chunks": [
+   {
+    "file": "objek-chunk1.glb",
+    "objek": 36,
+    "tri": 1548,
+    "byte": 45248,
+    "z_range": [
+     -7928,
+     -3234
+    ]
+   },
+   {
+    "file": "objek-chunk2.glb",
+    "objek": 68,
+    "tri": 2728,
+    "byte": 78892,
+    "z_range": [
+     -3234,
+     1460
+    ]
+   },
+   {
+    "file": "objek-chunk3.glb",
+    "objek": 20,
+    "tri": 884,
+    "byte": 26184,
+    "z_range": [
+     1460,
+     6153
+    ]
+   },
+   {
+    "file": "objek-chunk4.glb",
+    "objek": 29,
+    "tri": 1152,
+    "byte": 34108,
+    "z_range": [
+     6153,
+     10847
+    ]
+   },
+   {
+    "file": "objek-chunk5.glb",
+    "objek": 81,
+    "tri": 3216,
+    "byte": 92960,
+    "z_range": [
+     10847,
+     15540
+    ]
+   },
+   {
+    "file": "objek-chunk6.glb",
+    "objek": 33,
+    "tri": 1388,
+    "byte": 40732,
+    "z_range": [
+     15540,
+     20234
+    ]
+   }
+  ]
+ },
+ "kategori": {
+  "village": 114,
+  "station": 6,
+  "place_of_worship": 67,
+  "bus_station": 1,
+  "locality": 1,
+  "fuel": 13,
+  "city": 1,
+  "museum": 2,
+  "department_store": 1,
+  "school": 33,
+  "marketplace": 4,
+  "university": 1,
+  "supermarket": 3,
+  "hospital": 13,
+  "tollgate": 2,
+  "town": 3,
+  "flyover": 1,
+  "hotel": 1
+ },
+ "objek": [
+  {
+   "name": "Ciherang",
+   "kind": "village",
+   "lat": -6.596046,
+   "lon": 107.455106,
+   "x": 896.7,
+   "z": 20233.9,
+   "osm_id": 1308666691,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Situ",
+   "kind": "village",
+   "lat": -6.595029,
+   "lon": 107.471308,
+   "x": 2689.0,
+   "z": 20121.5,
+   "osm_id": 1308656347,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Cidahu",
+   "kind": "village",
+   "lat": -6.591197,
+   "lon": 107.455322,
+   "x": 920.6,
+   "z": 19697.9,
+   "osm_id": 1308661184,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Parakanlima",
+   "kind": "village",
+   "lat": -6.590548,
+   "lon": 107.44387,
+   "x": -346.3,
+   "z": 19626.2,
+   "osm_id": 1308675194,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Tajursindang",
+   "kind": "village",
+   "lat": -6.587597,
+   "lon": 107.385036,
+   "x": -6854.7,
+   "z": 19300.0,
+   "osm_id": 1308722435,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Pasawahan",
+   "kind": "village",
+   "lat": -6.586474,
+   "lon": 107.467457,
+   "x": 2263.0,
+   "z": 19175.8,
+   "osm_id": 1308683949,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Sindanglaya",
+   "kind": "village",
+   "lat": -6.5846,
+   "lon": 107.373054,
+   "x": -8180.2,
+   "z": 18968.7,
+   "osm_id": 1308670435,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Cisalada",
+   "kind": "village",
+   "lat": -6.583589,
+   "lon": 107.441782,
+   "x": -577.2,
+   "z": 18856.9,
+   "osm_id": 1308659962,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Cijantung",
+   "kind": "village",
+   "lat": -6.582948,
+   "lon": 107.429135,
+   "x": -1976.3,
+   "z": 18786.1,
+   "osm_id": 1308713798,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Kertajaya",
+   "kind": "village",
+   "lat": -6.575553,
+   "lon": 107.461424,
+   "x": 1595.6,
+   "z": 17968.6,
+   "osm_id": 1308640374,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Gurudug",
+   "kind": "village",
+   "lat": -6.574821,
+   "lon": 107.519105,
+   "x": 7976.5,
+   "z": 17887.7,
+   "osm_id": 1308711629,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Ciganea",
+   "kind": "station",
+   "lat": -6.573442,
+   "lon": 107.430761,
+   "x": -1796.4,
+   "z": 17735.3,
+   "osm_id": 7835804491,
+   "chunk": 5,
+   "tri": 44,
+   "ukuran_m": [
+    40.0,
+    8.0
+   ]
+  },
+  {
+   "name": "Lebakanyar",
+   "kind": "village",
+   "lat": -6.571827,
+   "lon": 107.46241,
+   "x": 1704.7,
+   "z": 17556.7,
+   "osm_id": 1308687450,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Masjid",
+   "kind": "place_of_worship",
+   "lat": -6.57083,
+   "lon": 107.374704,
+   "x": -7997.6,
+   "z": 17446.5,
+   "osm_id": 1214989761,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Mekargalih",
+   "kind": "village",
+   "lat": -6.57026,
+   "lon": 107.431979,
+   "x": -1661.7,
+   "z": 17383.5,
+   "osm_id": 1308651932,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Wanawali",
+   "kind": "village",
+   "lat": -6.569409,
+   "lon": 107.53182,
+   "x": 9383.1,
+   "z": 17289.5,
+   "osm_id": 1308673562,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Masjid",
+   "kind": "place_of_worship",
+   "lat": -6.566775,
+   "lon": 107.373574,
+   "x": -8122.6,
+   "z": 16998.3,
+   "osm_id": 768063252,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Cibinong",
+   "kind": "village",
+   "lat": -6.565689,
+   "lon": 107.407899,
+   "x": -4325.5,
+   "z": 16878.2,
+   "osm_id": 1308687085,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Terminal Pasar Rebo Simpang",
+   "kind": "bus_station",
+   "lat": -6.565598,
+   "lon": 107.451809,
+   "x": 532.0,
+   "z": 16868.2,
+   "osm_id": 12096831518,
+   "chunk": 5,
+   "tri": 48,
+   "ukuran_m": [
+    30.0,
+    4.3
+   ]
+  },
+  {
+   "name": "Cihuni",
+   "kind": "village",
+   "lat": -6.564918,
+   "lon": 107.463648,
+   "x": 1841.7,
+   "z": 16793.0,
+   "osm_id": 12418875860,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Pasar Rebo",
+   "kind": "locality",
+   "lat": -6.564699,
+   "lon": 107.4558,
+   "x": 973.5,
+   "z": 16768.8,
+   "osm_id": 1308641741,
+   "chunk": 5,
+   "tri": 20,
+   "ukuran_m": [
+    7.0,
+    4.8
+   ]
+  },
+  {
+   "name": "Masjid Quratulain",
+   "kind": "place_of_worship",
+   "lat": -6.564099,
+   "lon": 107.450193,
+   "x": 353.2,
+   "z": 16702.5,
+   "osm_id": 14179682574,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Nageri Kidul",
+   "kind": "village",
+   "lat": -6.562381,
+   "lon": 107.448263,
+   "x": 139.7,
+   "z": 16512.6,
+   "osm_id": 12418875859,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Pertamina",
+   "kind": "fuel",
+   "lat": -6.561227,
+   "lon": 107.436438,
+   "x": -1168.4,
+   "z": 16385.0,
+   "osm_id": 6722627351,
+   "chunk": 5,
+   "tri": 84,
+   "ukuran_m": [
+    22.0,
+    4.9
+   ]
+  },
+  {
+   "name": "Bunder",
+   "kind": "village",
+   "lat": -6.560804,
+   "lon": 107.43011,
+   "x": -1868.4,
+   "z": 16338.3,
+   "osm_id": 12418875861,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Sindangkasih",
+   "kind": "village",
+   "lat": -6.560569,
+   "lon": 107.442169,
+   "x": -534.4,
+   "z": 16312.3,
+   "osm_id": 12418875858,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Cipaisan",
+   "kind": "village",
+   "lat": -6.558224,
+   "lon": 107.436461,
+   "x": -1165.9,
+   "z": 16053.1,
+   "osm_id": 12418875857,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "SPBU Pertamina Bunder",
+   "kind": "fuel",
+   "lat": -6.556348,
+   "lon": 107.429745,
+   "x": -1908.8,
+   "z": 15845.7,
+   "osm_id": 13118832901,
+   "chunk": 5,
+   "tri": 84,
+   "ukuran_m": [
+    22.0,
+    4.9
+   ]
+  },
+  {
+   "name": "Warungkadu",
+   "kind": "village",
+   "lat": -6.555889,
+   "lon": 107.465817,
+   "x": 2081.6,
+   "z": 15795.0,
+   "osm_id": 1308683280,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Masjid Agung Purwakarta",
+   "kind": "place_of_worship",
+   "lat": -6.555679,
+   "lon": 107.441022,
+   "x": -661.3,
+   "z": 15771.7,
+   "osm_id": 239260264,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Purwakarta",
+   "kind": "city",
+   "lat": -6.555669,
+   "lon": 107.442127,
+   "x": -539.1,
+   "z": 15770.6,
+   "osm_id": 3307637471,
+   "chunk": 5,
+   "tri": 48,
+   "ukuran_m": [
+    50.0,
+    32.0
+   ]
+  },
+  {
+   "name": "Masjid Agung Purwakarta",
+   "kind": "place_of_worship",
+   "lat": -6.555658,
+   "lon": 107.440991,
+   "x": -664.7,
+   "z": 15769.4,
+   "osm_id": 9463305424,
+   "chunk": 5,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Bale Panyawangan Diorama Nusantara",
+   "kind": "museum",
+   "lat": -6.554252,
+   "lon": 107.446162,
+   "x": -92.7,
+   "z": 15614.0,
+   "osm_id": 13656981655,
+   "chunk": 5,
+   "tri": 20,
+   "ukuran_m": [
+    22.0,
+    11.0
+   ]
+  },
+  {
+   "name": "Purwakarta",
+   "kind": "station",
+   "lat": -6.55278,
+   "lon": 107.446532,
+   "x": -51.8,
+   "z": 15451.3,
+   "osm_id": 6483392223,
+   "chunk": 4,
+   "tri": 44,
+   "ukuran_m": [
+    40.0,
+    8.0
+   ]
+  },
+  {
+   "name": "Selaawi",
+   "kind": "village",
+   "lat": -6.552735,
+   "lon": 107.475043,
+   "x": 3102.2,
+   "z": 15446.3,
+   "osm_id": 1308638684,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Musala Stasiun Purwakarta",
+   "kind": "place_of_worship",
+   "lat": -6.552469,
+   "lon": 107.446271,
+   "x": -80.6,
+   "z": 15416.9,
+   "osm_id": 12946476909,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Bale Indung Rahayu",
+   "kind": "museum",
+   "lat": -6.55217,
+   "lon": 107.443462,
+   "x": -391.4,
+   "z": 15383.9,
+   "osm_id": 12672818533,
+   "chunk": 4,
+   "tri": 20,
+   "ukuran_m": [
+    22.0,
+    11.0
+   ]
+  },
+  {
+   "name": "Sukamanah",
+   "kind": "village",
+   "lat": -6.551245,
+   "lon": 107.51573,
+   "x": 7603.1,
+   "z": 15281.6,
+   "osm_id": 1308669867,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Nageri Tengah",
+   "kind": "village",
+   "lat": -6.551169,
+   "lon": 107.442319,
+   "x": -517.8,
+   "z": 15273.2,
+   "osm_id": 12418875856,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "YOGYA Toserba",
+   "kind": "department_store",
+   "lat": -6.55048,
+   "lon": 107.443264,
+   "x": -413.3,
+   "z": 15197.0,
+   "osm_id": 6709386377,
+   "chunk": 4,
+   "tri": 24,
+   "ukuran_m": [
+    26.0,
+    15.0
+   ]
+  },
+  {
+   "name": "Ponpes al-Islam",
+   "kind": "school",
+   "lat": -6.550134,
+   "lon": 107.437741,
+   "x": -1024.3,
+   "z": 15158.8,
+   "osm_id": 6709386151,
+   "chunk": 4,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Masjid al-Qohhar",
+   "kind": "place_of_worship",
+   "lat": -6.549644,
+   "lon": 107.439395,
+   "x": -841.3,
+   "z": 15104.6,
+   "osm_id": 6709386152,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Uswatun Hasanah Purwakarta",
+   "kind": "school",
+   "lat": -6.54875,
+   "lon": 107.43647,
+   "x": -1164.9,
+   "z": 15005.8,
+   "osm_id": 713597766,
+   "chunk": 4,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Masjid Cordoba Uswatun Hasanah",
+   "kind": "place_of_worship",
+   "lat": -6.548536,
+   "lon": 107.436492,
+   "x": -1162.4,
+   "z": 14982.1,
+   "osm_id": 6709386367,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Masjid al-Kautsar",
+   "kind": "place_of_worship",
+   "lat": -6.548018,
+   "lon": 107.442012,
+   "x": -551.8,
+   "z": 14924.9,
+   "osm_id": 6709395396,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "SMP Negeri 3 Purwakarta",
+   "kind": "school",
+   "lat": -6.547616,
+   "lon": 107.442924,
+   "x": -450.9,
+   "z": 14880.5,
+   "osm_id": 6709386374,
+   "chunk": 4,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "SMK Purnawarman Purwakarta",
+   "kind": "school",
+   "lat": -6.547603,
+   "lon": 107.440228,
+   "x": -749.1,
+   "z": 14879.0,
+   "osm_id": 6709386376,
+   "chunk": 4,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "SMK 2 Purwakarta",
+   "kind": "school",
+   "lat": -6.547493,
+   "lon": 107.442315,
+   "x": -518.3,
+   "z": 14866.9,
+   "osm_id": 6709386373,
+   "chunk": 4,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "SMP Negeri 4 Purwakarta",
+   "kind": "school",
+   "lat": -6.546521,
+   "lon": 107.441315,
+   "x": -628.9,
+   "z": 14759.4,
+   "osm_id": 6709386375,
+   "chunk": 4,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Masjid al-Islah",
+   "kind": "place_of_worship",
+   "lat": -6.545218,
+   "lon": 107.441098,
+   "x": -652.9,
+   "z": 14615.4,
+   "osm_id": 6709388556,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Masjid",
+   "kind": "place_of_worship",
+   "lat": -6.54391,
+   "lon": 107.393544,
+   "x": -5913.5,
+   "z": 14470.8,
+   "osm_id": 623885294,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Masjid al-Barokah",
+   "kind": "place_of_worship",
+   "lat": -6.543147,
+   "lon": 107.444921,
+   "x": -230.0,
+   "z": 14386.4,
+   "osm_id": 6722627355,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Citalang",
+   "kind": "village",
+   "lat": -6.543068,
+   "lon": 107.465064,
+   "x": 1998.3,
+   "z": 14377.7,
+   "osm_id": 12418880253,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "SMA Negeri 3 Purwakarta",
+   "kind": "school",
+   "lat": -6.542328,
+   "lon": 107.439133,
+   "x": -870.3,
+   "z": 14295.9,
+   "osm_id": 6709388555,
+   "chunk": 4,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Tegalmuncul",
+   "kind": "village",
+   "lat": -6.542258,
+   "lon": 107.450087,
+   "x": 341.5,
+   "z": 14288.2,
+   "osm_id": 12418880254,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Pasar Senen",
+   "kind": "marketplace",
+   "lat": -6.541708,
+   "lon": 107.437592,
+   "x": -1040.7,
+   "z": 14227.4,
+   "osm_id": 713601377,
+   "chunk": 4,
+   "tri": 56,
+   "ukuran_m": [
+    32.0,
+    8.0
+   ]
+  },
+  {
+   "name": "Masjid al-Furqon Purwakarta",
+   "kind": "place_of_worship",
+   "lat": -6.540438,
+   "lon": 107.444272,
+   "x": -301.8,
+   "z": 14087.0,
+   "osm_id": 6709386158,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Negarikaler",
+   "kind": "village",
+   "lat": -6.54036,
+   "lon": 107.446032,
+   "x": -107.1,
+   "z": 14078.4,
+   "osm_id": 12418880255,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "UPI Kampus Daerah Purwakarta",
+   "kind": "university",
+   "lat": -6.539543,
+   "lon": 107.444449,
+   "x": -282.2,
+   "z": 13988.1,
+   "osm_id": 6709386157,
+   "chunk": 4,
+   "tri": 32,
+   "ukuran_m": [
+    32.0,
+    16.0
+   ]
+  },
+  {
+   "name": "GIANT Purwakarta",
+   "kind": "supermarket",
+   "lat": -6.539527,
+   "lon": 107.443151,
+   "x": -425.8,
+   "z": 13986.3,
+   "osm_id": 6709386159,
+   "chunk": 4,
+   "tri": 24,
+   "ukuran_m": [
+    24.0,
+    9.0
+   ]
+  },
+  {
+   "name": "RSUD Bayu Asih Purwakarta",
+   "kind": "hospital",
+   "lat": -6.538509,
+   "lon": 107.443159,
+   "x": -424.9,
+   "z": 13873.8,
+   "osm_id": 715273131,
+   "chunk": 4,
+   "tri": 36,
+   "ukuran_m": [
+    20.0,
+    14.0
+   ]
+  },
+  {
+   "name": "Masjid Jami' al-Aziz",
+   "kind": "place_of_worship",
+   "lat": -6.538391,
+   "lon": 107.441344,
+   "x": -625.7,
+   "z": 13860.7,
+   "osm_id": 6709386160,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Cirende",
+   "kind": "village",
+   "lat": -6.538369,
+   "lon": 107.493315,
+   "x": 5123.5,
+   "z": 13858.3,
+   "osm_id": 1308686817,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "RSUD Bayu Asih Purwakarta",
+   "kind": "hospital",
+   "lat": -6.538136,
+   "lon": 107.443213,
+   "x": -418.9,
+   "z": 13832.5,
+   "osm_id": 6722627346,
+   "chunk": 4,
+   "tri": 36,
+   "ukuran_m": [
+    20.0,
+    14.0
+   ]
+  },
+  {
+   "name": "Purwamekar",
+   "kind": "village",
+   "lat": -6.538122,
+   "lon": 107.43938,
+   "x": -843.0,
+   "z": 13831.0,
+   "osm_id": 12418880256,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Mushola",
+   "kind": "place_of_worship",
+   "lat": -6.537254,
+   "lon": 107.391647,
+   "x": -6123.3,
+   "z": 13735.0,
+   "osm_id": 1211774998,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "MTs Negeri 1 Purwakarta",
+   "kind": "school",
+   "lat": -6.5367,
+   "lon": 107.437397,
+   "x": -1062.3,
+   "z": 13673.8,
+   "osm_id": 6709386164,
+   "chunk": 4,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "SMP Negeri 7 Purwakarta",
+   "kind": "school",
+   "lat": -6.536377,
+   "lon": 107.444206,
+   "x": -309.1,
+   "z": 13638.1,
+   "osm_id": 6722627347,
+   "chunk": 4,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "SD Plus Qurrota A'yun",
+   "kind": "school",
+   "lat": -6.535963,
+   "lon": 107.437497,
+   "x": -1051.3,
+   "z": 13592.3,
+   "osm_id": 6709386165,
+   "chunk": 4,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Masjid Jami' al-Hidayah",
+   "kind": "place_of_worship",
+   "lat": -6.5358,
+   "lon": 107.441253,
+   "x": -635.8,
+   "z": 13574.3,
+   "osm_id": 6709386161,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Mushola",
+   "kind": "place_of_worship",
+   "lat": -6.535746,
+   "lon": 107.391342,
+   "x": -6157.1,
+   "z": 13568.3,
+   "osm_id": 1211775006,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Pertamina",
+   "kind": "fuel",
+   "lat": -6.534293,
+   "lon": 107.444897,
+   "x": -232.6,
+   "z": 13407.7,
+   "osm_id": 6722627349,
+   "chunk": 4,
+   "tri": 84,
+   "ukuran_m": [
+    22.0,
+    4.9
+   ]
+  },
+  {
+   "name": "Masjid Hayatul Hasanah",
+   "kind": "place_of_worship",
+   "lat": -6.534107,
+   "lon": 107.441239,
+   "x": -637.3,
+   "z": 13387.2,
+   "osm_id": 6709386162,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Masjid Jami' Baiturrohmah",
+   "kind": "place_of_worship",
+   "lat": -6.533867,
+   "lon": 107.437224,
+   "x": -1081.5,
+   "z": 13360.6,
+   "osm_id": 6709386163,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Ciledong",
+   "kind": "village",
+   "lat": -6.533794,
+   "lon": 107.418158,
+   "x": -3190.6,
+   "z": 13352.6,
+   "osm_id": 12418875854,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Mushola",
+   "kind": "place_of_worship",
+   "lat": -6.53372,
+   "lon": 107.392491,
+   "x": -6030.0,
+   "z": 13344.4,
+   "osm_id": 1211775024,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Mushola",
+   "kind": "place_of_worship",
+   "lat": -6.532955,
+   "lon": 107.405943,
+   "x": -4541.9,
+   "z": 13259.8,
+   "osm_id": 1211772534,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Masjid Jamie Al-Falah",
+   "kind": "place_of_worship",
+   "lat": -6.531982,
+   "lon": 107.417777,
+   "x": -3232.7,
+   "z": 13152.3,
+   "osm_id": 7670828870,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "RS Karina Medika Purwakarta",
+   "kind": "hospital",
+   "lat": -6.531767,
+   "lon": 107.439445,
+   "x": -835.8,
+   "z": 13128.5,
+   "osm_id": 12588961655,
+   "chunk": 4,
+   "tri": 36,
+   "ukuran_m": [
+    20.0,
+    14.0
+   ]
+  },
+  {
+   "name": "Klinik Utama Shanaya Purwakarta",
+   "kind": "hospital",
+   "lat": -6.531254,
+   "lon": 107.436674,
+   "x": -1142.3,
+   "z": 13071.8,
+   "osm_id": 12588996735,
+   "chunk": 4,
+   "tri": 36,
+   "ukuran_m": [
+    20.0,
+    14.0
+   ]
+  },
+  {
+   "name": "SDN 1 Jatiluhur",
+   "kind": "school",
+   "lat": -6.53054,
+   "lon": 107.416138,
+   "x": -3414.1,
+   "z": 12992.9,
+   "osm_id": 7670828871,
+   "chunk": 4,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Masjid",
+   "kind": "place_of_worship",
+   "lat": -6.530448,
+   "lon": 107.401147,
+   "x": -5072.4,
+   "z": 12982.7,
+   "osm_id": 1211772612,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Masjid",
+   "kind": "place_of_worship",
+   "lat": -6.530361,
+   "lon": 107.395354,
+   "x": -5713.3,
+   "z": 12973.1,
+   "osm_id": 1216402290,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Munculjaya",
+   "kind": "village",
+   "lat": -6.530149,
+   "lon": 107.455258,
+   "x": 913.5,
+   "z": 12949.7,
+   "osm_id": 12418880252,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Pertamina",
+   "kind": "fuel",
+   "lat": -6.529746,
+   "lon": 107.446876,
+   "x": -13.7,
+   "z": 12905.1,
+   "osm_id": 6722627348,
+   "chunk": 4,
+   "tri": 84,
+   "ukuran_m": [
+    22.0,
+    4.9
+   ]
+  },
+  {
+   "name": "Gerbang Tol Jatiluhur (titik motorway terdekat Purwakarta)",
+   "kind": "tollgate",
+   "lat": -6.52964,
+   "lon": 107.4325,
+   "x": -1604.0,
+   "z": 12893.4,
+   "osm_id": null,
+   "chunk": 4,
+   "tri": 48,
+   "ukuran_m": [
+    36.0,
+    7.6
+   ]
+  },
+  {
+   "name": "Ciwareng",
+   "kind": "village",
+   "lat": -6.529005,
+   "lon": 107.439796,
+   "x": -796.9,
+   "z": 12823.2,
+   "osm_id": 1308669455,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Pertamina",
+   "kind": "fuel",
+   "lat": -6.528381,
+   "lon": 107.435474,
+   "x": -1275.0,
+   "z": 12754.2,
+   "osm_id": 6722627350,
+   "chunk": 4,
+   "tri": 84,
+   "ukuran_m": [
+    22.0,
+    4.9
+   ]
+  },
+  {
+   "name": "SDN 2 Jatiluhur",
+   "kind": "school",
+   "lat": -6.528238,
+   "lon": 107.421515,
+   "x": -2819.2,
+   "z": 12738.4,
+   "osm_id": 7688741485,
+   "chunk": 4,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Jatiluhur",
+   "kind": "village",
+   "lat": -6.527441,
+   "lon": 107.415798,
+   "x": -3451.7,
+   "z": 12650.3,
+   "osm_id": 12418875855,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Masjid",
+   "kind": "place_of_worship",
+   "lat": -6.524828,
+   "lon": 107.398141,
+   "x": -5404.9,
+   "z": 12361.5,
+   "osm_id": 1211757204,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "UPTD Puskesmas Maracang",
+   "kind": "hospital",
+   "lat": -6.52406,
+   "lon": 107.435343,
+   "x": -1289.5,
+   "z": 12276.6,
+   "osm_id": 12588957685,
+   "chunk": 4,
+   "tri": 36,
+   "ukuran_m": [
+    20.0,
+    14.0
+   ]
+  },
+  {
+   "name": "Ciseureuh",
+   "kind": "village",
+   "lat": -6.522346,
+   "lon": 107.448671,
+   "x": 184.9,
+   "z": 12087.1,
+   "osm_id": 12418880251,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Maracang",
+   "kind": "village",
+   "lat": -6.521527,
+   "lon": 107.433713,
+   "x": -1469.9,
+   "z": 11996.6,
+   "osm_id": 1308658859,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Mushola",
+   "kind": "place_of_worship",
+   "lat": -6.52053,
+   "lon": 107.379919,
+   "x": -7420.7,
+   "z": 11886.4,
+   "osm_id": 1214986723,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Klinik Annisa",
+   "kind": "hospital",
+   "lat": -6.519791,
+   "lon": 107.43242,
+   "x": -1612.9,
+   "z": 11804.7,
+   "osm_id": 12588961654,
+   "chunk": 4,
+   "tri": 36,
+   "ukuran_m": [
+    20.0,
+    14.0
+   ]
+  },
+  {
+   "name": "Gereja",
+   "kind": "place_of_worship",
+   "lat": -6.519664,
+   "lon": 107.396347,
+   "x": -5603.4,
+   "z": 11790.6,
+   "osm_id": 1211196441,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Gereja",
+   "kind": "place_of_worship",
+   "lat": -6.519613,
+   "lon": 107.396678,
+   "x": -5566.8,
+   "z": 11785.0,
+   "osm_id": 1211196440,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Masjid",
+   "kind": "place_of_worship",
+   "lat": -6.518961,
+   "lon": 107.393802,
+   "x": -5884.9,
+   "z": 11712.9,
+   "osm_id": 766130596,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Mushola",
+   "kind": "place_of_worship",
+   "lat": -6.518595,
+   "lon": 107.398379,
+   "x": -5378.6,
+   "z": 11672.5,
+   "osm_id": 1211196421,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Jatimekar",
+   "kind": "village",
+   "lat": -6.518466,
+   "lon": 107.394361,
+   "x": -5823.1,
+   "z": 11658.2,
+   "osm_id": 12420408253,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Masjid",
+   "kind": "place_of_worship",
+   "lat": -6.518161,
+   "lon": 107.392479,
+   "x": -6031.3,
+   "z": 11624.5,
+   "osm_id": 766130616,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Cikopak",
+   "kind": "village",
+   "lat": -6.518064,
+   "lon": 107.46527,
+   "x": 2021.1,
+   "z": 11613.8,
+   "osm_id": 1308663886,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Benteng",
+   "kind": "village",
+   "lat": -6.517561,
+   "lon": 107.497236,
+   "x": 5557.3,
+   "z": 11558.2,
+   "osm_id": 1308700588,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Cipancur",
+   "kind": "village",
+   "lat": -6.517486,
+   "lon": 107.538085,
+   "x": 10076.1,
+   "z": 11549.9,
+   "osm_id": 12420164954,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Cirangkong",
+   "kind": "village",
+   "lat": -6.517131,
+   "lon": 107.522174,
+   "x": 8316.0,
+   "z": 11510.6,
+   "osm_id": 1308685548,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Masjid",
+   "kind": "place_of_worship",
+   "lat": -6.515289,
+   "lon": 107.391957,
+   "x": -6089.0,
+   "z": 11307.0,
+   "osm_id": 742479402,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Kadumekar",
+   "kind": "village",
+   "lat": -6.515119,
+   "lon": 107.422235,
+   "x": -2739.6,
+   "z": 11288.2,
+   "osm_id": 12418875853,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Mulyamekar",
+   "kind": "village",
+   "lat": -6.514757,
+   "lon": 107.453756,
+   "x": 747.4,
+   "z": 11248.2,
+   "osm_id": 12418880250,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "RSIA ASRI",
+   "kind": "hospital",
+   "lat": -6.514376,
+   "lon": 107.454165,
+   "x": 792.6,
+   "z": 11206.1,
+   "osm_id": 985367322,
+   "chunk": 4,
+   "tri": 36,
+   "ukuran_m": [
+    20.0,
+    14.0
+   ]
+  },
+  {
+   "name": "Masjid",
+   "kind": "place_of_worship",
+   "lat": -6.513168,
+   "lon": 107.405931,
+   "x": -4543.2,
+   "z": 11072.6,
+   "osm_id": 1216402286,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Cempakasari",
+   "kind": "village",
+   "lat": -6.512919,
+   "lon": 107.480303,
+   "x": 3684.1,
+   "z": 11045.0,
+   "osm_id": 1308710302,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Mushola",
+   "kind": "place_of_worship",
+   "lat": -6.512485,
+   "lon": 107.403106,
+   "x": -4855.7,
+   "z": 10997.1,
+   "osm_id": 1211749344,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Musholla",
+   "kind": "place_of_worship",
+   "lat": -6.511899,
+   "lon": 107.391435,
+   "x": -6146.8,
+   "z": 10932.3,
+   "osm_id": 1216402288,
+   "chunk": 4,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Mushola",
+   "kind": "place_of_worship",
+   "lat": -6.510173,
+   "lon": 107.405331,
+   "x": -4609.6,
+   "z": 10741.5,
+   "osm_id": 623799392,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Mushola",
+   "kind": "place_of_worship",
+   "lat": -6.510026,
+   "lon": 107.403477,
+   "x": -4814.7,
+   "z": 10725.3,
+   "osm_id": 1210906542,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Masjid",
+   "kind": "place_of_worship",
+   "lat": -6.510025,
+   "lon": 107.398872,
+   "x": -5324.1,
+   "z": 10725.1,
+   "osm_id": 1210947488,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Masjid",
+   "kind": "place_of_worship",
+   "lat": -6.509778,
+   "lon": 107.402114,
+   "x": -4965.4,
+   "z": 10697.8,
+   "osm_id": 1210906538,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Mushola",
+   "kind": "place_of_worship",
+   "lat": -6.509727,
+   "lon": 107.402584,
+   "x": -4913.5,
+   "z": 10692.2,
+   "osm_id": 1214986715,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Mushola",
+   "kind": "place_of_worship",
+   "lat": -6.508419,
+   "lon": 107.403871,
+   "x": -4771.1,
+   "z": 10547.6,
+   "osm_id": 1210906547,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Mushola",
+   "kind": "place_of_worship",
+   "lat": -6.508369,
+   "lon": 107.402794,
+   "x": -4890.2,
+   "z": 10542.1,
+   "osm_id": 1211739305,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Mushola",
+   "kind": "place_of_worship",
+   "lat": -6.508217,
+   "lon": 107.393166,
+   "x": -5955.3,
+   "z": 10525.3,
+   "osm_id": 1211196639,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Babakancikao",
+   "kind": "village",
+   "lat": -6.508105,
+   "lon": 107.421527,
+   "x": -2817.9,
+   "z": 10512.9,
+   "osm_id": 12420408251,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Masjid Jami Nurul Jannah",
+   "kind": "place_of_worship",
+   "lat": -6.508053,
+   "lon": 107.420438,
+   "x": -2938.4,
+   "z": 10507.2,
+   "osm_id": 12588857467,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Masjid",
+   "kind": "place_of_worship",
+   "lat": -6.507651,
+   "lon": 107.397744,
+   "x": -5448.9,
+   "z": 10462.7,
+   "osm_id": 1210906534,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Masjid",
+   "kind": "place_of_worship",
+   "lat": -6.507191,
+   "lon": 107.393002,
+   "x": -5973.4,
+   "z": 10411.9,
+   "osm_id": 1210937811,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Ciwangi",
+   "kind": "village",
+   "lat": -6.506676,
+   "lon": 107.464271,
+   "x": 1910.6,
+   "z": 10354.9,
+   "osm_id": 1308697293,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Masjid",
+   "kind": "place_of_worship",
+   "lat": -6.506456,
+   "lon": 107.39517,
+   "x": -5733.6,
+   "z": 10330.6,
+   "osm_id": 1210937790,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Masjid",
+   "kind": "place_of_worship",
+   "lat": -6.505838,
+   "lon": 107.390368,
+   "x": -6264.8,
+   "z": 10262.3,
+   "osm_id": 1210902743,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "RS Abdul Radjak Purwakarta",
+   "kind": "hospital",
+   "lat": -6.50004,
+   "lon": 107.471426,
+   "x": 2702.1,
+   "z": 9621.4,
+   "osm_id": 784739707,
+   "chunk": 3,
+   "tri": 36,
+   "ukuran_m": [
+    20.0,
+    14.0
+   ]
+  },
+  {
+   "name": "Hegermanah",
+   "kind": "village",
+   "lat": -6.499236,
+   "lon": 107.411141,
+   "x": -3966.8,
+   "z": 9532.5,
+   "osm_id": 12420408252,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Cikampui",
+   "kind": "village",
+   "lat": -6.499172,
+   "lon": 107.493796,
+   "x": 5176.7,
+   "z": 9525.5,
+   "osm_id": 12420408248,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Cibening",
+   "kind": "village",
+   "lat": -6.496507,
+   "lon": 107.472038,
+   "x": 2769.8,
+   "z": 9230.9,
+   "osm_id": 12420408247,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Cicadas",
+   "kind": "village",
+   "lat": -6.491902,
+   "lon": 107.401228,
+   "x": -5063.5,
+   "z": 8721.8,
+   "osm_id": 12495682898,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Masjid Al-Mubarok",
+   "kind": "place_of_worship",
+   "lat": -6.490487,
+   "lon": 107.447887,
+   "x": 98.1,
+   "z": 8565.4,
+   "osm_id": 6342181149,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Cijaya",
+   "kind": "village",
+   "lat": -6.49026,
+   "lon": 107.500062,
+   "x": 5869.9,
+   "z": 8540.3,
+   "osm_id": 12420408249,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Siloam Hospitals Purwakarta",
+   "kind": "hospital",
+   "lat": -6.488747,
+   "lon": 107.476467,
+   "x": 3259.7,
+   "z": 8373.1,
+   "osm_id": 783829890,
+   "chunk": 3,
+   "tri": 36,
+   "ukuran_m": [
+    20.0,
+    14.0
+   ]
+  },
+  {
+   "name": "Cigelam",
+   "kind": "village",
+   "lat": -6.483737,
+   "lon": 107.451074,
+   "x": 450.7,
+   "z": 7819.3,
+   "osm_id": 12420408244,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Cilangkap",
+   "kind": "village",
+   "lat": -6.483372,
+   "lon": 107.390829,
+   "x": -6213.8,
+   "z": 7778.9,
+   "osm_id": 1308636825,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Tegalega",
+   "kind": "village",
+   "lat": -6.479061,
+   "lon": 107.372345,
+   "x": -8258.6,
+   "z": 7302.4,
+   "osm_id": 1308685093,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Bangunsari",
+   "kind": "village",
+   "lat": -6.478747,
+   "lon": 107.479634,
+   "x": 3610.1,
+   "z": 7267.7,
+   "osm_id": 12420408246,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Dangdeur",
+   "kind": "village",
+   "lat": -6.475805,
+   "lon": 107.463992,
+   "x": 1879.7,
+   "z": 6942.5,
+   "osm_id": 12420408245,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Cibungur",
+   "kind": "village",
+   "lat": -6.470336,
+   "lon": 107.479945,
+   "x": 3644.5,
+   "z": 6337.9,
+   "osm_id": 12420447159,
+   "chunk": 3,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Cibungur",
+   "kind": "station",
+   "lat": -6.467838,
+   "lon": 107.479565,
+   "x": 3602.5,
+   "z": 6061.8,
+   "osm_id": 6466270050,
+   "chunk": 2,
+   "tri": 44,
+   "ukuran_m": [
+    40.0,
+    8.0
+   ]
+  },
+  {
+   "name": "Masjid Darul Syariah",
+   "kind": "place_of_worship",
+   "lat": -6.466455,
+   "lon": 107.445904,
+   "x": -121.2,
+   "z": 5908.9,
+   "osm_id": 721108204,
+   "chunk": 2,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Bright food and drink",
+   "kind": "supermarket",
+   "lat": -6.465966,
+   "lon": 107.444822,
+   "x": -240.9,
+   "z": 5854.9,
+   "osm_id": 6708901200,
+   "chunk": 2,
+   "tri": 24,
+   "ukuran_m": [
+    24.0,
+    9.0
+   ]
+  },
+  {
+   "name": "BP",
+   "kind": "fuel",
+   "lat": -6.465246,
+   "lon": 107.444057,
+   "x": -325.6,
+   "z": 5775.3,
+   "osm_id": 6708887001,
+   "chunk": 2,
+   "tri": 84,
+   "ukuran_m": [
+    22.0,
+    4.9
+   ]
+  },
+  {
+   "name": "Cimahi",
+   "kind": "village",
+   "lat": -6.463354,
+   "lon": 107.518086,
+   "x": 7863.8,
+   "z": 5566.1,
+   "osm_id": 12420447160,
+   "chunk": 2,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Wanakerta",
+   "kind": "village",
+   "lat": -6.462181,
+   "lon": 107.46882,
+   "x": 2413.8,
+   "z": 5436.5,
+   "osm_id": 12420408243,
+   "chunk": 2,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Masjid Tajug Gede Cilodong",
+   "kind": "place_of_worship",
+   "lat": -6.453591,
+   "lon": 107.481926,
+   "x": 3863.6,
+   "z": 4486.9,
+   "osm_id": 1495558400,
+   "chunk": 2,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Mulyasejati",
+   "kind": "village",
+   "lat": -6.452349,
+   "lon": 107.361464,
+   "x": -9462.3,
+   "z": 4349.6,
+   "osm_id": 1308727419,
+   "chunk": 2,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Cisaat",
+   "kind": "village",
+   "lat": -6.450966,
+   "lon": 107.538128,
+   "x": 10080.9,
+   "z": 4196.8,
+   "osm_id": 12495654376,
+   "chunk": 2,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Toko Encar",
+   "kind": "supermarket",
+   "lat": -6.438839,
+   "lon": 107.478532,
+   "x": 3488.2,
+   "z": 2856.2,
+   "osm_id": 13550924901,
+   "chunk": 2,
+   "tri": 24,
+   "ukuran_m": [
+    24.0,
+    9.0
+   ]
+  },
+  {
+   "name": "Karanganyar",
+   "kind": "village",
+   "lat": -6.438474,
+   "lon": 107.392214,
+   "x": -6060.6,
+   "z": 2815.9,
+   "osm_id": 1308656946,
+   "chunk": 2,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Pasar Induk Modern Cikopo-Purwakarta",
+   "kind": "marketplace",
+   "lat": -6.437537,
+   "lon": 107.482443,
+   "x": 3920.8,
+   "z": 2712.3,
+   "osm_id": 1495558376,
+   "chunk": 2,
+   "tri": 56,
+   "ukuran_m": [
+    32.0,
+    8.0
+   ]
+  },
+  {
+   "name": "Cijunti",
+   "kind": "village",
+   "lat": -6.436377,
+   "lon": 107.519449,
+   "x": 8014.6,
+   "z": 2584.1,
+   "osm_id": 1308676468,
+   "chunk": 2,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Karangmukti",
+   "kind": "village",
+   "lat": -6.435401,
+   "lon": 107.502658,
+   "x": 6157.1,
+   "z": 2476.2,
+   "osm_id": 12420408242,
+   "chunk": 2,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Cinangka",
+   "kind": "village",
+   "lat": -6.433908,
+   "lon": 107.46794,
+   "x": 2316.5,
+   "z": 2311.2,
+   "osm_id": 12420408250,
+   "chunk": 2,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Mulyasari",
+   "kind": "village",
+   "lat": -6.433158,
+   "lon": 107.368074,
+   "x": -8731.1,
+   "z": 2228.3,
+   "osm_id": 1308688405,
+   "chunk": 2,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Curug",
+   "kind": "village",
+   "lat": -6.429659,
+   "lon": 107.383525,
+   "x": -7021.8,
+   "z": 1841.5,
+   "osm_id": 1308667347,
+   "chunk": 2,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Gerbang Tol Cikampek Utama (titik motorway terdekat Cikampek)",
+   "kind": "tollgate",
+   "lat": -6.429501,
+   "lon": 107.441612,
+   "x": -596.0,
+   "z": 1824.0,
+   "osm_id": null,
+   "chunk": 2,
+   "tri": 48,
+   "ukuran_m": [
+    36.0,
+    7.6
+   ]
+  },
+  {
+   "name": "Pertamina",
+   "kind": "fuel",
+   "lat": -6.428232,
+   "lon": 107.427483,
+   "x": -2159.0,
+   "z": 1683.7,
+   "osm_id": 8403928575,
+   "chunk": 2,
+   "tri": 84,
+   "ukuran_m": [
+    22.0,
+    4.9
+   ]
+  },
+  {
+   "name": "Cikopomayak",
+   "kind": "village",
+   "lat": -6.426978,
+   "lon": 107.482059,
+   "x": 3878.3,
+   "z": 1545.1,
+   "osm_id": 12420408241,
+   "chunk": 2,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Kamojing",
+   "kind": "village",
+   "lat": -6.421925,
+   "lon": 107.454871,
+   "x": 870.7,
+   "z": 986.6,
+   "osm_id": 1308706150,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "SMA N 1 Kotabaru",
+   "kind": "school",
+   "lat": -6.421132,
+   "lon": 107.472971,
+   "x": 2873.0,
+   "z": 898.9,
+   "osm_id": 587120008,
+   "chunk": 1,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Karisma Darusalam",
+   "kind": "school",
+   "lat": -6.420158,
+   "lon": 107.482877,
+   "x": 3968.8,
+   "z": 791.2,
+   "osm_id": 587120013,
+   "chunk": 1,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "SMP N 1 Kotabaru",
+   "kind": "school",
+   "lat": -6.419699,
+   "lon": 107.469901,
+   "x": 2533.4,
+   "z": 740.5,
+   "osm_id": 587120007,
+   "chunk": 1,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Cibodas",
+   "kind": "village",
+   "lat": -6.418329,
+   "lon": 107.495688,
+   "x": 5386.0,
+   "z": 589.1,
+   "osm_id": 1308657495,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "SMK TRI MITRA KOTABARU",
+   "kind": "school",
+   "lat": -6.417581,
+   "lon": 107.479847,
+   "x": 3633.6,
+   "z": 506.4,
+   "osm_id": 587120012,
+   "chunk": 1,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Cikampek Pusakan",
+   "kind": "village",
+   "lat": -6.417511,
+   "lon": 107.454593,
+   "x": 840.0,
+   "z": 498.6,
+   "osm_id": 12420408235,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "SMK PGRI Kotabaru",
+   "kind": "school",
+   "lat": -6.416515,
+   "lon": 107.477144,
+   "x": 3334.6,
+   "z": 388.5,
+   "osm_id": 587120010,
+   "chunk": 1,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Pondok Pesantren al-Husna Cikampek",
+   "kind": "place_of_worship",
+   "lat": -6.416298,
+   "lon": 107.461219,
+   "x": 1573.0,
+   "z": 364.6,
+   "osm_id": 8403447960,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Sarimulya",
+   "kind": "village",
+   "lat": -6.416253,
+   "lon": 107.470793,
+   "x": 2632.1,
+   "z": 359.6,
+   "osm_id": 1308726540,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "SMA PGRI Kotabaru",
+   "kind": "school",
+   "lat": -6.416127,
+   "lon": 107.476978,
+   "x": 3316.3,
+   "z": 345.7,
+   "osm_id": 587120009,
+   "chunk": 1,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Cikampek Timur",
+   "kind": "village",
+   "lat": -6.414632,
+   "lon": 107.462432,
+   "x": 1707.1,
+   "z": 180.4,
+   "osm_id": 1308656337,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Jomin Timur",
+   "kind": "village",
+   "lat": -6.413357,
+   "lon": 107.488553,
+   "x": 4596.7,
+   "z": 39.5,
+   "osm_id": 1308715135,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Cimahi",
+   "kind": "village",
+   "lat": -6.412713,
+   "lon": 107.376848,
+   "x": -7760.5,
+   "z": -31.7,
+   "osm_id": 1308666686,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Masjid Jami Al Hidayah",
+   "kind": "place_of_worship",
+   "lat": -6.412385,
+   "lon": 107.494388,
+   "x": 5242.2,
+   "z": -68.0,
+   "osm_id": 14082419117,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Kalihurip",
+   "kind": "village",
+   "lat": -6.410071,
+   "lon": 107.415989,
+   "x": -3430.5,
+   "z": -323.8,
+   "osm_id": 1308689678,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "MTs Al Ahliyah",
+   "kind": "school",
+   "lat": -6.41002,
+   "lon": 107.476395,
+   "x": 3251.8,
+   "z": -329.4,
+   "osm_id": 587120015,
+   "chunk": 1,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "MA Al Ahliyah",
+   "kind": "school",
+   "lat": -6.409995,
+   "lon": 107.476764,
+   "x": 3292.6,
+   "z": -332.2,
+   "osm_id": 587120016,
+   "chunk": 1,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Bakan Maja",
+   "kind": "village",
+   "lat": -6.409912,
+   "lon": 107.477074,
+   "x": 3326.9,
+   "z": -341.3,
+   "osm_id": 13680827517,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Masjid Al Ahliyah",
+   "kind": "place_of_worship",
+   "lat": -6.409815,
+   "lon": 107.476086,
+   "x": 3217.6,
+   "z": -352.1,
+   "osm_id": 5608695674,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Pasar Cikampek",
+   "kind": "marketplace",
+   "lat": -6.4092462,
+   "lon": 107.4610845,
+   "x": 1558.1,
+   "z": -414.9,
+   "osm_id": null,
+   "chunk": 1,
+   "tri": 56,
+   "ukuran_m": [
+    32.0,
+    8.0
+   ]
+  },
+  {
+   "name": "Pasar Cikampek",
+   "kind": "marketplace",
+   "lat": -6.409098,
+   "lon": 107.463345,
+   "x": 1808.1,
+   "z": -431.3,
+   "osm_id": 992631176,
+   "chunk": 1,
+   "tri": 56,
+   "ukuran_m": [
+    32.0,
+    8.0
+   ]
+  },
+  {
+   "name": "Cikampek",
+   "kind": "town",
+   "lat": -6.408848,
+   "lon": 107.463019,
+   "x": 1772.1,
+   "z": -459.0,
+   "osm_id": 11721802767,
+   "chunk": 1,
+   "tri": 36,
+   "ukuran_m": [
+    40.0,
+    14.0
+   ]
+  },
+  {
+   "name": "Fly Over Cikampek",
+   "kind": "flyover",
+   "lat": -6.4085,
+   "lon": 107.458,
+   "x": 1216.9,
+   "z": -497.4,
+   "osm_id": null,
+   "chunk": 1,
+   "tri": 60,
+   "ukuran_m": [
+    60.0,
+    7.7
+   ]
+  },
+  {
+   "name": "POM mini",
+   "kind": "fuel",
+   "lat": -6.408379,
+   "lon": 107.464418,
+   "x": 1926.8,
+   "z": -510.8,
+   "osm_id": 6312672594,
+   "chunk": 1,
+   "tri": 84,
+   "ukuran_m": [
+    22.0,
+    4.9
+   ]
+  },
+  {
+   "name": "Pom mini",
+   "kind": "fuel",
+   "lat": -6.407541,
+   "lon": 107.462388,
+   "x": 1702.3,
+   "z": -603.4,
+   "osm_id": 6312678493,
+   "chunk": 1,
+   "tri": 84,
+   "ukuran_m": [
+    22.0,
+    4.9
+   ]
+  },
+  {
+   "name": "SDN Cikampek Utara I",
+   "kind": "school",
+   "lat": -6.407418,
+   "lon": 107.462523,
+   "x": 1717.2,
+   "z": -617.0,
+   "osm_id": 6312686985,
+   "chunk": 1,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Cikampek Kota",
+   "kind": "village",
+   "lat": -6.406903,
+   "lon": 107.461792,
+   "x": 1636.3,
+   "z": -674.0,
+   "osm_id": 12420408237,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Cikampek",
+   "kind": "station",
+   "lat": -6.40643,
+   "lon": 107.458907,
+   "x": 1317.2,
+   "z": -726.2,
+   "osm_id": 7835804886,
+   "chunk": 1,
+   "tri": 44,
+   "ukuran_m": [
+    40.0,
+    8.0
+   ]
+  },
+  {
+   "name": "Pucing",
+   "kind": "village",
+   "lat": -6.40622,
+   "lon": 107.465429,
+   "x": 2038.7,
+   "z": -749.5,
+   "osm_id": 12420408236,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Masjid Al Hidayah",
+   "kind": "place_of_worship",
+   "lat": -6.405985,
+   "lon": 107.465597,
+   "x": 2057.3,
+   "z": -775.4,
+   "osm_id": 5608695516,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "SDN Pucung 4",
+   "kind": "school",
+   "lat": -6.405408,
+   "lon": 107.469925,
+   "x": 2536.0,
+   "z": -839.2,
+   "osm_id": 4343147316,
+   "chunk": 1,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "SD Negeri Pucung 4",
+   "kind": "school",
+   "lat": -6.405321,
+   "lon": 107.469905,
+   "x": 2533.8,
+   "z": -848.8,
+   "osm_id": 1092291989,
+   "chunk": 1,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Pangulah Selatan",
+   "kind": "village",
+   "lat": -6.403355,
+   "lon": 107.48981,
+   "x": 4735.8,
+   "z": -1066.2,
+   "osm_id": 12193910616,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Masjid Nurul Ikhwan",
+   "kind": "place_of_worship",
+   "lat": -6.403019,
+   "lon": 107.492356,
+   "x": 5017.4,
+   "z": -1103.3,
+   "osm_id": 13680927430,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "SD Negeri Pucung 5",
+   "kind": "school",
+   "lat": -6.402108,
+   "lon": 107.46621,
+   "x": 2125.1,
+   "z": -1204.0,
+   "osm_id": 587120006,
+   "chunk": 1,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "SD Negeri Dawuan Barat III",
+   "kind": "school",
+   "lat": -6.401047,
+   "lon": 107.421499,
+   "x": -2821.0,
+   "z": -1321.3,
+   "osm_id": 4343147305,
+   "chunk": 1,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Cikampek Utara",
+   "kind": "village",
+   "lat": -6.400815,
+   "lon": 107.460816,
+   "x": 1528.4,
+   "z": -1346.9,
+   "osm_id": 12420408238,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "RS Karya Husada",
+   "kind": "hospital",
+   "lat": -6.400729,
+   "lon": 107.444093,
+   "x": -321.6,
+   "z": -1356.4,
+   "osm_id": 13342102775,
+   "chunk": 1,
+   "tri": 36,
+   "ukuran_m": [
+    20.0,
+    14.0
+   ]
+  },
+  {
+   "name": "Barugbug",
+   "kind": "village",
+   "lat": -6.400321,
+   "lon": 107.531253,
+   "x": 9320.4,
+   "z": -1401.5,
+   "osm_id": 5296697236,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Puskesmas Kec. Kota Baru",
+   "kind": "hospital",
+   "lat": -6.400083,
+   "lon": 107.479416,
+   "x": 3586.0,
+   "z": -1427.8,
+   "osm_id": 2476589220,
+   "chunk": 1,
+   "tri": 36,
+   "ukuran_m": [
+    20.0,
+    14.0
+   ]
+  },
+  {
+   "name": "SD Negeri Pucung 2",
+   "kind": "school",
+   "lat": -6.399896,
+   "lon": 107.468586,
+   "x": 2387.9,
+   "z": -1448.5,
+   "osm_id": 587120005,
+   "chunk": 1,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Cikampek Barat",
+   "kind": "village",
+   "lat": -6.398906,
+   "lon": 107.460355,
+   "x": 1477.4,
+   "z": -1558.0,
+   "osm_id": 12420408239,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Masjid Jami'e Nurul Ihsan",
+   "kind": "place_of_worship",
+   "lat": -6.397463,
+   "lon": 107.470682,
+   "x": 2619.8,
+   "z": -1717.5,
+   "osm_id": 5608695496,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "SD Negeri 2 Dawuan Barat",
+   "kind": "school",
+   "lat": -6.39689,
+   "lon": 107.423347,
+   "x": -2616.6,
+   "z": -1780.8,
+   "osm_id": 4343147293,
+   "chunk": 1,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Wancimekar",
+   "kind": "village",
+   "lat": -6.396571,
+   "lon": 107.47618,
+   "x": 3228.0,
+   "z": -1816.1,
+   "osm_id": 12420408240,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Kotabaru",
+   "kind": "town",
+   "lat": -6.396278,
+   "lon": 107.480296,
+   "x": 3683.3,
+   "z": -1848.4,
+   "osm_id": 13076805027,
+   "chunk": 1,
+   "tri": 36,
+   "ukuran_m": [
+    40.0,
+    14.0
+   ]
+  },
+  {
+   "name": "Dawuan Tengah",
+   "kind": "village",
+   "lat": -6.396102,
+   "lon": 107.433994,
+   "x": -1438.8,
+   "z": -1867.9,
+   "osm_id": 12420408233,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Sumurkondang",
+   "kind": "village",
+   "lat": -6.395972,
+   "lon": 107.379403,
+   "x": -7477.8,
+   "z": -1882.3,
+   "osm_id": 1308645681,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "SMP/SMK TI Muhammadiah Cikampek",
+   "kind": "school",
+   "lat": -6.39474,
+   "lon": 107.465453,
+   "x": 2041.3,
+   "z": -2018.5,
+   "osm_id": 587120004,
+   "chunk": 1,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Situdam",
+   "kind": "village",
+   "lat": -6.393758,
+   "lon": 107.530405,
+   "x": 9226.5,
+   "z": -2127.0,
+   "osm_id": 1308671410,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Dawuan Barat",
+   "kind": "village",
+   "lat": -6.393159,
+   "lon": 107.42245,
+   "x": -2715.8,
+   "z": -2193.2,
+   "osm_id": 12420408231,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Dawuan",
+   "kind": "station",
+   "lat": -6.393108,
+   "lon": 107.433347,
+   "x": -1510.3,
+   "z": -2198.9,
+   "osm_id": 1228413273,
+   "chunk": 1,
+   "tri": 44,
+   "ukuran_m": [
+    40.0,
+    8.0
+   ]
+  },
+  {
+   "name": "Dawuan Timur",
+   "kind": "village",
+   "lat": -6.393074,
+   "lon": 107.447705,
+   "x": 78.0,
+   "z": -2202.6,
+   "osm_id": 12420408234,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Kutapohaci",
+   "kind": "village",
+   "lat": -6.39284,
+   "lon": 107.361572,
+   "x": -9450.3,
+   "z": -2228.5,
+   "osm_id": 1308696436,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Masjid Al Ikhlas",
+   "kind": "place_of_worship",
+   "lat": -6.392781,
+   "lon": 107.433244,
+   "x": -1521.7,
+   "z": -2235.0,
+   "osm_id": 13657150121,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Pangulah Utara",
+   "kind": "village",
+   "lat": -6.391682,
+   "lon": 107.491457,
+   "x": 4918.0,
+   "z": -2356.5,
+   "osm_id": 1308661589,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "SMK MUHAMMADIYAH 3 CIKAMPEK",
+   "kind": "school",
+   "lat": -6.390456,
+   "lon": 107.406364,
+   "x": -4495.3,
+   "z": -2492.0,
+   "osm_id": 13140788597,
+   "chunk": 1,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Taman kanak-kanak",
+   "kind": "school",
+   "lat": -6.390159,
+   "lon": 107.495032,
+   "x": 5313.5,
+   "z": -2524.8,
+   "osm_id": 9214321067,
+   "chunk": 1,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Pertamina",
+   "kind": "fuel",
+   "lat": -6.389809,
+   "lon": 107.396376,
+   "x": -5600.2,
+   "z": -2563.5,
+   "osm_id": 5862986949,
+   "chunk": 1,
+   "tri": 84,
+   "ukuran_m": [
+    22.0,
+    4.9
+   ]
+  },
+  {
+   "name": "Tamelang",
+   "kind": "village",
+   "lat": -6.389512,
+   "lon": 107.39934,
+   "x": -5272.3,
+   "z": -2596.4,
+   "osm_id": 1308655269,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Purwasari",
+   "kind": "village",
+   "lat": -6.389108,
+   "lon": 107.409403,
+   "x": -4159.1,
+   "z": -2641.0,
+   "osm_id": 12420408232,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "SDN Purwasari I",
+   "kind": "school",
+   "lat": -6.388229,
+   "lon": 107.404108,
+   "x": -4744.9,
+   "z": -2738.2,
+   "osm_id": 13140788596,
+   "chunk": 1,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Masjid Al-Fath",
+   "kind": "place_of_worship",
+   "lat": -6.387091,
+   "lon": 107.465142,
+   "x": 2006.9,
+   "z": -2864.0,
+   "osm_id": 12032592126,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "RedDoorz",
+   "kind": "hotel",
+   "lat": -6.386876,
+   "lon": 107.400865,
+   "x": -5103.6,
+   "z": -2887.7,
+   "osm_id": 12066115469,
+   "chunk": 1,
+   "tri": 24,
+   "ukuran_m": [
+    17.0,
+    25.0
+   ]
+  },
+  {
+   "name": "Pangulah Baru",
+   "kind": "village",
+   "lat": -6.385011,
+   "lon": 107.498973,
+   "x": 5749.4,
+   "z": -3093.9,
+   "osm_id": 1308700566,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Balonggandu",
+   "kind": "village",
+   "lat": -6.384949,
+   "lon": 107.510533,
+   "x": 7028.2,
+   "z": -3100.8,
+   "osm_id": 12420881970,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Mekarjaya",
+   "kind": "village",
+   "lat": -6.383883,
+   "lon": 107.393031,
+   "x": -5970.2,
+   "z": -3218.6,
+   "osm_id": 1308725176,
+   "chunk": 1,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Walahar",
+   "kind": "village",
+   "lat": -6.381667,
+   "lon": 107.368954,
+   "x": -8633.7,
+   "z": -3463.5,
+   "osm_id": 1308680632,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "SPBU Pancawati",
+   "kind": "fuel",
+   "lat": -6.375138,
+   "lon": 107.386571,
+   "x": -6684.9,
+   "z": -4185.3,
+   "osm_id": 12193573317,
+   "chunk": 0,
+   "tri": 84,
+   "ukuran_m": [
+    22.0,
+    4.9
+   ]
+  },
+  {
+   "name": "Masjid Al-A'maal",
+   "kind": "place_of_worship",
+   "lat": -6.375032,
+   "lon": 107.385073,
+   "x": -6850.6,
+   "z": -4197.0,
+   "osm_id": 1283101845,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Sukarsari",
+   "kind": "village",
+   "lat": -6.374543,
+   "lon": 107.417107,
+   "x": -3306.9,
+   "z": -4251.0,
+   "osm_id": 12420635868,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Pancawati",
+   "kind": "village",
+   "lat": -6.373534,
+   "lon": 107.382977,
+   "x": -7082.4,
+   "z": -4362.6,
+   "osm_id": 11244942958,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Mekarsari",
+   "kind": "village",
+   "lat": -6.371984,
+   "lon": 107.521178,
+   "x": 8205.8,
+   "z": -4533.9,
+   "osm_id": 1308643723,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Kosambi",
+   "kind": "station",
+   "lat": -6.369083,
+   "lon": 107.374787,
+   "x": -7988.4,
+   "z": -4854.6,
+   "osm_id": 7835804488,
+   "chunk": 0,
+   "tri": 44,
+   "ukuran_m": [
+    40.0,
+    8.0
+   ]
+  },
+  {
+   "name": "Pertamina",
+   "kind": "fuel",
+   "lat": -6.368483,
+   "lon": 107.36145,
+   "x": -9463.8,
+   "z": -4920.9,
+   "osm_id": 6788840485,
+   "chunk": 0,
+   "tri": 84,
+   "ukuran_m": [
+    22.0,
+    4.9
+   ]
+  },
+  {
+   "name": "SMPN Kosambi",
+   "kind": "school",
+   "lat": -6.36846,
+   "lon": 107.369261,
+   "x": -8599.8,
+   "z": -4923.5,
+   "osm_id": 2154038585,
+   "chunk": 0,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "SPBU",
+   "kind": "fuel",
+   "lat": -6.367468,
+   "lon": 107.368236,
+   "x": -8713.1,
+   "z": -5033.1,
+   "osm_id": 2154038580,
+   "chunk": 0,
+   "tri": 84,
+   "ukuran_m": [
+    22.0,
+    4.9
+   ]
+  },
+  {
+   "name": "Karanganom",
+   "kind": "village",
+   "lat": -6.366994,
+   "lon": 107.441783,
+   "x": -577.1,
+   "z": -5085.5,
+   "osm_id": 12420635870,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Duren",
+   "kind": "village",
+   "lat": -6.366075,
+   "lon": 107.371254,
+   "x": -8379.3,
+   "z": -5187.1,
+   "osm_id": 1308722429,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Cengkong",
+   "kind": "village",
+   "lat": -6.365672,
+   "lon": 107.395306,
+   "x": -5718.6,
+   "z": -5231.6,
+   "osm_id": 12420635867,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Jatisari",
+   "kind": "village",
+   "lat": -6.364477,
+   "lon": 107.529373,
+   "x": 9112.4,
+   "z": -5363.7,
+   "osm_id": 12420635871,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Kalijati",
+   "kind": "village",
+   "lat": -6.363539,
+   "lon": 107.505641,
+   "x": 6487.1,
+   "z": -5467.4,
+   "osm_id": 12420881972,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Masjid tajul falah",
+   "kind": "place_of_worship",
+   "lat": -6.363118,
+   "lon": 107.3624,
+   "x": -9358.7,
+   "z": -5514.0,
+   "osm_id": 12200915955,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Tegalsari",
+   "kind": "village",
+   "lat": -6.362729,
+   "lon": 107.425303,
+   "x": -2400.2,
+   "z": -5557.0,
+   "osm_id": 12420635869,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Cibalongsari",
+   "kind": "village",
+   "lat": -6.362499,
+   "lon": 107.362328,
+   "x": -9366.7,
+   "z": -5582.4,
+   "osm_id": 1308673940,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Masjid Al-Kautsar",
+   "kind": "place_of_worship",
+   "lat": -6.362498,
+   "lon": 107.389023,
+   "x": -6413.6,
+   "z": -5582.5,
+   "osm_id": 12032592127,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "MASJID JAMIE ASHHABUL JANNAH",
+   "kind": "place_of_worship",
+   "lat": -6.360313,
+   "lon": 107.36217,
+   "x": -9384.2,
+   "z": -5824.0,
+   "osm_id": 12200930731,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "SMAN 1 KLARI",
+   "kind": "school",
+   "lat": -6.360286,
+   "lon": 107.377807,
+   "x": -7654.4,
+   "z": -5827.0,
+   "osm_id": 307710797,
+   "chunk": 0,
+   "tri": 32,
+   "ukuran_m": [
+    23.0,
+    8.4
+   ]
+  },
+  {
+   "name": "Parakanmulya",
+   "kind": "village",
+   "lat": -6.359952,
+   "lon": 107.470721,
+   "x": 2624.1,
+   "z": -5863.9,
+   "osm_id": 1308702858,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Masjid Jamie An-Nada",
+   "kind": "place_of_worship",
+   "lat": -6.359106,
+   "lon": 107.360798,
+   "x": -9536.0,
+   "z": -5957.4,
+   "osm_id": 12200915971,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Citarik",
+   "kind": "village",
+   "lat": -6.35741,
+   "lon": 107.459536,
+   "x": 1386.8,
+   "z": -6144.9,
+   "osm_id": 1308712834,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Musholla Al Ikhlas",
+   "kind": "place_of_worship",
+   "lat": -6.355625,
+   "lon": 107.361487,
+   "x": -9459.7,
+   "z": -6342.2,
+   "osm_id": 12200930725,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Masjid Al-Ghomidi",
+   "kind": "place_of_worship",
+   "lat": -6.354699,
+   "lon": 107.383735,
+   "x": -6998.6,
+   "z": -6444.6,
+   "osm_id": 1331374443,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Mushalla Ar-Rahman",
+   "kind": "place_of_worship",
+   "lat": -6.354035,
+   "lon": 107.385315,
+   "x": -6823.8,
+   "z": -6518.0,
+   "osm_id": 12318470682,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    19.5,
+    16.0
+   ]
+  },
+  {
+   "name": "Pasirmalang",
+   "kind": "town",
+   "lat": -6.353335,
+   "lon": 107.46676,
+   "x": 2185.9,
+   "z": -6595.4,
+   "osm_id": 12470860747,
+   "chunk": 0,
+   "tri": 36,
+   "ukuran_m": [
+    40.0,
+    14.0
+   ]
+  },
+  {
+   "name": "Telarsari",
+   "kind": "village",
+   "lat": -6.353153,
+   "lon": 107.514288,
+   "x": 7443.6,
+   "z": -6615.5,
+   "osm_id": 12420881971,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Karangsari",
+   "kind": "village",
+   "lat": -6.353045,
+   "lon": 107.421793,
+   "x": -2788.5,
+   "z": -6627.4,
+   "osm_id": 1308680923,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "RS Fikri Medika",
+   "kind": "hospital",
+   "lat": -6.352104,
+   "lon": 107.378153,
+   "x": -7616.1,
+   "z": -6731.4,
+   "osm_id": 307710799,
+   "chunk": 0,
+   "tri": 36,
+   "ukuran_m": [
+    20.0,
+    14.0
+   ]
+  },
+  {
+   "name": "RS Citra Sari Husada - Intan Barokah",
+   "kind": "hospital",
+   "lat": -6.349795,
+   "lon": 107.377421,
+   "x": -7697.1,
+   "z": -6986.7,
+   "osm_id": 376323079,
+   "chunk": 0,
+   "tri": 36,
+   "ukuran_m": [
+    20.0,
+    14.0
+   ]
+  },
+  {
+   "name": "Parakan",
+   "kind": "village",
+   "lat": -6.348928,
+   "lon": 107.466122,
+   "x": 2115.3,
+   "z": -7082.5,
+   "osm_id": 1308686802,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Kamurang",
+   "kind": "village",
+   "lat": -6.347716,
+   "lon": 107.474407,
+   "x": 3031.9,
+   "z": -7216.5,
+   "osm_id": 1308673650,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Tirtasari",
+   "kind": "village",
+   "lat": -6.345844,
+   "lon": 107.43427,
+   "x": -1408.2,
+   "z": -7423.4,
+   "osm_id": 1308721256,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  },
+  {
+   "name": "Darawolong",
+   "kind": "village",
+   "lat": -6.341283,
+   "lon": 107.408614,
+   "x": -4246.4,
+   "z": -7927.6,
+   "osm_id": 1308723516,
+   "chunk": 0,
+   "tri": 40,
+   "ukuran_m": [
+    21.0,
+    6.4
+   ]
+  }
+ ]
+}

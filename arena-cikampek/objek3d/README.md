@@ -1,0 +1,307 @@
+# Objek 3D Ringan — Arena Cikampek ke Purwakarta
+
+Mesh prosedural low-tri, vertex color, 1 material, tanpa tekstur. Ter-chunk 6 file GLB buat frustum culling/streaming per segmen rute. Sumber posisi: OpenStreetMap (ODbL, © OpenStreetMap contributors) 263 POI + Pasar Cikampek/Fly Over Cikampek (koordinat Google Maps) + 2 gerbang tol pada titik geometri motorway OSM terdekat.
+
+**Total: 267 objek, 10916 tri, 318124 byte GLB.** Asal lokal Cikampek (-6.413, 107.447), satuan meter, x=timur, z=selatan positif ke Purwakarta.
+
+## Kategori
+
+- village: 114
+- place_of_worship: 67
+- school: 33
+- fuel: 13
+- hospital: 13
+- station: 6
+- marketplace: 4
+- supermarket: 3
+- town: 3
+- museum: 2
+- tollgate: 2
+- bus_station: 1
+- locality: 1
+- city: 1
+- department_store: 1
+- university: 1
+- flyover: 1
+- hotel: 1
+
+## Chunk
+
+- objek-chunk1.glb: 36 objek, 1548 tri, 45248 byte, z -7928..-3234 m
+- objek-chunk2.glb: 68 objek, 2728 tri, 78892 byte, z -3234..1460 m
+- objek-chunk3.glb: 20 objek, 884 tri, 26184 byte, z 1460..6153 m
+- objek-chunk4.glb: 29 objek, 1152 tri, 34108 byte, z 6153..10847 m
+- objek-chunk5.glb: 81 objek, 3216 tri, 92960 byte, z 10847..15540 m
+- objek-chunk6.glb: 33 objek, 1388 tri, 40732 byte, z 15540..20234 m
+
+## Daftar objek (nama | kategori | lat,lon | posisi lokal x,z m | ukuran lebarxtinggi m | tri | chunk)
+
+- Ciherang | village | -6.596046,107.455106 | 896.7,20233.9 | 21.0x6.4 | 40 | chunk6
+- Situ | village | -6.595029,107.471308 | 2689.0,20121.5 | 21.0x6.4 | 40 | chunk6
+- Cidahu | village | -6.591197,107.455322 | 920.6,19697.9 | 21.0x6.4 | 40 | chunk6
+- Parakanlima | village | -6.590548,107.44387 | -346.3,19626.2 | 21.0x6.4 | 40 | chunk6
+- Tajursindang | village | -6.587597,107.385036 | -6854.7,19300.0 | 21.0x6.4 | 40 | chunk6
+- Pasawahan | village | -6.586474,107.467457 | 2263.0,19175.8 | 21.0x6.4 | 40 | chunk6
+- Sindanglaya | village | -6.5846,107.373054 | -8180.2,18968.7 | 21.0x6.4 | 40 | chunk6
+- Cisalada | village | -6.583589,107.441782 | -577.2,18856.9 | 21.0x6.4 | 40 | chunk6
+- Cijantung | village | -6.582948,107.429135 | -1976.3,18786.1 | 21.0x6.4 | 40 | chunk6
+- Kertajaya | village | -6.575553,107.461424 | 1595.6,17968.6 | 21.0x6.4 | 40 | chunk6
+- Gurudug | village | -6.574821,107.519105 | 7976.5,17887.7 | 21.0x6.4 | 40 | chunk6
+- Ciganea | station | -6.573442,107.430761 | -1796.4,17735.3 | 40.0x8.0 | 44 | chunk6
+- Lebakanyar | village | -6.571827,107.46241 | 1704.7,17556.7 | 21.0x6.4 | 40 | chunk6
+- Masjid | place_of_worship | -6.57083,107.374704 | -7997.6,17446.5 | 19.5x16.0 | 40 | chunk6
+- Mekargalih | village | -6.57026,107.431979 | -1661.7,17383.5 | 21.0x6.4 | 40 | chunk6
+- Wanawali | village | -6.569409,107.53182 | 9383.1,17289.5 | 21.0x6.4 | 40 | chunk6
+- Masjid | place_of_worship | -6.566775,107.373574 | -8122.6,16998.3 | 19.5x16.0 | 40 | chunk6
+- Cibinong | village | -6.565689,107.407899 | -4325.5,16878.2 | 21.0x6.4 | 40 | chunk6
+- Terminal Pasar Rebo Simpang | bus_station | -6.565598,107.451809 | 532.0,16868.2 | 30.0x4.3 | 48 | chunk6
+- Cihuni | village | -6.564918,107.463648 | 1841.7,16793.0 | 21.0x6.4 | 40 | chunk6
+- Pasar Rebo | locality | -6.564699,107.4558 | 973.5,16768.8 | 7.0x4.8 | 20 | chunk6
+- Masjid Quratulain | place_of_worship | -6.564099,107.450193 | 353.2,16702.5 | 19.5x16.0 | 40 | chunk6
+- Nageri Kidul | village | -6.562381,107.448263 | 139.7,16512.6 | 21.0x6.4 | 40 | chunk6
+- Pertamina | fuel | -6.561227,107.436438 | -1168.4,16385.0 | 22.0x4.9 | 84 | chunk6
+- Bunder | village | -6.560804,107.43011 | -1868.4,16338.3 | 21.0x6.4 | 40 | chunk6
+- Sindangkasih | village | -6.560569,107.442169 | -534.4,16312.3 | 21.0x6.4 | 40 | chunk6
+- Cipaisan | village | -6.558224,107.436461 | -1165.9,16053.1 | 21.0x6.4 | 40 | chunk6
+- SPBU Pertamina Bunder | fuel | -6.556348,107.429745 | -1908.8,15845.7 | 22.0x4.9 | 84 | chunk6
+- Warungkadu | village | -6.555889,107.465817 | 2081.6,15795.0 | 21.0x6.4 | 40 | chunk6
+- Masjid Agung Purwakarta | place_of_worship | -6.555679,107.441022 | -661.3,15771.7 | 19.5x16.0 | 40 | chunk6
+- Purwakarta | city | -6.555669,107.442127 | -539.1,15770.6 | 50.0x32.0 | 48 | chunk6
+- Masjid Agung Purwakarta | place_of_worship | -6.555658,107.440991 | -664.7,15769.4 | 19.5x16.0 | 40 | chunk6
+- Bale Panyawangan Diorama Nusantara | museum | -6.554252,107.446162 | -92.7,15614.0 | 22.0x11.0 | 20 | chunk6
+- Purwakarta | station | -6.55278,107.446532 | -51.8,15451.3 | 40.0x8.0 | 44 | chunk5
+- Selaawi | village | -6.552735,107.475043 | 3102.2,15446.3 | 21.0x6.4 | 40 | chunk5
+- Musala Stasiun Purwakarta | place_of_worship | -6.552469,107.446271 | -80.6,15416.9 | 19.5x16.0 | 40 | chunk5
+- Bale Indung Rahayu | museum | -6.55217,107.443462 | -391.4,15383.9 | 22.0x11.0 | 20 | chunk5
+- Sukamanah | village | -6.551245,107.51573 | 7603.1,15281.6 | 21.0x6.4 | 40 | chunk5
+- Nageri Tengah | village | -6.551169,107.442319 | -517.8,15273.2 | 21.0x6.4 | 40 | chunk5
+- YOGYA Toserba | department_store | -6.55048,107.443264 | -413.3,15197.0 | 26.0x15.0 | 24 | chunk5
+- Ponpes al-Islam | school | -6.550134,107.437741 | -1024.3,15158.8 | 23.0x8.4 | 32 | chunk5
+- Masjid al-Qohhar | place_of_worship | -6.549644,107.439395 | -841.3,15104.6 | 19.5x16.0 | 40 | chunk5
+- Uswatun Hasanah Purwakarta | school | -6.54875,107.43647 | -1164.9,15005.8 | 23.0x8.4 | 32 | chunk5
+- Masjid Cordoba Uswatun Hasanah | place_of_worship | -6.548536,107.436492 | -1162.4,14982.1 | 19.5x16.0 | 40 | chunk5
+- Masjid al-Kautsar | place_of_worship | -6.548018,107.442012 | -551.8,14924.9 | 19.5x16.0 | 40 | chunk5
+- SMP Negeri 3 Purwakarta | school | -6.547616,107.442924 | -450.9,14880.5 | 23.0x8.4 | 32 | chunk5
+- SMK Purnawarman Purwakarta | school | -6.547603,107.440228 | -749.1,14879.0 | 23.0x8.4 | 32 | chunk5
+- SMK 2 Purwakarta | school | -6.547493,107.442315 | -518.3,14866.9 | 23.0x8.4 | 32 | chunk5
+- SMP Negeri 4 Purwakarta | school | -6.546521,107.441315 | -628.9,14759.4 | 23.0x8.4 | 32 | chunk5
+- Masjid al-Islah | place_of_worship | -6.545218,107.441098 | -652.9,14615.4 | 19.5x16.0 | 40 | chunk5
+- Masjid | place_of_worship | -6.54391,107.393544 | -5913.5,14470.8 | 19.5x16.0 | 40 | chunk5
+- Masjid al-Barokah | place_of_worship | -6.543147,107.444921 | -230.0,14386.4 | 19.5x16.0 | 40 | chunk5
+- Citalang | village | -6.543068,107.465064 | 1998.3,14377.7 | 21.0x6.4 | 40 | chunk5
+- SMA Negeri 3 Purwakarta | school | -6.542328,107.439133 | -870.3,14295.9 | 23.0x8.4 | 32 | chunk5
+- Tegalmuncul | village | -6.542258,107.450087 | 341.5,14288.2 | 21.0x6.4 | 40 | chunk5
+- Pasar Senen | marketplace | -6.541708,107.437592 | -1040.7,14227.4 | 32.0x8.0 | 56 | chunk5
+- Masjid al-Furqon Purwakarta | place_of_worship | -6.540438,107.444272 | -301.8,14087.0 | 19.5x16.0 | 40 | chunk5
+- Negarikaler | village | -6.54036,107.446032 | -107.1,14078.4 | 21.0x6.4 | 40 | chunk5
+- UPI Kampus Daerah Purwakarta | university | -6.539543,107.444449 | -282.2,13988.1 | 32.0x16.0 | 32 | chunk5
+- GIANT Purwakarta | supermarket | -6.539527,107.443151 | -425.8,13986.3 | 24.0x9.0 | 24 | chunk5
+- RSUD Bayu Asih Purwakarta | hospital | -6.538509,107.443159 | -424.9,13873.8 | 20.0x14.0 | 36 | chunk5
+- Masjid Jami' al-Aziz | place_of_worship | -6.538391,107.441344 | -625.7,13860.7 | 19.5x16.0 | 40 | chunk5
+- Cirende | village | -6.538369,107.493315 | 5123.5,13858.3 | 21.0x6.4 | 40 | chunk5
+- RSUD Bayu Asih Purwakarta | hospital | -6.538136,107.443213 | -418.9,13832.5 | 20.0x14.0 | 36 | chunk5
+- Purwamekar | village | -6.538122,107.43938 | -843.0,13831.0 | 21.0x6.4 | 40 | chunk5
+- Mushola | place_of_worship | -6.537254,107.391647 | -6123.3,13735.0 | 19.5x16.0 | 40 | chunk5
+- MTs Negeri 1 Purwakarta | school | -6.5367,107.437397 | -1062.3,13673.8 | 23.0x8.4 | 32 | chunk5
+- SMP Negeri 7 Purwakarta | school | -6.536377,107.444206 | -309.1,13638.1 | 23.0x8.4 | 32 | chunk5
+- SD Plus Qurrota A'yun | school | -6.535963,107.437497 | -1051.3,13592.3 | 23.0x8.4 | 32 | chunk5
+- Masjid Jami' al-Hidayah | place_of_worship | -6.5358,107.441253 | -635.8,13574.3 | 19.5x16.0 | 40 | chunk5
+- Mushola | place_of_worship | -6.535746,107.391342 | -6157.1,13568.3 | 19.5x16.0 | 40 | chunk5
+- Pertamina | fuel | -6.534293,107.444897 | -232.6,13407.7 | 22.0x4.9 | 84 | chunk5
+- Masjid Hayatul Hasanah | place_of_worship | -6.534107,107.441239 | -637.3,13387.2 | 19.5x16.0 | 40 | chunk5
+- Masjid Jami' Baiturrohmah | place_of_worship | -6.533867,107.437224 | -1081.5,13360.6 | 19.5x16.0 | 40 | chunk5
+- Ciledong | village | -6.533794,107.418158 | -3190.6,13352.6 | 21.0x6.4 | 40 | chunk5
+- Mushola | place_of_worship | -6.53372,107.392491 | -6030.0,13344.4 | 19.5x16.0 | 40 | chunk5
+- Mushola | place_of_worship | -6.532955,107.405943 | -4541.9,13259.8 | 19.5x16.0 | 40 | chunk5
+- Masjid Jamie Al-Falah | place_of_worship | -6.531982,107.417777 | -3232.7,13152.3 | 19.5x16.0 | 40 | chunk5
+- RS Karina Medika Purwakarta | hospital | -6.531767,107.439445 | -835.8,13128.5 | 20.0x14.0 | 36 | chunk5
+- Klinik Utama Shanaya Purwakarta | hospital | -6.531254,107.436674 | -1142.3,13071.8 | 20.0x14.0 | 36 | chunk5
+- SDN 1 Jatiluhur | school | -6.53054,107.416138 | -3414.1,12992.9 | 23.0x8.4 | 32 | chunk5
+- Masjid | place_of_worship | -6.530448,107.401147 | -5072.4,12982.7 | 19.5x16.0 | 40 | chunk5
+- Masjid | place_of_worship | -6.530361,107.395354 | -5713.3,12973.1 | 19.5x16.0 | 40 | chunk5
+- Munculjaya | village | -6.530149,107.455258 | 913.5,12949.7 | 21.0x6.4 | 40 | chunk5
+- Pertamina | fuel | -6.529746,107.446876 | -13.7,12905.1 | 22.0x4.9 | 84 | chunk5
+- Gerbang Tol Jatiluhur (titik motorway terdekat Purwakarta) | tollgate | -6.52964,107.4325 | -1604.0,12893.4 | 36.0x7.6 | 48 | chunk5
+- Ciwareng | village | -6.529005,107.439796 | -796.9,12823.2 | 21.0x6.4 | 40 | chunk5
+- Pertamina | fuel | -6.528381,107.435474 | -1275.0,12754.2 | 22.0x4.9 | 84 | chunk5
+- SDN 2 Jatiluhur | school | -6.528238,107.421515 | -2819.2,12738.4 | 23.0x8.4 | 32 | chunk5
+- Jatiluhur | village | -6.527441,107.415798 | -3451.7,12650.3 | 21.0x6.4 | 40 | chunk5
+- Masjid | place_of_worship | -6.524828,107.398141 | -5404.9,12361.5 | 19.5x16.0 | 40 | chunk5
+- UPTD Puskesmas Maracang | hospital | -6.52406,107.435343 | -1289.5,12276.6 | 20.0x14.0 | 36 | chunk5
+- Ciseureuh | village | -6.522346,107.448671 | 184.9,12087.1 | 21.0x6.4 | 40 | chunk5
+- Maracang | village | -6.521527,107.433713 | -1469.9,11996.6 | 21.0x6.4 | 40 | chunk5
+- Mushola | place_of_worship | -6.52053,107.379919 | -7420.7,11886.4 | 19.5x16.0 | 40 | chunk5
+- Klinik Annisa | hospital | -6.519791,107.43242 | -1612.9,11804.7 | 20.0x14.0 | 36 | chunk5
+- Gereja | place_of_worship | -6.519664,107.396347 | -5603.4,11790.6 | 19.5x16.0 | 40 | chunk5
+- Gereja | place_of_worship | -6.519613,107.396678 | -5566.8,11785.0 | 19.5x16.0 | 40 | chunk5
+- Masjid | place_of_worship | -6.518961,107.393802 | -5884.9,11712.9 | 19.5x16.0 | 40 | chunk5
+- Mushola | place_of_worship | -6.518595,107.398379 | -5378.6,11672.5 | 19.5x16.0 | 40 | chunk5
+- Jatimekar | village | -6.518466,107.394361 | -5823.1,11658.2 | 21.0x6.4 | 40 | chunk5
+- Masjid | place_of_worship | -6.518161,107.392479 | -6031.3,11624.5 | 19.5x16.0 | 40 | chunk5
+- Cikopak | village | -6.518064,107.46527 | 2021.1,11613.8 | 21.0x6.4 | 40 | chunk5
+- Benteng | village | -6.517561,107.497236 | 5557.3,11558.2 | 21.0x6.4 | 40 | chunk5
+- Cipancur | village | -6.517486,107.538085 | 10076.1,11549.9 | 21.0x6.4 | 40 | chunk5
+- Cirangkong | village | -6.517131,107.522174 | 8316.0,11510.6 | 21.0x6.4 | 40 | chunk5
+- Masjid | place_of_worship | -6.515289,107.391957 | -6089.0,11307.0 | 19.5x16.0 | 40 | chunk5
+- Kadumekar | village | -6.515119,107.422235 | -2739.6,11288.2 | 21.0x6.4 | 40 | chunk5
+- Mulyamekar | village | -6.514757,107.453756 | 747.4,11248.2 | 21.0x6.4 | 40 | chunk5
+- RSIA ASRI | hospital | -6.514376,107.454165 | 792.6,11206.1 | 20.0x14.0 | 36 | chunk5
+- Masjid | place_of_worship | -6.513168,107.405931 | -4543.2,11072.6 | 19.5x16.0 | 40 | chunk5
+- Cempakasari | village | -6.512919,107.480303 | 3684.1,11045.0 | 21.0x6.4 | 40 | chunk5
+- Mushola | place_of_worship | -6.512485,107.403106 | -4855.7,10997.1 | 19.5x16.0 | 40 | chunk5
+- Musholla | place_of_worship | -6.511899,107.391435 | -6146.8,10932.3 | 19.5x16.0 | 40 | chunk5
+- Mushola | place_of_worship | -6.510173,107.405331 | -4609.6,10741.5 | 19.5x16.0 | 40 | chunk4
+- Mushola | place_of_worship | -6.510026,107.403477 | -4814.7,10725.3 | 19.5x16.0 | 40 | chunk4
+- Masjid | place_of_worship | -6.510025,107.398872 | -5324.1,10725.1 | 19.5x16.0 | 40 | chunk4
+- Masjid | place_of_worship | -6.509778,107.402114 | -4965.4,10697.8 | 19.5x16.0 | 40 | chunk4
+- Mushola | place_of_worship | -6.509727,107.402584 | -4913.5,10692.2 | 19.5x16.0 | 40 | chunk4
+- Mushola | place_of_worship | -6.508419,107.403871 | -4771.1,10547.6 | 19.5x16.0 | 40 | chunk4
+- Mushola | place_of_worship | -6.508369,107.402794 | -4890.2,10542.1 | 19.5x16.0 | 40 | chunk4
+- Mushola | place_of_worship | -6.508217,107.393166 | -5955.3,10525.3 | 19.5x16.0 | 40 | chunk4
+- Babakancikao | village | -6.508105,107.421527 | -2817.9,10512.9 | 21.0x6.4 | 40 | chunk4
+- Masjid Jami Nurul Jannah | place_of_worship | -6.508053,107.420438 | -2938.4,10507.2 | 19.5x16.0 | 40 | chunk4
+- Masjid | place_of_worship | -6.507651,107.397744 | -5448.9,10462.7 | 19.5x16.0 | 40 | chunk4
+- Masjid | place_of_worship | -6.507191,107.393002 | -5973.4,10411.9 | 19.5x16.0 | 40 | chunk4
+- Ciwangi | village | -6.506676,107.464271 | 1910.6,10354.9 | 21.0x6.4 | 40 | chunk4
+- Masjid | place_of_worship | -6.506456,107.39517 | -5733.6,10330.6 | 19.5x16.0 | 40 | chunk4
+- Masjid | place_of_worship | -6.505838,107.390368 | -6264.8,10262.3 | 19.5x16.0 | 40 | chunk4
+- RS Abdul Radjak Purwakarta | hospital | -6.50004,107.471426 | 2702.1,9621.4 | 20.0x14.0 | 36 | chunk4
+- Hegermanah | village | -6.499236,107.411141 | -3966.8,9532.5 | 21.0x6.4 | 40 | chunk4
+- Cikampui | village | -6.499172,107.493796 | 5176.7,9525.5 | 21.0x6.4 | 40 | chunk4
+- Cibening | village | -6.496507,107.472038 | 2769.8,9230.9 | 21.0x6.4 | 40 | chunk4
+- Cicadas | village | -6.491902,107.401228 | -5063.5,8721.8 | 21.0x6.4 | 40 | chunk4
+- Masjid Al-Mubarok | place_of_worship | -6.490487,107.447887 | 98.1,8565.4 | 19.5x16.0 | 40 | chunk4
+- Cijaya | village | -6.49026,107.500062 | 5869.9,8540.3 | 21.0x6.4 | 40 | chunk4
+- Siloam Hospitals Purwakarta | hospital | -6.488747,107.476467 | 3259.7,8373.1 | 20.0x14.0 | 36 | chunk4
+- Cigelam | village | -6.483737,107.451074 | 450.7,7819.3 | 21.0x6.4 | 40 | chunk4
+- Cilangkap | village | -6.483372,107.390829 | -6213.8,7778.9 | 21.0x6.4 | 40 | chunk4
+- Tegalega | village | -6.479061,107.372345 | -8258.6,7302.4 | 21.0x6.4 | 40 | chunk4
+- Bangunsari | village | -6.478747,107.479634 | 3610.1,7267.7 | 21.0x6.4 | 40 | chunk4
+- Dangdeur | village | -6.475805,107.463992 | 1879.7,6942.5 | 21.0x6.4 | 40 | chunk4
+- Cibungur | village | -6.470336,107.479945 | 3644.5,6337.9 | 21.0x6.4 | 40 | chunk4
+- Cibungur | station | -6.467838,107.479565 | 3602.5,6061.8 | 40.0x8.0 | 44 | chunk3
+- Masjid Darul Syariah | place_of_worship | -6.466455,107.445904 | -121.2,5908.9 | 19.5x16.0 | 40 | chunk3
+- Bright food and drink | supermarket | -6.465966,107.444822 | -240.9,5854.9 | 24.0x9.0 | 24 | chunk3
+- BP | fuel | -6.465246,107.444057 | -325.6,5775.3 | 22.0x4.9 | 84 | chunk3
+- Cimahi | village | -6.463354,107.518086 | 7863.8,5566.1 | 21.0x6.4 | 40 | chunk3
+- Wanakerta | village | -6.462181,107.46882 | 2413.8,5436.5 | 21.0x6.4 | 40 | chunk3
+- Masjid Tajug Gede Cilodong | place_of_worship | -6.453591,107.481926 | 3863.6,4486.9 | 19.5x16.0 | 40 | chunk3
+- Mulyasejati | village | -6.452349,107.361464 | -9462.3,4349.6 | 21.0x6.4 | 40 | chunk3
+- Cisaat | village | -6.450966,107.538128 | 10080.9,4196.8 | 21.0x6.4 | 40 | chunk3
+- Toko Encar | supermarket | -6.438839,107.478532 | 3488.2,2856.2 | 24.0x9.0 | 24 | chunk3
+- Karanganyar | village | -6.438474,107.392214 | -6060.6,2815.9 | 21.0x6.4 | 40 | chunk3
+- Pasar Induk Modern Cikopo-Purwakarta | marketplace | -6.437537,107.482443 | 3920.8,2712.3 | 32.0x8.0 | 56 | chunk3
+- Cijunti | village | -6.436377,107.519449 | 8014.6,2584.1 | 21.0x6.4 | 40 | chunk3
+- Karangmukti | village | -6.435401,107.502658 | 6157.1,2476.2 | 21.0x6.4 | 40 | chunk3
+- Cinangka | village | -6.433908,107.46794 | 2316.5,2311.2 | 21.0x6.4 | 40 | chunk3
+- Mulyasari | village | -6.433158,107.368074 | -8731.1,2228.3 | 21.0x6.4 | 40 | chunk3
+- Curug | village | -6.429659,107.383525 | -7021.8,1841.5 | 21.0x6.4 | 40 | chunk3
+- Gerbang Tol Cikampek Utama (titik motorway terdekat Cikampek) | tollgate | -6.429501,107.441612 | -596.0,1824.0 | 36.0x7.6 | 48 | chunk3
+- Pertamina | fuel | -6.428232,107.427483 | -2159.0,1683.7 | 22.0x4.9 | 84 | chunk3
+- Cikopomayak | village | -6.426978,107.482059 | 3878.3,1545.1 | 21.0x6.4 | 40 | chunk3
+- Kamojing | village | -6.421925,107.454871 | 870.7,986.6 | 21.0x6.4 | 40 | chunk2
+- SMA N 1 Kotabaru | school | -6.421132,107.472971 | 2873.0,898.9 | 23.0x8.4 | 32 | chunk2
+- Karisma Darusalam | school | -6.420158,107.482877 | 3968.8,791.2 | 23.0x8.4 | 32 | chunk2
+- SMP N 1 Kotabaru | school | -6.419699,107.469901 | 2533.4,740.5 | 23.0x8.4 | 32 | chunk2
+- Cibodas | village | -6.418329,107.495688 | 5386.0,589.1 | 21.0x6.4 | 40 | chunk2
+- SMK TRI MITRA KOTABARU | school | -6.417581,107.479847 | 3633.6,506.4 | 23.0x8.4 | 32 | chunk2
+- Cikampek Pusakan | village | -6.417511,107.454593 | 840.0,498.6 | 21.0x6.4 | 40 | chunk2
+- SMK PGRI Kotabaru | school | -6.416515,107.477144 | 3334.6,388.5 | 23.0x8.4 | 32 | chunk2
+- Pondok Pesantren al-Husna Cikampek | place_of_worship | -6.416298,107.461219 | 1573.0,364.6 | 19.5x16.0 | 40 | chunk2
+- Sarimulya | village | -6.416253,107.470793 | 2632.1,359.6 | 21.0x6.4 | 40 | chunk2
+- SMA PGRI Kotabaru | school | -6.416127,107.476978 | 3316.3,345.7 | 23.0x8.4 | 32 | chunk2
+- Cikampek Timur | village | -6.414632,107.462432 | 1707.1,180.4 | 21.0x6.4 | 40 | chunk2
+- Jomin Timur | village | -6.413357,107.488553 | 4596.7,39.5 | 21.0x6.4 | 40 | chunk2
+- Cimahi | village | -6.412713,107.376848 | -7760.5,-31.7 | 21.0x6.4 | 40 | chunk2
+- Masjid Jami Al Hidayah | place_of_worship | -6.412385,107.494388 | 5242.2,-68.0 | 19.5x16.0 | 40 | chunk2
+- Kalihurip | village | -6.410071,107.415989 | -3430.5,-323.8 | 21.0x6.4 | 40 | chunk2
+- MTs Al Ahliyah | school | -6.41002,107.476395 | 3251.8,-329.4 | 23.0x8.4 | 32 | chunk2
+- MA Al Ahliyah | school | -6.409995,107.476764 | 3292.6,-332.2 | 23.0x8.4 | 32 | chunk2
+- Bakan Maja | village | -6.409912,107.477074 | 3326.9,-341.3 | 21.0x6.4 | 40 | chunk2
+- Masjid Al Ahliyah | place_of_worship | -6.409815,107.476086 | 3217.6,-352.1 | 19.5x16.0 | 40 | chunk2
+- Pasar Cikampek | marketplace | -6.4092462,107.4610845 | 1558.1,-414.9 | 32.0x8.0 | 56 | chunk2
+- Pasar Cikampek | marketplace | -6.409098,107.463345 | 1808.1,-431.3 | 32.0x8.0 | 56 | chunk2
+- Cikampek | town | -6.408848,107.463019 | 1772.1,-459.0 | 40.0x14.0 | 36 | chunk2
+- Fly Over Cikampek | flyover | -6.4085,107.458 | 1216.9,-497.4 | 60.0x7.7 | 60 | chunk2
+- POM mini | fuel | -6.408379,107.464418 | 1926.8,-510.8 | 22.0x4.9 | 84 | chunk2
+- Pom mini | fuel | -6.407541,107.462388 | 1702.3,-603.4 | 22.0x4.9 | 84 | chunk2
+- SDN Cikampek Utara I | school | -6.407418,107.462523 | 1717.2,-617.0 | 23.0x8.4 | 32 | chunk2
+- Cikampek Kota | village | -6.406903,107.461792 | 1636.3,-674.0 | 21.0x6.4 | 40 | chunk2
+- Cikampek | station | -6.40643,107.458907 | 1317.2,-726.2 | 40.0x8.0 | 44 | chunk2
+- Pucing | village | -6.40622,107.465429 | 2038.7,-749.5 | 21.0x6.4 | 40 | chunk2
+- Masjid Al Hidayah | place_of_worship | -6.405985,107.465597 | 2057.3,-775.4 | 19.5x16.0 | 40 | chunk2
+- SDN Pucung 4 | school | -6.405408,107.469925 | 2536.0,-839.2 | 23.0x8.4 | 32 | chunk2
+- SD Negeri Pucung 4 | school | -6.405321,107.469905 | 2533.8,-848.8 | 23.0x8.4 | 32 | chunk2
+- Pangulah Selatan | village | -6.403355,107.48981 | 4735.8,-1066.2 | 21.0x6.4 | 40 | chunk2
+- Masjid Nurul Ikhwan | place_of_worship | -6.403019,107.492356 | 5017.4,-1103.3 | 19.5x16.0 | 40 | chunk2
+- SD Negeri Pucung 5 | school | -6.402108,107.46621 | 2125.1,-1204.0 | 23.0x8.4 | 32 | chunk2
+- SD Negeri Dawuan Barat III | school | -6.401047,107.421499 | -2821.0,-1321.3 | 23.0x8.4 | 32 | chunk2
+- Cikampek Utara | village | -6.400815,107.460816 | 1528.4,-1346.9 | 21.0x6.4 | 40 | chunk2
+- RS Karya Husada | hospital | -6.400729,107.444093 | -321.6,-1356.4 | 20.0x14.0 | 36 | chunk2
+- Barugbug | village | -6.400321,107.531253 | 9320.4,-1401.5 | 21.0x6.4 | 40 | chunk2
+- Puskesmas Kec. Kota Baru | hospital | -6.400083,107.479416 | 3586.0,-1427.8 | 20.0x14.0 | 36 | chunk2
+- SD Negeri Pucung 2 | school | -6.399896,107.468586 | 2387.9,-1448.5 | 23.0x8.4 | 32 | chunk2
+- Cikampek Barat | village | -6.398906,107.460355 | 1477.4,-1558.0 | 21.0x6.4 | 40 | chunk2
+- Masjid Jami'e Nurul Ihsan | place_of_worship | -6.397463,107.470682 | 2619.8,-1717.5 | 19.5x16.0 | 40 | chunk2
+- SD Negeri 2 Dawuan Barat | school | -6.39689,107.423347 | -2616.6,-1780.8 | 23.0x8.4 | 32 | chunk2
+- Wancimekar | village | -6.396571,107.47618 | 3228.0,-1816.1 | 21.0x6.4 | 40 | chunk2
+- Kotabaru | town | -6.396278,107.480296 | 3683.3,-1848.4 | 40.0x14.0 | 36 | chunk2
+- Dawuan Tengah | village | -6.396102,107.433994 | -1438.8,-1867.9 | 21.0x6.4 | 40 | chunk2
+- Sumurkondang | village | -6.395972,107.379403 | -7477.8,-1882.3 | 21.0x6.4 | 40 | chunk2
+- SMP/SMK TI Muhammadiah Cikampek | school | -6.39474,107.465453 | 2041.3,-2018.5 | 23.0x8.4 | 32 | chunk2
+- Situdam | village | -6.393758,107.530405 | 9226.5,-2127.0 | 21.0x6.4 | 40 | chunk2
+- Dawuan Barat | village | -6.393159,107.42245 | -2715.8,-2193.2 | 21.0x6.4 | 40 | chunk2
+- Dawuan | station | -6.393108,107.433347 | -1510.3,-2198.9 | 40.0x8.0 | 44 | chunk2
+- Dawuan Timur | village | -6.393074,107.447705 | 78.0,-2202.6 | 21.0x6.4 | 40 | chunk2
+- Kutapohaci | village | -6.39284,107.361572 | -9450.3,-2228.5 | 21.0x6.4 | 40 | chunk2
+- Masjid Al Ikhlas | place_of_worship | -6.392781,107.433244 | -1521.7,-2235.0 | 19.5x16.0 | 40 | chunk2
+- Pangulah Utara | village | -6.391682,107.491457 | 4918.0,-2356.5 | 21.0x6.4 | 40 | chunk2
+- SMK MUHAMMADIYAH 3 CIKAMPEK | school | -6.390456,107.406364 | -4495.3,-2492.0 | 23.0x8.4 | 32 | chunk2
+- Taman kanak-kanak | school | -6.390159,107.495032 | 5313.5,-2524.8 | 23.0x8.4 | 32 | chunk2
+- Pertamina | fuel | -6.389809,107.396376 | -5600.2,-2563.5 | 22.0x4.9 | 84 | chunk2
+- Tamelang | village | -6.389512,107.39934 | -5272.3,-2596.4 | 21.0x6.4 | 40 | chunk2
+- Purwasari | village | -6.389108,107.409403 | -4159.1,-2641.0 | 21.0x6.4 | 40 | chunk2
+- SDN Purwasari I | school | -6.388229,107.404108 | -4744.9,-2738.2 | 23.0x8.4 | 32 | chunk2
+- Masjid Al-Fath | place_of_worship | -6.387091,107.465142 | 2006.9,-2864.0 | 19.5x16.0 | 40 | chunk2
+- RedDoorz | hotel | -6.386876,107.400865 | -5103.6,-2887.7 | 17.0x25.0 | 24 | chunk2
+- Pangulah Baru | village | -6.385011,107.498973 | 5749.4,-3093.9 | 21.0x6.4 | 40 | chunk2
+- Balonggandu | village | -6.384949,107.510533 | 7028.2,-3100.8 | 21.0x6.4 | 40 | chunk2
+- Mekarjaya | village | -6.383883,107.393031 | -5970.2,-3218.6 | 21.0x6.4 | 40 | chunk2
+- Walahar | village | -6.381667,107.368954 | -8633.7,-3463.5 | 21.0x6.4 | 40 | chunk1
+- SPBU Pancawati | fuel | -6.375138,107.386571 | -6684.9,-4185.3 | 22.0x4.9 | 84 | chunk1
+- Masjid Al-A'maal | place_of_worship | -6.375032,107.385073 | -6850.6,-4197.0 | 19.5x16.0 | 40 | chunk1
+- Sukarsari | village | -6.374543,107.417107 | -3306.9,-4251.0 | 21.0x6.4 | 40 | chunk1
+- Pancawati | village | -6.373534,107.382977 | -7082.4,-4362.6 | 21.0x6.4 | 40 | chunk1
+- Mekarsari | village | -6.371984,107.521178 | 8205.8,-4533.9 | 21.0x6.4 | 40 | chunk1
+- Kosambi | station | -6.369083,107.374787 | -7988.4,-4854.6 | 40.0x8.0 | 44 | chunk1
+- Pertamina | fuel | -6.368483,107.36145 | -9463.8,-4920.9 | 22.0x4.9 | 84 | chunk1
+- SMPN Kosambi | school | -6.36846,107.369261 | -8599.8,-4923.5 | 23.0x8.4 | 32 | chunk1
+- SPBU | fuel | -6.367468,107.368236 | -8713.1,-5033.1 | 22.0x4.9 | 84 | chunk1
+- Karanganom | village | -6.366994,107.441783 | -577.1,-5085.5 | 21.0x6.4 | 40 | chunk1
+- Duren | village | -6.366075,107.371254 | -8379.3,-5187.1 | 21.0x6.4 | 40 | chunk1
+- Cengkong | village | -6.365672,107.395306 | -5718.6,-5231.6 | 21.0x6.4 | 40 | chunk1
+- Jatisari | village | -6.364477,107.529373 | 9112.4,-5363.7 | 21.0x6.4 | 40 | chunk1
+- Kalijati | village | -6.363539,107.505641 | 6487.1,-5467.4 | 21.0x6.4 | 40 | chunk1
+- Masjid tajul falah | place_of_worship | -6.363118,107.3624 | -9358.7,-5514.0 | 19.5x16.0 | 40 | chunk1
+- Tegalsari | village | -6.362729,107.425303 | -2400.2,-5557.0 | 21.0x6.4 | 40 | chunk1
+- Cibalongsari | village | -6.362499,107.362328 | -9366.7,-5582.4 | 21.0x6.4 | 40 | chunk1
+- Masjid Al-Kautsar | place_of_worship | -6.362498,107.389023 | -6413.6,-5582.5 | 19.5x16.0 | 40 | chunk1
+- MASJID JAMIE ASHHABUL JANNAH | place_of_worship | -6.360313,107.36217 | -9384.2,-5824.0 | 19.5x16.0 | 40 | chunk1
+- SMAN 1 KLARI | school | -6.360286,107.377807 | -7654.4,-5827.0 | 23.0x8.4 | 32 | chunk1
+- Parakanmulya | village | -6.359952,107.470721 | 2624.1,-5863.9 | 21.0x6.4 | 40 | chunk1
+- Masjid Jamie An-Nada | place_of_worship | -6.359106,107.360798 | -9536.0,-5957.4 | 19.5x16.0 | 40 | chunk1
+- Citarik | village | -6.35741,107.459536 | 1386.8,-6144.9 | 21.0x6.4 | 40 | chunk1
+- Musholla Al Ikhlas | place_of_worship | -6.355625,107.361487 | -9459.7,-6342.2 | 19.5x16.0 | 40 | chunk1
+- Masjid Al-Ghomidi | place_of_worship | -6.354699,107.383735 | -6998.6,-6444.6 | 19.5x16.0 | 40 | chunk1
+- Mushalla Ar-Rahman | place_of_worship | -6.354035,107.385315 | -6823.8,-6518.0 | 19.5x16.0 | 40 | chunk1
+- Pasirmalang | town | -6.353335,107.46676 | 2185.9,-6595.4 | 40.0x14.0 | 36 | chunk1
+- Telarsari | village | -6.353153,107.514288 | 7443.6,-6615.5 | 21.0x6.4 | 40 | chunk1
+- Karangsari | village | -6.353045,107.421793 | -2788.5,-6627.4 | 21.0x6.4 | 40 | chunk1
+- RS Fikri Medika | hospital | -6.352104,107.378153 | -7616.1,-6731.4 | 20.0x14.0 | 36 | chunk1
+- RS Citra Sari Husada - Intan Barokah | hospital | -6.349795,107.377421 | -7697.1,-6986.7 | 20.0x14.0 | 36 | chunk1
+- Parakan | village | -6.348928,107.466122 | 2115.3,-7082.5 | 21.0x6.4 | 40 | chunk1
+- Kamurang | village | -6.347716,107.474407 | 3031.9,-7216.5 | 21.0x6.4 | 40 | chunk1
+- Tirtasari | village | -6.345844,107.43427 | -1408.2,-7423.4 | 21.0x6.4 | 40 | chunk1
+- Darawolong | village | -6.341283,107.408614 | -4246.4,-7927.6 | 21.0x6.4 | 40 | chunk1
+
+Katalog mesin: `katalog-penempatan.json`. Catatan jujur: bentuk tiap objek template prosedural per kategori (bukan replika foto bangunan aslinya); posisi/nama/kategori nyata dari OSM. Desa = klaster rumah, tempat ibadah = bangunan+menara, stasiun = peron+kanopi, SPBU = kanopi+pompa, pasar = los beratap, flyover/gerbang tol = dek+tiang/gardu.
