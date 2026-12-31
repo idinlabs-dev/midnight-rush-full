@@ -1,0 +1,59 @@
+name: Build Android Midnight Rush
+
+# Jalankan manual dari tab Actions > Build Android Midnight Rush > Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versi APK (kosongkan = pakai bundleVersion project, sekarang 0.9.1)"
+        required: false
+        type: string
+
+jobs:
+  build-android:
+    name: Build APK Android (IL2CPP ARM64)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Cache Library Unity
+        uses: actions/cache@v4
+        with:
+          path: project/Library
+          key: Library-Android-6000.7.1f1-${{ hashFiles('project/Assets/**', 'project/Packages/**', 'project/ProjectSettings/**') }}
+          restore-keys: |
+            Library-Android-6000.7.1f1-
+
+      - name: Build Unity Android
+        uses: game-ci/unity-builder@v4
+        env:
+          # Lisensi Unity Personal: isi dari file .ulf aktivasi (lihat CARA-BUILD.md)
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: project
+          unityVersion: 6000.7.1f1
+          targetPlatform: Android
+          buildName: MidnightRush
+          versioning: Custom
+          version: ${{ inputs.version || '0.9.1' }}
+          # Signing dari secrets, keystore TIDAK ada di repo.
+          # Sumber keystore: Google Drive folder "Midnight Rush Keystore".
+          androidKeystoreName: midnight-rush.keystore
+          androidKeystoreBase64: ${{ secrets.KEYSTORE_BASE64 }}
+          androidKeystorePass: ${{ secrets.KEYSTORE_PASSWORD }}
+          androidKeyaliasName: ${{ secrets.KEY_ALIAS }}
+          androidKeyaliasPass: ${{ secrets.KEYSTORE_PASSWORD }}
+          androidExportType: androidPackage
+          androidSymbolType: none
+
+      - name: Upload APK sebagai artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MidnightRush-Android-APK
+          path: build/Android/*.apk
+          if-no-files-found: error
