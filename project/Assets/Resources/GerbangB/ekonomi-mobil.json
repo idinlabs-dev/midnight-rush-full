@@ -1,0 +1,331 @@
+{
+ "_catatan": "ANGKA SEMENTARA untuk dituning dari tes HP. Urutan mobil WAJIB sama dengan Bootstrap.CarNames: 0..8 lama, 9..13 mobil baru, 14..41 mobil sport.",
+ "hadiahPosisi": [
+  2500,
+  1800,
+  1300,
+  900
+ ],
+ "koinAwalPemainBaru": 3000,
+ "mobil": [
+  {
+   "hargaKoin": 55000,
+   "key": "veloce_rosso",
+   "nama": "VELOCE ROSSO",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 18000,
+   "key": "bavaria_gt",
+   "nama": "BAVARIA GT",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 24000,
+   "key": "stuttgart_s",
+   "nama": "STUTTGART S",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 32000,
+   "key": "albion_aero",
+   "nama": "ALBION AERO",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 42000,
+   "key": "toro_wedge",
+   "nama": "TORO WEDGE",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 75000,
+   "key": "alsace_royale",
+   "nama": "ALSACE ROYALE",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 0,
+   "key": "street_tuner",
+   "nama": "STREET TUNER",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 6000,
+   "key": "rally",
+   "nama": "RALLY",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 8000,
+   "key": "drift",
+   "nama": "DRIFT",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 9000,
+   "key": "kencana_saga",
+   "nama": "KENCANA SAGA",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 26000,
+   "key": "banteng_v8",
+   "nama": "BANTENG V8",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 68000,
+   "key": "arjuna_hyper",
+   "nama": "ARJUNA HYPER",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 14000,
+   "key": "rimba_rally",
+   "nama": "RIMBA RALLY",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 17000,
+   "key": "senja_drift",
+   "nama": "SENJA DRIFT",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 85000,
+   "key": "veloce_quaranta",
+   "nama": "VELOCE QUARANTA",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 95000,
+   "key": "toro_svj",
+   "nama": "TORO SVJ",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 98000,
+   "key": "albion_senna",
+   "nama": "ALBION SENNA",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 38000,
+   "key": "senja_supra_mk4",
+   "nama": "SENJA SUPRA MK4",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 32000,
+   "key": "senja_rx7_fd",
+   "nama": "SENJA RX-7 FD",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 120000,
+   "key": "alsace_chiron",
+   "nama": "ALSACE CHIRON",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 88000,
+   "key": "toro_sto",
+   "nama": "TORO STO",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 110000,
+   "key": "veloce_sf90",
+   "nama": "VELOCE SF90",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 82000,
+   "key": "stuttgart_gt3rs",
+   "nama": "STUTTGART GT3 RS",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 72000,
+   "key": "senja_gtr_r35",
+   "nama": "SENJA GT-R R35",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 68000,
+   "key": "bavaria_m4_csl",
+   "nama": "BAVARIA M4 CSL",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 125000,
+   "key": "alsace_divo",
+   "nama": "ALSACE DIVO",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 115000,
+   "key": "toro_revuelto",
+   "nama": "TORO REVUELTO",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 118000,
+   "key": "veloce_laferrari",
+   "nama": "VELOCE LAFERRARI",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 112000,
+   "key": "albion_p1",
+   "nama": "ALBION P1",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 105000,
+   "key": "albion_f1",
+   "nama": "ALBION F1",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 90000,
+   "key": "stuttgart_taycan",
+   "nama": "STUTTGART TAYCAN",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 42000,
+   "key": "senja_gr_supra",
+   "nama": "SENJA GR SUPRA",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 78000,
+   "key": "senja_nsx",
+   "nama": "SENJA NSX",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 80000,
+   "key": "bavaria_r8",
+   "nama": "BAVARIA R8 V10",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 122000,
+   "key": "stuttgart_amg_one",
+   "nama": "STUTTGART AMG ONE",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 92000,
+   "key": "stuttgart_amg_gt_bs",
+   "nama": "STUTTGART AMG GT BS",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 100000,
+   "key": "albion_ford_gt",
+   "nama": "ALBION FORD GT",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 76000,
+   "key": "banteng_corvette_z06",
+   "nama": "BANTENG CORVETTE Z06",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 74000,
+   "key": "banteng_viper_acr",
+   "nama": "BANTENG VIPER ACR",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 130000,
+   "key": "arjuna_jesko",
+   "nama": "ARJUNA JESKO",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 124000,
+   "key": "veloce_huayra",
+   "nama": "VELOCE HUAYRA",
+   "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 128000,
+   "key": "albion_valkyrie",
+   "nama": "ALBION VALKYRIE",
+   "terbukaAwal": true
+  }
+ ],
+ "pengaliBonusDrift": 0.6,
+ "upgrade": {
+  "_catatan": "Tingkat 0 Stok, 1 Jalanan, 2 Pro, 3 Balap. harga = biaya naik KE tingkat itu. pengali diterapkan ke stat dasar CarStats/CarPhysics; tingkat 0 selalu 1.0 (rasa stok tidak berubah).",
+  "ban": {
+   "harga": [
+    0,
+    2000,
+    5000,
+    10000
+   ],
+   "pengaliGrip": [
+    1,
+    1.04,
+    1.08,
+    1.13
+   ]
+  },
+  "mesin": {
+   "harga": [
+    0,
+    2500,
+    6000,
+    12000
+   ],
+   "pengaliAkselerasi": [
+    1,
+    1.05,
+    1.1,
+    1.16
+   ],
+   "pengaliTopSpeed": [
+    1,
+    1.03,
+    1.06,
+    1.1
+   ]
+  },
+  "nitro": {
+   "harga": [
+    0,
+    2000,
+    5000,
+    11000
+   ],
+   "pengaliKapasitas": [
+    1,
+    1.15,
+    1.3,
+    1.5
+   ]
+  },
+  "rem": {
+   "harga": [
+    0,
+    1500,
+    4000,
+    8000
+   ],
+   "pengaliRem": [
+    1,
+    1.08,
+    1.16,
+    1.25
+   ]
+  }
+ },
+ "bonusMenangPertama": 1500
+}

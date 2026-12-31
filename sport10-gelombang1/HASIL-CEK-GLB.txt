@@ -1,0 +1,11 @@
+toro_revuelto      HD      tris= 192644  P x L x T = 5.08 x 2.24 x 1.16 m  6.06 MB  node/material kurang: tidak ada
+toro_revuelto      mobile  tris=  51000  P x L x T = 5.07 x 2.24 x 1.16 m  1.71 MB  node/material kurang: tidak ada
+veloce_sf90        HD      tris= 178336  P x L x T = 4.83 x 2.16 x 1.19 m  5.71 MB  node/material kurang: tidak ada
+veloce_sf90        mobile  tris=  46150  P x L x T = 4.83 x 2.16 x 1.19 m  1.55 MB  node/material kurang: tidak ada
+alsace_chiron      HD      tris= 189638  P x L x T = 4.66 x 2.25 x 1.21 m  6.28 MB  node/material kurang: tidak ada
+alsace_chiron      mobile  tris=  50090  P x L x T = 4.65 x 2.25 x 1.21 m  1.78 MB  node/material kurang: tidak ada
+albion_senna       HD      tris= 180676  P x L x T = 4.86 x 2.27 x 1.23 m  6.02 MB  node/material kurang: tidak ada
+albion_senna       mobile  tris=  46436  P x L x T = 4.86 x 2.27 x 1.23 m  1.64 MB  node/material kurang: tidak ada
+stuttgart_gt3rs    HD      tris= 181138  P x L x T = 4.68 x 1.98 x 1.35 m  5.91 MB  node/material kurang: tidak ada
+stuttgart_gt3rs    mobile  tris=  46418  P x L x T = 4.67 x 1.98 x 1.35 m  1.60 MB  node/material kurang: tidak ada
+Catatan: L = lebar termasuk spion; P termasuk splitter/diffuser.

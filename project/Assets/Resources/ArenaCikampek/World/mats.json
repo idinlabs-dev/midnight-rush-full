@@ -1,0 +1,814 @@
+{
+"items": [
+{
+"name": "aspal",
+"d": "aspal_d",
+"n": "aspal_n",
+"a": "aspal_a",
+"col": [
+1.05,
+1.05,
+1.08
+],
+"rough": 0.9,
+"metal": 0.0,
+"tile": 6,
+"cut": false
+},
+{
+"name": "marka",
+"d": "marka_d",
+"n": "marka_n",
+"a": "marka_a",
+"col": [
+0.93,
+0.93,
+0.9
+],
+"rough": 0.65,
+"metal": 0.0,
+"tile": 1.2,
+"cut": false
+},
+{
+"name": "marka_kuning",
+"d": "marka_d",
+"n": "marka_n",
+"a": "marka_a",
+"col": [
+0.97,
+0.73,
+0.1
+],
+"rough": 0.65,
+"metal": 0.0,
+"tile": 1.2,
+"cut": false
+},
+{
+"name": "tanah",
+"d": "tanah_d",
+"n": "tanah_n",
+"a": "tanah_a",
+"col": [
+0.84,
+0.88,
+0.8
+],
+"rough": 1,
+"metal": 0.0,
+"tile": 4,
+"cut": false
+},
+{
+"name": "kerikil",
+"d": "kerikil_d",
+"n": "kerikil_n",
+"a": "kerikil_a",
+"col": [
+0.8,
+0.76,
+0.7
+],
+"rough": 1,
+"metal": 0.0,
+"tile": 2.5,
+"cut": false
+},
+{
+"name": "rumput",
+"d": "rumput_d",
+"n": "rumput_n",
+"a": "rumput_a",
+"col": [
+0.7,
+0.98,
+0.52
+],
+"rough": 1,
+"metal": 0.0,
+"tile": 5,
+"cut": false
+},
+{
+"name": "lumpur",
+"d": "rumput_d",
+"n": "rumput_n",
+"a": "rumput_a",
+"col": [
+0.4,
+0.52,
+0.34
+],
+"rough": 0.18,
+"metal": 0.0,
+"tile": 5,
+"cut": false
+},
+{
+"name": "beton",
+"d": "beton_d",
+"n": "beton_n",
+"a": "beton_a",
+"col": [
+1.5,
+1.48,
+1.42
+],
+"rough": 0.95,
+"metal": 0.0,
+"tile": 3,
+"cut": false
+},
+{
+"name": "beton_gelap",
+"d": "beton_d",
+"n": "beton_n",
+"a": "beton_a",
+"col": [
+0.9,
+0.9,
+0.9
+],
+"rough": 0.9,
+"metal": 0.0,
+"tile": 3,
+"cut": false
+},
+{
+"name": "paving",
+"d": "paving_d",
+"n": "paving_n",
+"a": "paving_a",
+"col": [
+1.05,
+1.0,
+0.96
+],
+"rough": 0.95,
+"metal": 0.0,
+"tile": 2.5,
+"cut": false
+},
+{
+"name": "cat_putih",
+"d": "plaster_d",
+"n": "plaster_n",
+"a": "plaster_a",
+"col": [
+1,
+0.98,
+0.94
+],
+"rough": 0.9,
+"metal": 0.0,
+"tile": 3,
+"cut": false
+},
+{
+"name": "cat_krem",
+"d": "plaster_d",
+"n": "plaster_n",
+"a": "plaster_a",
+"col": [
+1,
+0.9,
+0.7
+],
+"rough": 0.9,
+"metal": 0.0,
+"tile": 3,
+"cut": false
+},
+{
+"name": "cat_hijau",
+"d": "plaster_d",
+"n": "plaster_n",
+"a": "plaster_a",
+"col": [
+0.66,
+0.86,
+0.66
+],
+"rough": 0.9,
+"metal": 0.0,
+"tile": 3,
+"cut": false
+},
+{
+"name": "cat_biru",
+"d": "plaster_d",
+"n": "plaster_n",
+"a": "plaster_a",
+"col": [
+0.62,
+0.78,
+0.93
+],
+"rough": 0.9,
+"metal": 0.0,
+"tile": 3,
+"cut": false
+},
+{
+"name": "cat_pink",
+"d": "plaster_d",
+"n": "plaster_n",
+"a": "plaster_a",
+"col": [
+0.98,
+0.74,
+0.7
+],
+"rough": 0.9,
+"metal": 0.0,
+"tile": 3,
+"cut": false
+},
+{
+"name": "cat_kuning",
+"d": "plaster_d",
+"n": "plaster_n",
+"a": "plaster_a",
+"col": [
+1,
+0.83,
+0.42
+],
+"rough": 0.9,
+"metal": 0.0,
+"tile": 3,
+"cut": false
+},
+{
+"name": "cat_oranye",
+"d": "plaster_d",
+"n": "plaster_n",
+"a": "plaster_a",
+"col": [
+0.96,
+0.58,
+0.34
+],
+"rough": 0.9,
+"metal": 0.0,
+"tile": 3,
+"cut": false
+},
+{
+"name": "cat_abu",
+"d": "plaster_d",
+"n": "plaster_n",
+"a": "plaster_a",
+"col": [
+0.74,
+0.74,
+0.76
+],
+"rough": 0.9,
+"metal": 0.0,
+"tile": 3,
+"cut": false
+},
+{
+"name": "bata",
+"d": "bata_d",
+"n": "bata_n",
+"a": "bata_a",
+"col": [
+1,
+1,
+1
+],
+"rough": 1.0,
+"metal": 0.0,
+"tile": 2,
+"cut": false
+},
+{
+"name": "genteng",
+"d": "genteng_d",
+"n": "genteng_n",
+"a": "genteng_a",
+"col": [
+1,
+0.95,
+0.92
+],
+"rough": 0.85,
+"metal": 0.0,
+"tile": 2.2,
+"cut": false
+},
+{
+"name": "genteng_tua",
+"d": "genteng2_d",
+"n": "genteng2_n",
+"a": "genteng2_a",
+"col": [
+0.95,
+0.9,
+0.88
+],
+"rough": 0.9,
+"metal": 0.0,
+"tile": 2.4,
+"cut": false
+},
+{
+"name": "genteng_biru",
+"d": "genteng2_d",
+"n": "genteng2_n",
+"a": "genteng2_a",
+"col": [
+0.35,
+0.55,
+0.85
+],
+"rough": 0.6,
+"metal": 0.0,
+"tile": 2.4,
+"cut": false
+},
+{
+"name": "seng",
+"d": "seng_d",
+"n": "seng_n",
+"a": "seng_a",
+"col": [
+1.1,
+1.12,
+1.15
+],
+"rough": 0.55,
+"metal": 0.6,
+"tile": 2,
+"cut": false
+},
+{
+"name": "seng_merah",
+"d": "seng_d",
+"n": "seng_n",
+"a": "seng_a",
+"col": [
+0.95,
+0.35,
+0.28
+],
+"rough": 0.6,
+"metal": 0.3,
+"tile": 2,
+"cut": false
+},
+{
+"name": "rolling",
+"d": "rolling_d",
+"n": "rolling_n",
+"a": "rolling_a",
+"col": [
+0.95,
+0.97,
+1
+],
+"rough": 0.55,
+"metal": 0.4,
+"tile": 2,
+"cut": false
+},
+{
+"name": "kayu",
+"d": "kayu_d",
+"n": "kayu_n",
+"a": "kayu_a",
+"col": [
+0.82,
+0.6,
+0.42
+],
+"rough": 0.8,
+"metal": 0.0,
+"tile": 1.5,
+"cut": false
+},
+{
+"name": "kulit",
+"d": "kulit_d",
+"n": "kulit_n",
+"a": "kulit_a",
+"col": [
+1,
+0.95,
+0.9
+],
+"rough": 1,
+"metal": 0.0,
+"tile": 1.6,
+"cut": false
+},
+{
+"name": "kulit_kelapa",
+"d": "kelapa_d",
+"n": "kelapa_n",
+"a": "kelapa_a",
+"col": [
+1,
+1,
+1
+],
+"rough": 1.0,
+"metal": 0.0,
+"tile": 1.4,
+"cut": false
+},
+{
+"name": "keramik",
+"d": "keramik_d",
+"n": "keramik_n",
+"a": "keramik_a",
+"col": [
+1.1,
+1.1,
+1.1
+],
+"rough": 0.4,
+"metal": 0.0,
+"tile": 2.4,
+"cut": false
+},
+{
+"name": "kaca",
+"d": "kaca_d",
+"n": "kaca_n",
+"a": "kaca_a",
+"col": [
+0.13,
+0.18,
+0.23
+],
+"rough": 0.07,
+"metal": 0.3,
+"tile": 3,
+"cut": false
+},
+{
+"name": "logam",
+"d": "logam_d",
+"n": "logam_n",
+"a": "logam_a",
+"col": [
+0.68,
+0.7,
+0.72
+],
+"rough": 0.36,
+"metal": 0.9,
+"tile": 1.5,
+"cut": false
+},
+{
+"name": "logam_gelap",
+"d": "logam_d",
+"n": "logam_n",
+"a": "logam_a",
+"col": [
+0.19,
+0.2,
+0.22
+],
+"rough": 0.5,
+"metal": 0.7,
+"tile": 1.5,
+"cut": false
+},
+{
+"name": "emas",
+"d": "emas_d",
+"n": "emas_n",
+"a": "emas_a",
+"col": [
+0.98,
+0.78,
+0.32
+],
+"rough": 0.28,
+"metal": 1.0,
+"tile": 1.0,
+"cut": false
+},
+{
+"name": "kubah",
+"d": "kubah_d",
+"n": "kubah_n",
+"a": "kubah_a",
+"col": [
+0.13,
+0.6,
+0.46
+],
+"rough": 0.3,
+"metal": 0.55,
+"tile": 1.6,
+"cut": false
+},
+{
+"name": "plastik_merah",
+"d": "cat_mobil_d",
+"n": "cat_mobil_n",
+"a": "cat_mobil_a",
+"col": [
+0.78,
+0.07,
+0.08
+],
+"rough": 0.35,
+"metal": 0.0,
+"tile": 1.6,
+"cut": false
+},
+{
+"name": "plastik_putih",
+"d": "cat_mobil_d",
+"n": "cat_mobil_n",
+"a": "cat_mobil_a",
+"col": [
+0.92,
+0.92,
+0.92
+],
+"rough": 0.35,
+"metal": 0.0,
+"tile": 1.6,
+"cut": false
+},
+{
+"name": "plastik_biru",
+"d": "cat_mobil_d",
+"n": "cat_mobil_n",
+"a": "cat_mobil_a",
+"col": [
+0.08,
+0.28,
+0.7
+],
+"rough": 0.4,
+"metal": 0.0,
+"tile": 1.6,
+"cut": false
+},
+{
+"name": "plastik_oranye",
+"d": "cat_mobil_d",
+"n": "cat_mobil_n",
+"a": "cat_mobil_a",
+"col": [
+0.95,
+0.45,
+0.05
+],
+"rough": 0.45,
+"metal": 0.0,
+"tile": 1.6,
+"cut": false
+},
+{
+"name": "plastik_hijau",
+"d": "cat_mobil_d",
+"n": "cat_mobil_n",
+"a": "cat_mobil_a",
+"col": [
+0.08,
+0.45,
+0.25
+],
+"rough": 0.4,
+"metal": 0.0,
+"tile": 1.6,
+"cut": false
+},
+{
+"name": "plastik_kuning",
+"d": "cat_mobil_d",
+"n": "cat_mobil_n",
+"a": "cat_mobil_a",
+"col": [
+0.95,
+0.76,
+0.08
+],
+"rough": 0.4,
+"metal": 0.0,
+"tile": 1.6,
+"cut": false
+},
+{
+"name": "karet",
+"d": "karet_d",
+"n": "karet_n",
+"a": "karet_a",
+"col": [
+0.075,
+0.075,
+0.08
+],
+"rough": 0.9,
+"metal": 0.0,
+"tile": 0.9,
+"cut": false
+},
+{
+"name": "gelap",
+"d": "gelap_d",
+"n": "gelap_n",
+"a": "gelap_a",
+"col": [
+0.09,
+0.085,
+0.08
+],
+"rough": 0.9,
+"metal": 0.0,
+"tile": 1.5,
+"cut": false
+},
+{
+"name": "papan",
+"d": "papan",
+"n": "",
+"a": "",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.6,
+"metal": 0.0,
+"tile": 2.0,
+"cut": false
+},
+{
+"name": "daun",
+"d": "daun",
+"n": "",
+"a": "",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.9,
+"metal": 0.0,
+"tile": 2.0,
+"cut": true
+},
+{
+"name": "semak",
+"d": "semak",
+"n": "",
+"a": "",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.9,
+"metal": 0.0,
+"tile": 2.0,
+"cut": true
+},
+{
+"name": "pelepah",
+"d": "pelepah",
+"n": "",
+"a": "",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.9,
+"metal": 0.0,
+"tile": 2.0,
+"cut": true
+},
+{
+"name": "pisang",
+"d": "pisang",
+"n": "",
+"a": "",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.9,
+"metal": 0.0,
+"tile": 2.0,
+"cut": true
+},
+{
+"name": "padi",
+"d": "padi",
+"n": "",
+"a": "",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.9,
+"metal": 0.0,
+"tile": 2.0,
+"cut": true
+},
+{
+"name": "ilalang",
+"d": "ilalang",
+"n": "",
+"a": "",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.9,
+"metal": 0.0,
+"tile": 2.0,
+"cut": true
+},
+{
+"name": "jalan",
+"d": "jalan_d",
+"n": "jalan_n",
+"a": "jalan_a",
+"col": [
+1.08,
+1.08,
+1.1
+],
+"rough": 0.92,
+"metal": 0.0,
+"tile": 6,
+"cut": false
+},
+{
+"name": "kendaraan",
+"d": "kendaraan",
+"n": "",
+"a": "",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.24,
+"metal": 0.12,
+"tile": 2.0,
+"cut": false
+},
+{
+"name": "kendaraan_hijau",
+"d": "kendaraan_hijau",
+"n": "",
+"a": "",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.24,
+"metal": 0.12,
+"tile": 2.0,
+"cut": false
+},
+{
+"name": "fasad",
+"d": "fasad",
+"n": "",
+"a": "",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.7,
+"metal": 0.0,
+"tile": 2.0,
+"cut": false
+},
+{
+"name": "jendela",
+"d": "fasad",
+"n": "",
+"a": "",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.16,
+"metal": 0.1,
+"tile": 2.0,
+"cut": false
+}
+]
+}

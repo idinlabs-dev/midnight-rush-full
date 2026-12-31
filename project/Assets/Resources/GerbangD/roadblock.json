@@ -1,0 +1,9 @@
+{
+ "_catatan": "ANGKA SEMENTARA. Terlihat cukup awal, celah wajib, bounty tembus sekali per roadblock (§9.1,§9.2).",
+ "jarakPeringatan": 180,
+ "lebarCelah": 4.5,
+ "bountyTembus": 600,
+ "jedaAntarRoadblock": 45,
+ "jedaPertama": 6,
+ "lajuTerobos": 22
+}

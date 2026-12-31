@@ -1,0 +1,81 @@
+{
+ "_catatan": "Kelas konsep awal dipetakan ke indeks Bootstrap.CarNames. Target = jarak lintasan nyata / targetKmh (rata-rata). Angka sementara, wajib dituning di HP.",
+ "tantangan": [
+  {
+   "id": "kelas_street_tuner",
+   "nama": "Street Tuner Cup",
+   "kelas": "Street Tuner",
+   "mobilIndeks": [
+    6
+   ],
+   "arena": 0,
+   "targetDetik": 150,
+   "hadiahKoin": 6000,
+   "targetKmh": 135
+  },
+  {
+   "id": "kelas_muscle_v8",
+   "nama": "Muscle V8 Run",
+   "kelas": "Muscle V8",
+   "mobilIndeks": [
+    5
+   ],
+   "arena": 1,
+   "targetDetik": 140,
+   "hadiahKoin": 7000,
+   "targetKmh": 190
+  },
+  {
+   "id": "kelas_hypercar",
+   "nama": "Hypercar Sprint",
+   "kelas": "Hypercar",
+   "mobilIndeks": [
+    0,
+    4
+   ],
+   "arena": 1,
+   "targetDetik": 120,
+   "hadiahKoin": 10000,
+   "targetKmh": 210
+  },
+  {
+   "id": "kelas_rally_awd",
+   "nama": "Rally AWD Trail",
+   "kelas": "Rally AWD",
+   "mobilIndeks": [
+    7
+   ],
+   "arena": 2,
+   "targetDetik": 160,
+   "hadiahKoin": 7000,
+   "targetKmh": 120
+  },
+  {
+   "id": "kelas_track_gt",
+   "nama": "Track GT Time",
+   "kelas": "Track GT",
+   "mobilIndeks": [
+    1,
+    2,
+    3
+   ],
+   "arena": 3,
+   "targetDetik": 145,
+   "hadiahKoin": 9000,
+   "targetKmh": 165
+  },
+  {
+   "id": "kelas_drift_spec",
+   "nama": "Drift Spec Night",
+   "kelas": "Drift Spec",
+   "mobilIndeks": [
+    8
+   ],
+   "arena": 0,
+   "targetDetik": 155,
+   "hadiahKoin": 8000,
+   "targetKmh": 125
+  }
+ ],
+ "rasioUlang": 0.25
+}

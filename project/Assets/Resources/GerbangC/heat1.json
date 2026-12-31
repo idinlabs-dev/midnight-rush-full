@@ -1,0 +1,19 @@
+{
+ "_catatan": "ANGKA SEMENTARA untuk dituning dari tes HP, bukan aturan final (roadmap §6). Heat 1 = 1-2 unit memepet dari belakang/samping. Side-swipe/block/roadblock = Heat 2-3 Gerbang D, jangan ditambah di sini.",
+ "heat": 1,
+ "unitMin": 1,
+ "unitMaks": 2,
+ "radiusDeteksi": 55,
+ "radiusLepasDeteksi": 90,
+ "cooldownDetik": 12,
+ "radiusBusted": 14,
+ "kecepatanTertahanMaks": 4,
+ "bustedNaikPerDetik": 0.22,
+ "bustedTurunPerDetik": 0.35,
+ "pengaliKecepatanPolisi": 0.97,
+ "jarakSpawnMin": 70,
+ "jedaTerdeteksiDetik": 1.2,
+ "detikUnitKedua": 20,
+ "jarakIkut": 6,
+ "offsetSamping": 2.6
+}

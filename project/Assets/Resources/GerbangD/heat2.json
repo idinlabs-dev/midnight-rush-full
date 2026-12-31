@@ -1,0 +1,12 @@
+{
+ "_catatan": "ANGKA SEMENTARA. Heat 2: 2-3 unit, side-swipe/block (Fase 3), agresivitas naik bukan kecepatan curang (§9.1).",
+ "heat": 2,
+ "unitMin": 2,
+ "unitMaks": 3,
+ "pengaliKecepatanPolisi": 1.0,
+ "agresivitas": 0.5,
+ "jedaManuverDetik": 4,
+ "roadblock": false,
+ "detikNaikHeat": 30,
+ "pengaliBounty": 1.5
+}

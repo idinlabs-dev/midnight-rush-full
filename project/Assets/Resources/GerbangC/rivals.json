@@ -1,0 +1,16 @@
+{
+ "_catatan": "Skema + isi Raja #15 persis contoh roadmap Fase 2. Gerbang C hanya Raja #15; 15 Raja lengkap = Gerbang D. carModel harus kunci Bootstrap.CarModelKeys, arena index Bootstrap.ArenaNames (0=Kota Neon). Nama/alias orisinal Midnight Rush, bukan tokoh Most Wanted (roadmap §6, §8).",
+ "rivals": [
+  {
+   "rank": 15,
+   "name": "Raka",
+   "alias": "ASPAL BASAH",
+   "carModel": "stuttgart_s",
+   "colorHex": "#00E5FF",
+   "arena": 0,
+   "reqWins": 0,
+   "reqBounty": 0,
+   "rewardCoins": 15000
+  }
+ ]
+}

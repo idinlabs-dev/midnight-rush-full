@@ -1,0 +1,35 @@
+{
+  "_catatan": "Preset awal H10; slider -1..1. Street seimbang, Drift licin, Police Chase grip+nitro lama.",
+  "preset": [
+    {
+      "nama": "Street",
+      "transmisi": 0,
+      "suspensi": 0,
+      "rem": 0,
+      "nitro": 0,
+      "jenisBan": 0,
+      "jenisSuspensi": 0,
+      "fokusNitro": 1
+    },
+    {
+      "nama": "Drift",
+      "transmisi": -0.5,
+      "suspensi": 0.8,
+      "rem": -0.3,
+      "nitro": 0.4,
+      "jenisBan": 1,
+      "jenisSuspensi": 1,
+      "fokusNitro": 0
+    },
+    {
+      "nama": "Police Chase",
+      "transmisi": 0.3,
+      "suspensi": -0.6,
+      "rem": 0.5,
+      "nitro": -0.7,
+      "jenisBan": 0,
+      "jenisSuspensi": 0,
+      "fokusNitro": 1
+    }
+  ]
+}

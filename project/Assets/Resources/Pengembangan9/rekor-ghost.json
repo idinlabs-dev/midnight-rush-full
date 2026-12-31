@@ -1,0 +1,13 @@
+{
+ "_catatan": "Roadmap §10: rekor lokal dulu, ghost setelah format stabil. Satu ghost terbaik per kunci rekor, file terpisah dari save, batas ukuran wajib.",
+ "versiFormat": 1,
+ "lajuSampelHz": 10,
+ "maksDetikRekaman": 600,
+ "maksBytePerGhost": 262144,
+ "ghostMenabrak": false,
+ "kunciContoh": "arena0:balap:mobil6",
+ "arenaGhost": [
+  0
+ ],
+ "maksBerkas": 24
+}

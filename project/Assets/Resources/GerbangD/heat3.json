@@ -1,0 +1,12 @@
+{
+ "_catatan": "ANGKA SEMENTARA. Heat 3: 3-4 unit + roadblock adil bercelah (Fase 3, §9.1).",
+ "heat": 3,
+ "unitMin": 3,
+ "unitMaks": 4,
+ "pengaliKecepatanPolisi": 1.02,
+ "agresivitas": 0.7,
+ "jedaManuverDetik": 3,
+ "roadblock": true,
+ "detikNaikHeat": 0,
+ "pengaliBounty": 2.0
+}

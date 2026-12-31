@@ -1,0 +1,8 @@
+{
+ "_catatan": "Satu kontrak kejaran Gerbang C (roadmap §10 prioritas awal): bertahan dikejar durasi target lalu lolos. Durasi tercapai saja belum menang, bounty sah setelah cooldown selesai. Angka sementara.",
+ "nama": "KONTRAK KEJARAN",
+ "durasiTargetDetik": 60,
+ "heat": 1,
+ "arena": 0,
+ "detikNaikHeat2": 25
+}

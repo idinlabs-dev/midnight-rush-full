@@ -1,0 +1,11 @@
+{
+  "_catatan": "Target §12, diturunkan dari telemetri HP, bukan final",
+  "targetBalapanUpgradePertama": 3,
+  "targetBalapanMobilKedua": 8,
+  "catat": [
+    "koinMasuk",
+    "koinKeluar",
+    "detikEvent",
+    "menang"
+  ]
+}

@@ -1,0 +1,373 @@
+{
+  "_catatan": "ANGKA SEMENTARA tuning HP. Semua syarat terbuka=true (unlock tahap pengembangan, perintah Idin); struktur syarat untuk nanti. Part performa wajib kompromi.",
+  "part": [
+    {
+      "id": "mesin_1",
+      "kategori": "mesin",
+      "nama": "Mesin Jalanan",
+      "gaya": "tingkat1",
+      "hargaKoin": 4000,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": 3,
+        "akselerasi": 3,
+        "handling": 0,
+        "grip": -1,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "mesin_2",
+      "kategori": "mesin",
+      "nama": "Mesin Pro",
+      "gaya": "tingkat2",
+      "hargaKoin": 9000,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": 5,
+        "akselerasi": 4,
+        "handling": -2,
+        "grip": 0,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "mesin_3",
+      "kategori": "mesin",
+      "nama": "Mesin Balap",
+      "gaya": "tingkat3",
+      "hargaKoin": 18000,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": 8,
+        "akselerasi": 6,
+        "handling": 0,
+        "grip": -3,
+        "rem": -2,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 30000,
+        "misiId": "",
+        "langka": true
+      }
+    },
+    {
+      "id": "turbo_1",
+      "kategori": "turbo",
+      "nama": "Turbo Kecil",
+      "gaya": "tingkat1",
+      "hargaKoin": 3500,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": 0,
+        "akselerasi": 3,
+        "handling": -1,
+        "grip": 0,
+        "rem": 0,
+        "nitro": 2
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "turbo_2",
+      "kategori": "turbo",
+      "nama": "Turbo Besar",
+      "gaya": "tingkat2",
+      "hargaKoin": 8000,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": 3,
+        "akselerasi": 5,
+        "handling": 0,
+        "grip": -2,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "ecu_1",
+      "kategori": "ecu",
+      "nama": "ECU Jalanan",
+      "gaya": "tingkat1",
+      "hargaKoin": 3000,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": 1,
+        "akselerasi": 3,
+        "handling": 0,
+        "grip": 0,
+        "rem": 0,
+        "nitro": -1
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "ecu_2",
+      "kategori": "ecu",
+      "nama": "ECU Pro",
+      "gaya": "tingkat2",
+      "hargaKoin": 7000,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": 0,
+        "akselerasi": 5,
+        "handling": 1,
+        "grip": -2,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "ecu_3",
+      "kategori": "ecu",
+      "nama": "ECU Balap",
+      "gaya": "tingkat3",
+      "hargaKoin": 14000,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": 3,
+        "akselerasi": 7,
+        "handling": 0,
+        "grip": -2,
+        "rem": -2,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "transmisi_aksel",
+      "kategori": "transmisi",
+      "nama": "Transmisi Akselerasi",
+      "gaya": "akselerasi",
+      "hargaKoin": 2500,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": -4,
+        "akselerasi": 5,
+        "handling": 0,
+        "grip": 0,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "transmisi_cepat",
+      "kategori": "transmisi",
+      "nama": "Transmisi Kecepatan",
+      "gaya": "kecepatan",
+      "hargaKoin": 2500,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": 5,
+        "akselerasi": -4,
+        "handling": 0,
+        "grip": 0,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "suspensi_grip",
+      "kategori": "suspensi",
+      "nama": "Suspensi Grip",
+      "gaya": "grip",
+      "hargaKoin": 3200,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": -1,
+        "akselerasi": 0,
+        "handling": 3,
+        "grip": 4,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "suspensi_drift",
+      "kategori": "suspensi",
+      "nama": "Suspensi Drift",
+      "gaya": "drift",
+      "hargaKoin": 3200,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": 0,
+        "akselerasi": 0,
+        "handling": 5,
+        "grip": -4,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "rem_1",
+      "kategori": "rem",
+      "nama": "Rem Sport",
+      "gaya": "tingkat1",
+      "hargaKoin": 2800,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": 0,
+        "akselerasi": -1,
+        "handling": 0,
+        "grip": 0,
+        "rem": 5,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "rem_2",
+      "kategori": "rem",
+      "nama": "Rem Balap",
+      "gaya": "tingkat2",
+      "hargaKoin": 6500,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": -1,
+        "akselerasi": 0,
+        "handling": -1,
+        "grip": 0,
+        "rem": 8,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "nitro_kuat",
+      "kategori": "nitro",
+      "nama": "Nitro Dorongan Kuat",
+      "gaya": "kuat",
+      "hargaKoin": 3000,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": 0,
+        "akselerasi": 2,
+        "handling": 0,
+        "grip": -2,
+        "rem": 0,
+        "nitro": 6
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "nitro_lama",
+      "kategori": "nitro",
+      "nama": "Nitro Tahan Lama",
+      "gaya": "lama",
+      "hargaKoin": 3000,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": 1,
+        "akselerasi": -2,
+        "handling": 0,
+        "grip": 0,
+        "rem": 0,
+        "nitro": 4
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    }
+  ]
+}

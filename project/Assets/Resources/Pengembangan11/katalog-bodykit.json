@@ -1,0 +1,304 @@
+{
+  "_catatan": "ANGKA SEMENTARA tuning HP. Semua syarat terbuka=true (unlock tahap pengembangan, perintah Idin); struktur syarat untuk nanti. Part performa wajib kompromi.",
+  "part": [
+    {
+      "id": "bumperDepan_01",
+      "kategori": "bumperDepan",
+      "nama": "Bumper Depan Splitter",
+      "gaya": "jalanan",
+      "hargaKoin": 3000,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": -1,
+        "akselerasi": 0,
+        "handling": 0,
+        "grip": 1,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "bumperDepan_02",
+      "kategori": "bumperDepan",
+      "nama": "Bumper Depan Lebar",
+      "gaya": "balap",
+      "hargaKoin": 4200,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": -2,
+        "akselerasi": -1,
+        "handling": 1,
+        "grip": 3,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "bumperBelakang_01",
+      "kategori": "bumperBelakang",
+      "nama": "Bumper Belakang Sport",
+      "gaya": "jalanan",
+      "hargaKoin": 2800,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": -1,
+        "akselerasi": 0,
+        "handling": 0,
+        "grip": 1,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "bumperBelakang_02",
+      "kategori": "bumperBelakang",
+      "nama": "Bumper Belakang Lebar",
+      "gaya": "balap",
+      "hargaKoin": 4000,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": -2,
+        "akselerasi": -1,
+        "handling": 1,
+        "grip": 3,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "sideSkirt_01",
+      "kategori": "sideSkirt",
+      "nama": "Side Skirt Ramping",
+      "gaya": "jalanan",
+      "hargaKoin": 1800,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": -1,
+        "akselerasi": 0,
+        "handling": 0,
+        "grip": 1,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "sideSkirt_02",
+      "kategori": "sideSkirt",
+      "nama": "Side Skirt Lebar",
+      "gaya": "balap",
+      "hargaKoin": 2600,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": -2,
+        "akselerasi": -1,
+        "handling": 1,
+        "grip": 3,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "kapMesin_01",
+      "kategori": "kapMesin",
+      "nama": "Kap Mesin Ventilasi",
+      "gaya": "jalanan",
+      "hargaKoin": 3500,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": -1,
+        "akselerasi": 0,
+        "handling": 0,
+        "grip": 1,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "kapMesin_02",
+      "kategori": "kapMesin",
+      "nama": "Kap Mesin Karbon",
+      "gaya": "balap",
+      "hargaKoin": 5500,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": -2,
+        "akselerasi": -1,
+        "handling": 1,
+        "grip": 3,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "spoiler_01",
+      "kategori": "spoiler",
+      "nama": "Spoiler GT Rendah",
+      "gaya": "jalanan",
+      "hargaKoin": 2000,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": -1,
+        "akselerasi": 0,
+        "handling": 0,
+        "grip": 1,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "spoiler_02",
+      "kategori": "spoiler",
+      "nama": "Spoiler GT Tinggi",
+      "gaya": "balap",
+      "hargaKoin": 3800,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": -2,
+        "akselerasi": -1,
+        "handling": 1,
+        "grip": 3,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "diffuser_01",
+      "kategori": "diffuser",
+      "nama": "Diffuser Jalanan",
+      "gaya": "jalanan",
+      "hargaKoin": 2200,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": -1,
+        "akselerasi": 0,
+        "handling": 0,
+        "grip": 1,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "diffuser_02",
+      "kategori": "diffuser",
+      "nama": "Diffuser Balap",
+      "gaya": "balap",
+      "hargaKoin": 3600,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": -2,
+        "akselerasi": -1,
+        "handling": 1,
+        "grip": 3,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 0,
+        "bounty": 0,
+        "misiId": "",
+        "langka": false
+      }
+    },
+    {
+      "id": "spoiler_03",
+      "kategori": "spoiler",
+      "nama": "Spoiler Sayap Raja",
+      "gaya": "balap",
+      "hargaKoin": 8000,
+      "mobilDidukung": [],
+      "delta": {
+        "kecepatan": -4,
+        "akselerasi": 0,
+        "handling": 2,
+        "grip": 6,
+        "rem": 0,
+        "nitro": 0
+      },
+      "syarat": {
+        "terbuka": true,
+        "menangBalapan": 25,
+        "bounty": 0,
+        "misiId": "",
+        "langka": true
+      }
+    }
+  ]
+}

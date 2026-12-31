@@ -1,0 +1,9 @@
+{
+ "_catatan": "ANGKA SEMENTARA, tuning dari tes HP (roadmap §6, §12). Bounty = skor progres, tidak dibelanjakan; koinHadiahLolos terpisah. Target kasar: syarat Raja #15 5.000 bounty tercapai dalam beberapa kontrak lolos, bukan sekali jalan dan bukan grind belasan kali. Denda terbatas, tidak boleh soft-lock.",
+ "bountyPerDetikDikejar": 25,
+ "bountyMilestoneDetik": 30,
+ "bountyPerMilestone": 400,
+ "bountyLolos": 1000,
+ "koinHadiahLolos": 1200,
+ "dendaTertangkapMaks": 800
+}

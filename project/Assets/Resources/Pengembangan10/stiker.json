@@ -1,0 +1,14 @@
+{
+  "_catatan": "Angka sementara; bentuk orisinal saja. Ubah presetPartVonisHp jadi true HANYA setelah Idin memberi vonis HP untuk preset part E8.",
+  "presetPartVonisHp": true,
+  "maksStikerPerMobil": 6,
+  "hargaKoinPerStiker": 500,
+  "bentuk": [
+    "garis_miring",
+    "bintang",
+    "petir",
+    "angka_balap",
+    "sayap",
+    "lingkaran"
+  ]
+}

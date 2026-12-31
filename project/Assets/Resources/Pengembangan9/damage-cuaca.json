@@ -1,0 +1,39 @@
+{
+ "_catatan": "Damage §14 part swap dulu, deformasi eksperimen satu mobil. Cuaca §15 kandidat jangka panjang, grip terbatas dan terbaca pemain.",
+ "damage": {
+  "deformasiAktif": true,
+  "eksperimenDeformasiMobilIndeks": 6,
+  "dalamPerTingkat": 0.035,
+  "maksVertex": 80000
+ },
+ "cuaca": [
+  {
+   "kondisi": "Cerah",
+   "pengaliGrip": 1.0,
+   "jarakPandangMeter": 400,
+   "partikelMaks": 0
+  },
+  {
+   "kondisi": "Berawan",
+   "pengaliGrip": 0.98,
+   "jarakPandangMeter": 320,
+   "partikelMaks": 0
+  },
+  {
+   "kondisi": "HujanRingan",
+   "pengaliGrip": 0.9,
+   "jarakPandangMeter": 220,
+   "partikelMaks": 600
+  },
+  {
+   "kondisi": "Kabut",
+   "pengaliGrip": 0.95,
+   "jarakPandangMeter": 120,
+   "partikelMaks": 200
+  }
+ ],
+ "arenaCuaca": [
+  0
+ ],
+ "transisiDetik": 8
+}

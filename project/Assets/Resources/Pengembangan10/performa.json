@@ -1,0 +1,14 @@
+{
+  "_catatan": "Target §13/§15",
+  "targetFpsStabil": 30,
+  "skenario": [
+    "tiap_arena",
+    "transisi_distrik",
+    "heat3_traffic_maks_hujan_ghost"
+  ],
+  "preset": [
+    "Hemat",
+    "Seimbang",
+    "HD"
+  ]
+}

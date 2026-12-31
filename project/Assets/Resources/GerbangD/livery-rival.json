@@ -1,0 +1,95 @@
+{
+ "_catatan": "Preset livery orisinal per Raja (§11): livery index Palette.LiveryNames (0 Polos,1 Rushworks Slash,2 Volta Blocks,3 Neon GP Checker), stripe mode OpponentStyle (1 garis ganda,2 sabuk samping,3 atap two-tone).",
+ "livery": [
+  {
+   "rank": 15,
+   "livery": 3,
+   "stripe": 1,
+   "warnaStripe": "#F2F5FF"
+  },
+  {
+   "rank": 14,
+   "livery": 2,
+   "stripe": 3,
+   "warnaStripe": "#08080A"
+  },
+  {
+   "rank": 13,
+   "livery": 1,
+   "stripe": 2,
+   "warnaStripe": "#FF2FB8"
+  },
+  {
+   "rank": 12,
+   "livery": 0,
+   "stripe": 1,
+   "warnaStripe": "#00E5FF"
+  },
+  {
+   "rank": 11,
+   "livery": 3,
+   "stripe": 3,
+   "warnaStripe": "#FFD54F"
+  },
+  {
+   "rank": 10,
+   "livery": 2,
+   "stripe": 2,
+   "warnaStripe": "#F2F5FF"
+  },
+  {
+   "rank": 9,
+   "livery": 1,
+   "stripe": 1,
+   "warnaStripe": "#08080A"
+  },
+  {
+   "rank": 8,
+   "livery": 0,
+   "stripe": 3,
+   "warnaStripe": "#FF2FB8"
+  },
+  {
+   "rank": 7,
+   "livery": 3,
+   "stripe": 2,
+   "warnaStripe": "#00E5FF"
+  },
+  {
+   "rank": 6,
+   "livery": 2,
+   "stripe": 1,
+   "warnaStripe": "#FFD54F"
+  },
+  {
+   "rank": 5,
+   "livery": 1,
+   "stripe": 3,
+   "warnaStripe": "#F2F5FF"
+  },
+  {
+   "rank": 4,
+   "livery": 0,
+   "stripe": 2,
+   "warnaStripe": "#08080A"
+  },
+  {
+   "rank": 3,
+   "livery": 3,
+   "stripe": 1,
+   "warnaStripe": "#FF2FB8"
+  },
+  {
+   "rank": 2,
+   "livery": 2,
+   "stripe": 3,
+   "warnaStripe": "#00E5FF"
+  },
+  {
+   "rank": 1,
+   "livery": 1,
+   "stripe": 2,
+   "warnaStripe": "#08080A"
+  }
+ ]
+}

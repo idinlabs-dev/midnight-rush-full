@@ -1,0 +1,97 @@
+{
+  "_catatan": "ANGKA SEMENTARA, turunkan dari pendapatan rata-rata hasil tes (§12). §11: Stok->Jalanan->Pro->Balap, pratinjau sebelum/sesudah.",
+  "turboTransmisi": {
+    "harga": [
+      0,
+      2500,
+      6000,
+      12000
+    ],
+    "pengaliDorongan": [
+      1,
+      1.05,
+      1.11,
+      1.18
+    ],
+    "pengaliRentangKecepatan": [
+      1,
+      1.02,
+      1.05,
+      1.08
+    ]
+  },
+  "tuningOpsional": {
+    "batasPengali": 0.1,
+    "preset": [
+      "Seimbang",
+      "Drift",
+      "Top Speed",
+      "Nitro Awet"
+    ]
+  },
+  "partVisual": [
+    {
+      "id": "velg_01",
+      "kategori": "velg",
+      "nama": "Velg Palang Lima",
+      "hargaKoin": 1500,
+      "mobilDidukung": []
+    },
+    {
+      "id": "spoiler_01",
+      "kategori": "spoiler",
+      "nama": "Spoiler GT Rendah",
+      "hargaKoin": 2000,
+      "mobilDidukung": []
+    },
+    {
+      "id": "tint_01",
+      "kategori": "tint",
+      "nama": "Tint Kaca Gelap",
+      "hargaKoin": 800,
+      "mobilDidukung": []
+    },
+    {
+      "id": "neon_01",
+      "kategori": "neon",
+      "nama": "Neon Kolong Cyan",
+      "hargaKoin": 1200,
+      "mobilDidukung": []
+    },
+    {
+      "id": "bodykit_01",
+      "kategori": "bodykit",
+      "nama": "Body Kit Jalanan",
+      "hargaKoin": 4500,
+      "mobilDidukung": []
+    },
+    {
+      "id": "nomor_01",
+      "kategori": "nomor",
+      "nama": "Nomor Balap Pintu",
+      "hargaKoin": 500,
+      "mobilDidukung": []
+    },
+    {
+      "id": "velg_02",
+      "kategori": "velg",
+      "nama": "Velg Putih Rally",
+      "hargaKoin": 1800,
+      "mobilDidukung": []
+    },
+    {
+      "id": "spoiler_02",
+      "kategori": "spoiler",
+      "nama": "Spoiler GT Tinggi",
+      "hargaKoin": 3200,
+      "mobilDidukung": []
+    },
+    {
+      "id": "neon_02",
+      "kategori": "neon",
+      "nama": "Neon Kolong Magenta",
+      "hargaKoin": 1200,
+      "mobilDidukung": []
+    }
+  ]
+}

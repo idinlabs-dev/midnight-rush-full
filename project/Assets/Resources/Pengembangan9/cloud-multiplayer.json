@@ -1,0 +1,14 @@
+{
+ "_catatan": "RANCANGAN SAJA (roadmap §12 cloud butuh akun/layanan, §15 multiplayer kandidat jangka panjang). Tidak ada vendor/server dipilih; keputusan Idin terpisah sebelum kode jaringan.",
+ "cloud": {
+  "formatEkspor": "midnight-rush-save",
+  "konflik": "tanya pemain, jangan timpa diam-diam",
+  "offlineTetapPenuh": true
+ },
+ "multiplayer": {
+  "modeAwal": "duel",
+  "pemainMaks": 2,
+  "batasPutusDetik": 15,
+  "antiCheat": "wajib dirancang sebelum hadiah online"
+ }
+}

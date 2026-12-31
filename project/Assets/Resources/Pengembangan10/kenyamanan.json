@@ -1,0 +1,6 @@
+{
+  "skalaTombolMin": 0.8,
+  "skalaTombolMaks": 1.3,
+  "autoGasBawaan": false,
+  "hapticBawaan": true
+}

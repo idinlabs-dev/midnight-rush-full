@@ -1,0 +1,10 @@
+{
+  "butir": [
+    { "id": "papan_toko_mirip_merek", "status": "belum", "catatan": "Gambar iklan ada di Resources/MRReal (tidak ikut zip). Harus diganti di project utama." },
+    { "id": "atribusi_cc_by", "status": "cek_hp", "catatan": "Teks kredit tampil di Pengaturan; pastikan terbaca penuh di HP." },
+    { "id": "kredit_osm_odbl", "status": "cek_hp", "catatan": "Kredit OpenStreetMap ada di Pengaturan; pastikan terbaca di HP." },
+    { "id": "shader_tidak_terstrip", "status": "cek_hp", "catatan": "Perlu build IL2CPP: ghost, hujan, kabut, neon." },
+    { "id": "ikon_splash_final", "status": "keputusan_idin", "catatan": "Ikon, splash, nama paket, versi rilis." },
+    { "id": "keputusan_play_store_terpisah", "status": "keputusan_idin", "catatan": "Akun, biaya, kebijakan: di luar roadmap." }
+  ]
+}

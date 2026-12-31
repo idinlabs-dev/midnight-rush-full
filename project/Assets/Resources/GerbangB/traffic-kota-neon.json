@@ -1,0 +1,1 @@
+{"_catatan":"Angka awal traffic Jelajah; tuning dari FPS/suhu HP. Jumlah menurut QualityApplier.Level (0 Rendah, 1 Sedang, 2 Tinggi). Lane mengikuti pola AI lawan yang ada: -3.2 / 0 / 3.2 di jalan roadHalf 7.","jarakMinAntarTraffic":18.0,"jarakReaksiKePemain":12.0,"jumlahPerKualitas":[3,5,7],"kecepatanMaks":14.0,"kecepatanMin":8.0,"lanePilihan":[-3.2,0.0,3.2]}
