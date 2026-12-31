@@ -14,6 +14,7 @@ jobs:
         run: |
           set -e
           unzip -o _incoming5/tahap-activation.zip -d .
+          mv .github/workflows/activation.yml activation-temp.yml
           rm -rf _incoming5 .github/workflows/extract-temp.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
