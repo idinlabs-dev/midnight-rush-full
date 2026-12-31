@@ -12,6 +12,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Ekstrak dan commit
         run: |
+          n=$(ls _incoming/*.zip 2>/dev/null | wc -l)
+          if [ "$n" -lt 3 ]; then echo "Baru $n zip, menunggu lengkap"; exit 0; fi
           for z in _incoming/*.zip; do unzip -o "$z" -d .; done
           rm -rf _incoming .github/workflows/extract-temp.yml
           git config user.name "github-actions[bot]"
