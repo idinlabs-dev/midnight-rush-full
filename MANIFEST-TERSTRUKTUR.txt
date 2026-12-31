@@ -1,0 +1,90 @@
+MANIFEST BACKUP TERSTRUKTUR MIDNIGHT RUSH - 31 Des 2026
+Repo tujuan: github.com/idinlabs-dev/midnight-rush-full (privat)
+Semua file pada tempatnya, cermin struktur projek. Bukan arsip zip pecahan.
+
+FOLDER                         FILE  UKURAN
+(root)                             3  0.0 MB (10445 byte)
+.github                           1  0.0 MB (2100 byte)
+arena-cikampek                    9  1.8 MB (1869384 byte)
+arsip-patch                      20  81.6 MB (85554451 byte)
+assets-mobil                     53  140.5 MB (147320358 byte)
+assets-src                        2  11.3 MB (11799070 byte)
+audio                            37  5.1 MB (5338161 byte)
+cadangan                        109  11.6 MB (12145030 byte)
+dokumentasi                      41  0.2 MB (229955 byte)
+media                             1  12.1 MB (12661578 byte)
+project                        1235  188.1 MB (197224579 byte)
+referensi                        18  19.3 MB (20273310 byte)
+remake-realistis                 16  10.6 MB (11091812 byte)
+source-pengembangan              20  39.5 MB (41447924 byte)
+sport10-gelombang1               27  10.6 MB (11137459 byte)
+tools                             8  0.0 MB (35250 byte)
+TOTAL                          1600  532.3 MB (558140866 byte)
+
+Rincian project/Assets/Resources (semua assets yang digunakan + seluruh assets objek):
+  Resources/ArenaCikampek               186 file  28.6 MB
+  Resources/ArenaCikampek.meta            1 file  0.0 MB
+  Resources/Audio                        77 file  2.9 MB
+  Resources/Audio.meta                    1 file  0.0 MB
+  Resources/GerbangB                      8 file  0.0 MB
+  Resources/GerbangB.meta                 1 file  0.0 MB
+  Resources/GerbangC                      8 file  0.0 MB
+  Resources/GerbangC.meta                 1 file  0.0 MB
+  Resources/GerbangD                     12 file  0.0 MB
+  Resources/GerbangD.meta                 1 file  0.0 MB
+  Resources/GerbangE                     10 file  0.0 MB
+  Resources/GerbangE.meta                 1 file  0.0 MB
+  Resources/MRReal                       91 file  14.6 MB
+  Resources/MRReal.meta                   1 file  0.0 MB
+  Resources/MRShaders                    38 file  0.1 MB
+  Resources/MRShaders.meta                1 file  0.0 MB
+  Resources/MRWorld                      97 file  17.3 MB
+  Resources/MRWorld.meta                  1 file  0.0 MB
+  Resources/MobilBaru                     9 file  26.7 MB
+  Resources/MobilBaru.meta                1 file  0.0 MB
+  Resources/MobilSport                   29 file  46.3 MB
+  Resources/Models                       22 file  38.5 MB
+  Resources/Models.meta                   1 file  0.0 MB
+  Resources/OSM                           2 file  0.2 MB
+  Resources/OSM.meta                      1 file  0.0 MB
+  Resources/Pengembangan10               10 file  0.0 MB
+  Resources/Pengembangan10.meta           1 file  0.0 MB
+  Resources/Pengembangan11               10 file  0.0 MB
+  Resources/Pengembangan11.meta           1 file  0.0 MB
+  Resources/Pengembangan9                12 file  0.0 MB
+  Resources/Pengembangan9.meta            1 file  0.0 MB
+  Resources/ShaderKeep                   48 file  0.1 MB
+  Resources/ShaderKeep.meta               1 file  0.0 MB
+  Resources/Tex                          96 file  4.2 MB
+  Resources/Tex.meta                      1 file  0.0 MB
+  Resources/Textures                      2 file  0.1 MB
+  Resources/Textures.meta                 1 file  0.0 MB
+  Resources/UI                           38 file  6.9 MB
+  Resources/UI.meta                       1 file  0.0 MB
+
+FILE >25MB (batas upload web GitHub):
+  Hanya 1 file asli: build/midnight-rush-source-v0.3.0.zip (37.884.809 byte).
+  Dipecah di foldernya sendiri: source-pengembangan/midnight-rush-source-v0.3.0/
+  part-00 24.117.248 byte + part-01 13.767.561 byte, hash gabungan identik asli.
+  Semua file lain di staging <25MB, terbesar berikutnya
+  arsip-patch/midnight-rush-sport10-gelombang1-fix.zip 24.006.246 byte.
+
+WORKFLOW BUILD:
+  .github/workflows/build-android.yml - GitHub Actions, game-ci unity-builder,
+  Unity 6000.7.1f1, Android IL2CPP ARM64, signing dari secrets
+  KEYSTORE_BASE64/KEYSTORE_PASSWORD/KEY_ALIAS (+ UNITY_LICENSE/EMAIL/PASSWORD),
+  APK jadi artifact. Cara isi secrets + jalankan: CARA-BUILD.md.
+
+VERIFIKASI vs paket 533MB sebelumnya (1.590 file):
+  Tidak ada file tertinggal. Satu-satunya yang tidak dibawa:
+  DAFTAR-ISI.txt lama, digantikan manifest ini.
+  Tambahan baru: manifest, README, CARA-BUILD, workflow, pecahan source v0.3.0,
+  3 script blender di tools/, README museum, manifest pengembangan4.
+
+TIDAK TERMASUK + ALASAN:
+  project/Library, Logs, build lokal: hasil build Unity, dibuat ulang
+  *.apk: perintah Idin, APK tidak ke GitHub (hasil CI jadi artifact)
+  signing/ keystore+password: Google Drive folder 'Midnight Rush Keystore',
+    di CI masuk lewat secrets, tidak pernah di repo
+  tools/blender + blender.tar.xz: binary pihak ketiga 1,6GB, unduh ulang
+  folder *-work/*-isi/qc/mobilbaru-assets: salinan kerja duplikat, isi sudah termasuk
