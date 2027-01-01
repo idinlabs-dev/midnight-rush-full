@@ -1,0 +1,27 @@
+name: extract-arena1312
+on:
+  push:
+    paths:
+      - '.github/workflows/extract-arena1312.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ekstrak zip ke root dan bersihkan
+        run: |
+          set -e
+          ls -la _incoming-arena1312
+          for z in _incoming-arena1312/*.zip; do unzip -o "$z" -d .; done
+          rm -rf _incoming-arena1312
+          rm -f .github/workflows/extract-arena1312.yml
+          ls -la arena-raja/osm-raw-malioboro.json arena-raja/osm-raw-ikn.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Ekstrak sinkron-arena-raja-1312 ke root, hapus _incoming-arena1312 dan workflow sementara"
+          git push
