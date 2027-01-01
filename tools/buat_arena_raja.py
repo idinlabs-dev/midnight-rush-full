@@ -42,6 +42,19 @@ ARENA = {
         waypoint=[(230, 150), (0, -60), (-150, -420), (-750, -620), (-1550, -420), (-1850, -1000),
                   (-3000, -1500), (-4700, -1850), (-5400, -2600), (-5200, -3600)],
     ),
+    11: dict(   # Rian: Jalan Braga (way 955508063) -> Alun-alun Bandung, kota tua bertikungan siku untuk drift
+        tema="drift", osm="braga", asal=(-6.9168925, 107.6091723), komponen=True,
+        setengah=6.0, bahu=1.5, potong=(0.0, 9000.0), mulai=95.0, sisa=230.0, halus=10.0, rmin=13.0,
+        waypoint=[(1190, -628), (314, -537), (335, -357), (357, -132), (440, -111), (528, 219), (125, 266), (135, 364),
+                  (-18, 338), (-18, 80), (-4, 2), (89, -313), (73, -506), (-180, -473), (-450, -445)],
+    ),
+    10: dict(   # Putri: Pantai Losari (way 174056508) lewat Jalan Penghibur, pulang lewat Sultan Hasanuddin
+        tema="pesisir", osm="losari", asal=(-5.1438827, 119.4069797), komponen=True,
+        setengah=5.5, bahu=1.2, potong=(0.0, 9000.0), mulai=95.0, sisa=230.0, halus=14.0, rmin=13.0,
+        waypoint=[(-301, -1180), (-187, -973), (-49, -653), (51, -543), (206, -353), (133, -23), (71, 132),
+                  (-53, 391), (-146, 618), (-218, 887), (-235, 945), (20, 973), (123, 814), (257, 659), (361, 432),
+                  (464, 225), (588, -43), (650, -126), (671, -270), (681, -467)],
+    ),
 }
 
 
@@ -144,6 +157,25 @@ def haluskan(p, dari, sampai, sigma, jarak=6.0):
     pts = [tuple(v) for v in sm]
     cum = kumulatif(pts)
     return [sampel(pts, cum, s)[0] for s in np.arange(0.0, cum[-1], jarak)]
+
+
+def lunakkan(pts, rmin, jarak=6.0):
+    """Perbesar radius tikungan yang terlalu patah (hanya titik di sekitarnya yang digeser)."""
+    a = np.array(pts)
+    for _ in range(600):
+        h = np.arctan2(np.diff(a[:, 0]), np.diff(a[:, 1]))
+        d = np.abs((np.diff(h) + math.pi) % (2 * math.pi) - math.pi)
+        tajam = np.nonzero(d > jarak / rmin)[0] + 1
+        if not len(tajam):
+            break
+        idx = sorted({j for i in tajam for j in range(i - 2, i + 3) if 0 < j < len(a) - 1})
+        b = a.copy()
+        for j in idx:
+            b[j] = a[j] * 0.5 + (a[j - 1] + a[j + 1]) * 0.25
+        pts = [tuple(v) for v in b]
+        cum = kumulatif(pts)
+        a = np.array([sampel(pts, cum, s)[0] for s in np.arange(0.0, cum[-1], jarak)])
+    return [tuple(v) for v in a]
 
 
 # ------------------------------------------------------------------ atlas (livery & detail di tekstur)
@@ -911,8 +943,11 @@ def bangun(repo, rank):
         adj = komponen_utama(adj)
     mentah = rute_osm(pos, adj, cfg["waypoint"])
     pts = haluskan(mentah, cfg["potong"][0], cfg["potong"][1], cfg["halus"])
-    import tema_13_12 as X
+    if cfg.get("rmin"):
+        pts = lunakkan(pts, cfg["rmin"])
+    import tema_13_12, tema_11_10
     tema = cfg["tema"]
+    X = tema_11_10 if tema in tema_11_10.TEMA else tema_13_12
     baru = tema in X.TEMA
     buat_atlas, buat_prefab, buat_tata = X.TEMA[tema] if baru else \
         (atlas_grip, prefab_grip, tata_grip) if tema == "grip" else (atlas_agresif, prefab_agresif, tata_agresif)

@@ -1,7 +1,7 @@
 // =============================================================================
 //  Midnight Rush - Daftar arena Raja (satu-satunya sumber: rank -> arena).
-//  Sekarang: Raja #15 Raka, #14 Dimas, #13 Sinta, #12 Bimo. Raja 11..1 tinggal ditambah:
-//    1) tambah satu entri di Semua (arenaId berikutnya: 10, 11, 12, ...),
+//  Sekarang: Raja #15..#10 (Raka, Dimas, Sinta, Bimo, Rian, Putri). Raja 9..1 tinggal ditambah:
+//    1) tambah satu entri di Semua (arenaId berikutnya: 12, 13, 14, ...),
 //    2) tambah entri rank yang sama di tools/buat_arena_raja.py lalu jalankan,
 //    3) selesai. Duel, nama arena, dunia, banner, finis otomatis ikut.
 //  Raja tanpa entri tetap duel di Cikampek-Purwakarta seperti sebelumnya.
@@ -80,6 +80,30 @@ namespace MidnightRush.Arenas
                 ambLangit = new[] { 0.60f, 0.74f, 0.96f }, ambTanah = new[] { 0.28f, 0.34f, 0.22f },
                 kabut = new[] { 0.36f, 0.53f, 0.74f }, kabutRapat = 0.0022f,
                 langitAtas = new[] { 0.17f, 0.44f, 0.84f }, cakrawala = new[] { 0.74f, 0.87f, 0.96f },
+            },
+            new MRArenaRajaInfo
+            {
+                rank = 11, arenaId = 10, key = "raja11_braga", folder = "ArenaRaja/raja11/",
+                nama = "Senja Braga", subjudul = "Jalan Braga – Alun-alun Bandung • tikungan drift • 3,3 km",
+                teksFinis = "FINIS ALUN-ALUN!", teksRute = "Braga - Alun-alun",
+                setengahLebar = 6.0f, bahu = 1.5f, lajur = 2, aiMaxSpeed = 64f, aiLatAcc = 10f, kilapJalan = 0.58f,
+                arahMatahari = new[] { -0.74f, 0.34f, -0.58f }, matahari = new[] { 1.65f, 1.05f, 0.62f },
+                ambLangit = new[] { 0.62f, 0.50f, 0.64f }, ambTanah = new[] { 0.44f, 0.30f, 0.22f },
+                kabut = new[] { 0.46f, 0.24f, 0.17f }, kabutRapat = 0.0040f,
+                langitAtas = new[] { 0.22f, 0.17f, 0.39f }, cakrawala = new[] { 1.00f, 0.59f, 0.27f },
+                batasNyala = 0.4375f, kuatNyala = 0.95f, jarakPandang = 0.85f,
+            },
+            new MRArenaRajaInfo
+            {
+                rank = 10, arenaId = 11, key = "raja10_losari", folder = "ArenaRaja/raja10/",
+                nama = "Neon Losari", subjudul = "Pantai Losari, Makassar • tepi laut, senja neon, adu mepet • 4,0 km",
+                teksFinis = "FINIS LOSARI!", teksRute = "Pantai Losari",
+                setengahLebar = 5.5f, bahu = 1.2f, lajur = 2, aiMaxSpeed = 70f, aiLatAcc = 10f, kilapJalan = 0.48f,
+                arahMatahari = new[] { -0.92f, 0.30f, 0.12f }, matahari = new[] { 1.30f, 0.72f, 0.70f },
+                ambLangit = new[] { 0.52f, 0.46f, 0.76f }, ambTanah = new[] { 0.34f, 0.22f, 0.34f },
+                kabut = new[] { 0.34f, 0.17f, 0.34f }, kabutRapat = 0.0036f,
+                langitAtas = new[] { 0.10f, 0.12f, 0.36f }, cakrawala = new[] { 1.00f, 0.43f, 0.55f },
+                malam = true, batasNyala = 0.4375f, kuatNyala = 1.20f, jarakPandang = 0.85f,
             },
         };
 

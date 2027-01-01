@@ -1,0 +1,208 @@
+{
+ "raja11": {
+  "panjang_balap_m": 3280,
+  "instans": 1878,
+  "sektor": 78,
+  "segitiga_total_lod0": 41912,
+  "terburuk_segitiga_drawcall": {
+   "rendah": [
+    3878,
+    28
+   ],
+   "sedang": [
+    5230,
+    37
+   ],
+   "tinggi": [
+    6988,
+    46
+   ]
+  },
+  "prefab": {
+   "braga_roti": [
+    24,
+    10
+   ],
+   "braga_galeri": [
+    24,
+    10
+   ],
+   "braga_kopi": [
+    24,
+    10
+   ],
+   "braga_kafe": [
+    24,
+    10
+   ],
+   "lampu_braga": [
+    36,
+    4
+   ],
+   "bola": [
+    4,
+    2
+   ],
+   "lukisan": [
+    2,
+    2
+   ],
+   "pohon": [
+    4,
+    2
+   ],
+   "gantung": [
+    2,
+    2
+   ],
+   "gedung_merdeka": [
+    54,
+    25
+   ],
+   "masjid_raya": [
+    168,
+    78
+   ],
+   "rumput": [
+    2,
+    2
+   ],
+   "papan_alun": [
+    18,
+    2
+   ],
+   "papan_drift": [
+    20,
+    2
+   ],
+   "kerucut": [
+    10,
+    2
+   ],
+   "ban": [
+    30,
+    8
+   ],
+   "gapura": [
+    24,
+    24
+   ],
+   "chevron": [
+    20,
+    2
+   ],
+   "chevron_kiri": [
+    20,
+    2
+   ]
+  },
+  "banner": {
+   "menghadap_grid": 0.98,
+   "jarak_ke_as_jalan_m": 7.8,
+   "tepi_jalan_m": 7.5
+  }
+ },
+ "raja10": {
+  "panjang_balap_m": 3988,
+  "instans": 3242,
+  "sektor": 162,
+  "segitiga_total_lod0": 43442,
+  "terburuk_segitiga_drawcall": {
+   "rendah": [
+    3330,
+    28
+   ],
+   "sedang": [
+    4794,
+    36
+   ],
+   "tinggi": [
+    5802,
+    48
+   ]
+  },
+  "prefab": {
+   "neon_coto": [
+    22,
+    10
+   ],
+   "neon_ijo": [
+    22,
+    10
+   ],
+   "neon_hotel": [
+    22,
+    10
+   ],
+   "neon_seafood": [
+    22,
+    10
+   ],
+   "laut": [
+    2,
+    2
+   ],
+   "kelapa": [
+    22,
+    6
+   ],
+   "lampu_pink": [
+    18,
+    4
+   ],
+   "lampu_biru": [
+    18,
+    4
+   ],
+   "pagar_laut": [
+    2,
+    2
+   ],
+   "barrier": [
+    10,
+    2
+   ],
+   "epe": [
+    48,
+    16
+   ],
+   "pinisi": [
+    10,
+    8
+   ],
+   "masjid99": [
+    262,
+    106
+   ],
+   "huruf_losari": [
+    12,
+    2
+   ],
+   "huruf_city": [
+    12,
+    2
+   ],
+   "papan_putri": [
+    20,
+    2
+   ],
+   "gapura": [
+    24,
+    24
+   ],
+   "chevron": [
+    20,
+    2
+   ],
+   "chevron_kiri": [
+    20,
+    2
+   ]
+  },
+  "banner": {
+   "menghadap_grid": 0.98,
+   "jarak_ke_as_jalan_m": 6.8,
+   "tepi_jalan_m": 6.7
+  }
+ }
+}

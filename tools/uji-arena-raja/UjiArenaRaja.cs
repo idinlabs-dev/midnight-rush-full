@@ -26,8 +26,8 @@ class Uji
     {
         string res = arg[0];
         Cek(MRArenaRajaDaftar.ArenaUntukRank(15) == 6 && MRArenaRajaDaftar.ArenaUntukRank(14) == 7, "Raka -> arena 6, Dimas -> arena 7");
-        bool lain = true; for (int r = 1; r <= 11; r++) lain &= MRArenaRajaDaftar.ArenaUntukRank(r) == 4;
-        Cek(lain, "Raja #1..#11 tetap Cikampek (4)");
+        bool lain = true; for (int r = 1; r <= 9; r++) lain &= MRArenaRajaDaftar.ArenaUntukRank(r) == 4;
+        Cek(lain, "Raja #1..#9 tetap Cikampek (4)");
         Cek(MRArenaResmi.Petakan(6) == 6 && MRArenaResmi.Petakan(7) == 7, "duel tidak dipetakan balik ke Cikampek");
         bool lama = true; foreach (var x in new[] { -1, 0, 1, 2, 3, 4, 99 }) lama &= MRArenaResmi.Petakan(x) == 4;
         Cek(lama && MRArenaResmi.Petakan(5) == 5, "indeks arena save lama tetap dipetakan seperti dulu");
@@ -38,8 +38,12 @@ class Uji
         Cek(MRArenaResmi.PetakanPilihan(8) == 4 && MRArenaResmi.PetakanPilihan(9) == 4, "arena 8/9 tidak bisa jadi pilihan bebas di save");
         Cek(MRArenaResmi.SekaliJalan(8) && MRArenaResmi.SekaliJalan(9), "arena 8/9 point-to-point");
         var nama = MRArenaRajaDaftar.NamaArena("a", "a", "a", "a", "a", "b");
-        Cek(nama.Length == 10 && nama[6] == "Sawah Cipondoh" && nama[7] == "Industri Suryacipta" && nama[8] == "Malam Malioboro" && nama[9] == "Sumbu Nusantara" && nama[5] == "b", "nama arena indeks 0..9");
+        Cek(nama.Length == 12 && nama[10] == "Senja Braga" && nama[11] == "Neon Losari" && nama[6] == "Sawah Cipondoh" && nama[7] == "Industri Suryacipta" && nama[8] == "Malam Malioboro" && nama[9] == "Sumbu Nusantara" && nama[5] == "b", "nama arena indeks 0..11");
 
+        Cek(MRArenaRajaDaftar.ArenaUntukRank(11) == 10 && MRArenaRajaDaftar.ArenaUntukRank(10) == 11, "Rian -> arena 10, Putri -> arena 11");
+        Cek(MRArenaResmi.Petakan(10) == 10 && MRArenaResmi.Petakan(11) == 11, "duel Rian/Putri tidak dipetakan balik ke Cikampek");
+        Cek(MRArenaResmi.PetakanPilihan(10) == 4 && MRArenaResmi.PetakanPilihan(11) == 4, "arena 10/11 tidak bisa jadi pilihan bebas di save");
+        Cek(MRArenaResmi.SekaliJalan(10) && MRArenaResmi.SekaliJalan(11), "arena 10/11 point-to-point");
         foreach (var info in MRArenaRajaDaftar.Semua)
         {
             var rute = MRArenaRajaRute.Urai(File.ReadAllText(Path.Combine(res, info.folder, "route.txt")));

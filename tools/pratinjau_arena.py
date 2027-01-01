@@ -167,6 +167,10 @@ def _render(out, cfg, T, P, s, W, H):
         kab, warna_cahaya, batas_nyala = ((72, 48, 90), 0.0050), np.array((0.80, 0.68, 0.66)), 1 - 576 / 1024
     elif cfg["tema"] == "topspeed":
         kab, warna_cahaya = ((186, 214, 236), 0.0022), np.array((1.08, 1.06, 1.0))
+    elif cfg["tema"] == "drift":
+        kab, warna_cahaya, batas_nyala = ((180, 104, 80), 0.0040), np.array((1.06, 0.90, 0.80)), 1 - 576 / 1024
+    elif cfg["tema"] == "pesisir":
+        kab, warna_cahaya, batas_nyala = ((150, 78, 130), 0.0036), np.array((0.94, 0.80, 0.90)), 1 - 576 / 1024
     matahari = np.array((0.4, 0.75, -0.5)); matahari /= np.linalg.norm(matahari)
 
     def gambar(w, n, uv, t, tx, cut=False):
@@ -266,7 +270,7 @@ if __name__ == "__main__":
     for rank in ([int(a) for a in sys.argv[3:]] or sorted(ARENA, reverse=True)):
         cfg, T, _, _, out = bangun(repo, rank)
         P = muat(out)
-        hasil, total, nsek = statistik(T, P, 0.82 if rank == 13 else 1.0)
+        hasil, total, nsek = statistik(T, P, {13: 0.82, 11: 0.85, 10: 0.85}.get(rank, 1.0))
         laporan["raja%d" % rank] = dict(
             panjang_balap_m=round(float(T.finish - T.start)), instans=len(T.isi), sektor=nsek,
             segitiga_total_lod0=int(total),
