@@ -1,0 +1,26 @@
+name: Ekstrak sementara arena1110
+on:
+  push:
+    paths:
+      - '.github/workflows/extract-arena1110.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ekstrak zip ke root dan bersihkan
+        run: |
+          set -e
+          unzip -o "_incoming-arena1110/sinkron-arena-raja-1110.zip" -d .
+          rm -rf _incoming-arena1110
+          rm -f .github/workflows/extract-arena1110.yml
+          ls -l arena-raja/osm-raw-braga.json arena-raja/osm-raw-losari.json
+      - name: Commit hasil ekstrak
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Ekstrak sinkron-arena-raja-1110.zip ke root (timpa), hapus _incoming-arena1110 + workflow sementara"
+          git push
