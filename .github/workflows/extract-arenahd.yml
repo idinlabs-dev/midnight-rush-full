@@ -1,0 +1,28 @@
+name: Extract Arena HD sementara
+on:
+  push:
+    paths:
+      - '.github/workflows/extract-arenahd.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ekstrak zip ke root, hapus incoming dan workflow sementara
+        run: |
+          set -e
+          ls -lh _incoming-arenahd/
+          for z in _incoming-arenahd/sinkron-arena-11-12-hd-bagian01.zip _incoming-arenahd/sinkron-arena-11-12-hd-bagian02.zip; do
+            echo "== $z"
+            unzip -l "$z" | head -n 100
+            unzip -o "$z" -d . -x '.git/*'
+          done
+          rm -rf _incoming-arenahd .github/workflows/extract-arenahd.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'Sinkron arena 11-12 HD: ekstrak ke root, hapus _incoming-arenahd + workflow sementara' || echo 'Tidak ada perubahan'
+          git push
