@@ -1,0 +1,208 @@
+{
+ "raja15": {
+  "panjang_balap_m": 5054,
+  "instans": 2977,
+  "sektor": 158,
+  "segitiga_total_lod0": 36480,
+  "terburuk_segitiga_drawcall": {
+   "rendah": [
+    3290,
+    38
+   ],
+   "sedang": [
+    4042,
+    50
+   ],
+   "tinggi": [
+    4900,
+    63
+   ]
+  },
+  "prefab": {
+   "rumah_hijau": [
+    34,
+    12
+   ],
+   "rumah_biru": [
+    34,
+    12
+   ],
+   "rumah_krem": [
+    34,
+    12
+   ],
+   "rumah_merah": [
+    34,
+    12
+   ],
+   "warung": [
+    24,
+    14
+   ],
+   "mushola": [
+    56,
+    28
+   ],
+   "kelapa": [
+    22,
+    6
+   ],
+   "pisang": [
+    4,
+    2
+   ],
+   "padi": [
+    6,
+    2
+   ],
+   "sawah": [
+    2,
+    2
+   ],
+   "tiang": [
+    16,
+    2
+   ],
+   "chevron": [
+    20,
+    2
+   ],
+   "chevron_kiri": [
+    20,
+    2
+   ],
+   "patok": [
+    10,
+    2
+   ],
+   "pagar": [
+    2,
+    2
+   ],
+   "saung": [
+    46,
+    14
+   ],
+   "gapura": [
+    24,
+    24
+   ]
+  },
+  "banner": {
+   "menghadap_grid": 0.98,
+   "jarak_ke_as_jalan_m": 6.0,
+   "tepi_jalan_m": 5.7
+  }
+ },
+ "raja14": {
+  "panjang_balap_m": 4537,
+  "instans": 3755,
+  "sektor": 119,
+  "segitiga_total_lod0": 31666,
+  "terburuk_segitiga_drawcall": {
+   "rendah": [
+    3082,
+    28
+   ],
+   "sedang": [
+    3790,
+    33
+   ],
+   "tinggi": [
+    4512,
+    41
+   ]
+  },
+  "prefab": {
+   "pabrik_putih": [
+    22,
+    10
+   ],
+   "pabrik_biru": [
+    22,
+    10
+   ],
+   "pabrik_abu": [
+    22,
+    10
+   ],
+   "kont_merah": [
+    10,
+    10
+   ],
+   "kont_biru": [
+    10,
+    10
+   ],
+   "kont_hijau": [
+    10,
+    10
+   ],
+   "kont_oranye": [
+    10,
+    10
+   ],
+   "truk_merah": [
+    42,
+    20
+   ],
+   "truk_biru": [
+    42,
+    20
+   ],
+   "barrier": [
+    6,
+    4
+   ],
+   "lampu_jalan": [
+    26,
+    2
+   ],
+   "lampu_merah": [
+    46,
+    46
+   ],
+   "gantry": [
+    24,
+    24
+   ],
+   "tangki": [
+    50,
+    18
+   ],
+   "cerobong": [
+    32,
+    20
+   ],
+   "pagar": [
+    2,
+    2
+   ],
+   "chevron": [
+    20,
+    2
+   ],
+   "chevron_kiri": [
+    20,
+    2
+   ],
+   "kerucut": [
+    8,
+    2
+   ],
+   "ban": [
+    30,
+    8
+   ],
+   "pohon": [
+    4,
+    2
+   ]
+  },
+  "banner": {
+   "menghadap_grid": 0.98,
+   "jarak_ke_as_jalan_m": 9.0,
+   "tepi_jalan_m": 8.5
+  }
+ }
+}

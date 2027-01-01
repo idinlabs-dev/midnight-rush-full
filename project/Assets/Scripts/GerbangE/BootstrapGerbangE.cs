@@ -48,6 +48,9 @@ namespace MidnightRush
                 Debug.Log($"[MR_ARENA] dunia Bukit Halimun panjang {spline.Length:0} m startOffset {startOffset:0}");
                 return;
             }
+            // Arena khusus Raja (duel): data di Resources/ArenaRaja.
+            var raja = MRArenaRajaDaftar.CariArena(arenaIdx);
+            if (raja != null) { BangunDuniaRaja(raja); return; }
             // Cikampek-Purwakarta: dunia sendiri (MRCikampekWorld), point-to-point.
             var def = ArenaDefs.Get(ArenaId.CikampekPurwakarta);
             var route = ArenaCikampekPurwakarta.Load();

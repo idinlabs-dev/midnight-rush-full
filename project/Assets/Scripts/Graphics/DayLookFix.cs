@@ -65,8 +65,21 @@ namespace MidnightRush.Graphics
 
         static Color C(float r, float g, float b) { return new Color(r, g, b, 1f); }
 
+        static Color C3(float[] a) { return new Color(a[0], a[1], a[2], 1f); }
+
         public static LookPreset Preset(int arena)
         {
+            var raja = MidnightRush.Arenas.MRArenaRajaDaftar.CariArena(arena);
+            if (raja != null)
+            {
+                bool basah = raja.kilapJalan < 0.5f;
+                return new LookPreset { zenith = C3(raja.langitAtas), horizon = C3(raja.cakrawala), ground = C3(raja.ambTanah),
+                    neonA = C3(raja.cakrawala), neonB = C3(raja.cakrawala), sun = C(Mathf.Min(1f, raja.matahari[0]), Mathf.Min(1f, raja.matahari[1]), Mathf.Min(1f, raja.matahari[2])),
+                    sunDir = new Vector3(raja.arahMatahari[0], raja.arahMatahari[1], raja.arahMatahari[2]),
+                    amb = C3(raja.ambLangit), ambGround = C3(raja.ambTanah), fog = C3(raja.cakrawala), fogDensity = 0.003f,
+                    cloud = C3(raja.cakrawala), ridge = C3(raja.ambTanah), road = C(0.18f, 0.18f, 0.20f),
+                    night = 0f, wet = basah ? 0.4f : 0f, city = 0f, ridgeOn = 0f, mesa = 0f, stars = 0f, clouds = 0.6f };
+            }
             switch (arena)
             {
                 case 4: // Cikampek-Purwakarta: siang cerah (dunia memakai MRCikampekWorld)

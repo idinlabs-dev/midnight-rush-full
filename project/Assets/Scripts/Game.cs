@@ -72,7 +72,7 @@ namespace MidnightRush
         // Arena tunggal sejak 1 Jan 2027: hanya Cikampek-Purwakarta (indeks 4 dipertahankan
         // agar save/data lama tetap terbaca; arena lain dihapus, OSM baru menyusul perintah Idin).
         public const int ArenaCikampek = 4;
-        public static readonly string[] ArenaNames = { "Cikampek-Purwakarta", "Cikampek-Purwakarta", "Cikampek-Purwakarta", "Cikampek-Purwakarta", "Cikampek-Purwakarta", "Bukit Halimun" };   // 0-3 arena lama dihapus, tidak dihidupkan namanya
+        public static readonly string[] ArenaNames = MRArenaRajaDaftar.NamaArena("Cikampek-Purwakarta", "Cikampek-Purwakarta", "Cikampek-Purwakarta", "Cikampek-Purwakarta", "Cikampek-Purwakarta", "Bukit Halimun");   // 0-3 arena lama; 6 dst = arena Raja
         bool pointToPoint; float finishS;   // arena Cikampek-Purwakarta: sekali jalan
         CarRig playerRig; string playerModelKey;
         MRRaceCamera camRig;  // v0.4.2: kamera Kejar/Bumper, pemilik tunggal kamera balap
@@ -388,7 +388,7 @@ namespace MidnightRush
         }
         void SelectArena(int idx)
         {
-            GameSave.Data.arenaIndex = MRArenaResmi.Petakan(idx); GameSave.Store();
+            GameSave.Data.arenaIndex = MRArenaResmi.PetakanPilihan(idx); GameSave.Store();
             ArenaSave.Selected = (ArenaId)GameSave.Data.arenaIndex;
             RefreshArenaLabels(); PlayBeep(990f); Show(Screen.Mobil);
         }
@@ -831,7 +831,7 @@ namespace MidnightRush
             Txt(p.transform, "Progres (koin, mobil, upgrade, cat, kualitas, rekor) tersimpan otomatis + cadangan.",
                 28, new Color(0.7f, 0.8f, 0.92f), TextAnchor.MiddleCenter,
                 new Vector2(0.15f, 0.20f), new Vector2(0.85f, 0.20f), new Vector2(0, -30), new Vector2(0, 30), italic: false);
-            var credit = Txt(p.transform, "Kredit model mobil (CC BY 4.0, diubah untuk Midnight Rush): Ferrari F40 by Black Snow; BMW M4 Competition by RES1N; Mercedes SLR McLaren by Car2022; McLaren F1 LM by No Limits; Lamborghini Huracán EVO by Galaxy Car Showroom; Lamborghini Veneno by Jonrss; Nissan Skyline R34 GT-R + Mazda RX-7 FD by Lexyc16; Mitsubishi Lancer Evo IX by Ilya; Nissan Silvia S13 by bagged_ls. Mobil sport: Ferrari F40 & Toyota Supra MK4 by Black Snow; Lamborghini Aventador by BlackCube; McLaren Senna by lukas.ohmer; Mazda RX-7 FD by Lexyc16; Lamborghini Huracán by Galaxy Car Showroom; McLaren F1 LM by No Limits; Mercedes-AMG GT by Yan Carvalho; BMW M4 by SRT Performance (semua CC BY 4.0, diubah). Sumber Sketchfab. " + ArenaCikampekPurwakarta.Attribution + " " + ArenaBukitHalimun.Attribution + " Tekstur & langit: Poly Haven, ambientCG (CC0).",
+            var credit = Txt(p.transform, "Kredit model mobil (CC BY 4.0, diubah untuk Midnight Rush): Ferrari F40 by Black Snow; BMW M4 Competition by RES1N; Mercedes SLR McLaren by Car2022; McLaren F1 LM by No Limits; Lamborghini Huracán EVO by Galaxy Car Showroom; Lamborghini Veneno by Jonrss; Nissan Skyline R34 GT-R + Mazda RX-7 FD by Lexyc16; Mitsubishi Lancer Evo IX by Ilya; Nissan Silvia S13 by bagged_ls. Mobil sport: Ferrari F40 & Toyota Supra MK4 by Black Snow; Lamborghini Aventador by BlackCube; McLaren Senna by lukas.ohmer; Mazda RX-7 FD by Lexyc16; Lamborghini Huracán by Galaxy Car Showroom; McLaren F1 LM by No Limits; Mercedes-AMG GT by Yan Carvalho; BMW M4 by SRT Performance (semua CC BY 4.0, diubah). Sumber Sketchfab. " + ArenaCikampekPurwakarta.Attribution + " " + ArenaBukitHalimun.Attribution + " " + MRArenaRajaDaftar.Atribusi + " Tekstur & langit: Poly Haven, ambientCG (CC0).",
                 20, new Color(0.55f, 0.65f, 0.78f), TextAnchor.MiddleCenter,
                 new Vector2(0.1f, 0.10f), new Vector2(0.9f, 0.10f), new Vector2(0, -44), new Vector2(0, 44), italic: false);
             credit.horizontalOverflow = HorizontalWrapMode.Wrap;
@@ -1110,7 +1110,7 @@ namespace MidnightRush
                 throw new System.InvalidOperationException("Spline arena kosong.");
             pointToPoint = MRArenaResmi.SekaliJalan(arenaIdx);
             finishS = arenaIdx == 4 ? ArenaCikampekPurwakarta.Load().finish
-                : DiBukit ? JarakSpline(ArenaBukitHalimun.Load().finishS) : 0f;
+                : DiBukit ? JarakSpline(ArenaBukitHalimun.Load().finishS) : FinisArenaRaja(arenaIdx);
             BuildMinimapTexture();
 
             SiapkanMobilPemain(arenaIdx);
@@ -1640,7 +1640,7 @@ namespace MidnightRush
                     phase = RacePhase.Finished;
                     finishTimer = 0f;
                     waktuFinisPemain = raceTime;
-                    hudMsg.text = tantangan != MRJenisTantangan.Tidak ? "FINIS!" : builtArena == 4 ? "FINIS PURWAKARTA!" : DiBukit ? "FINIS CIPTAGELAR!" : "FINIS!";
+                    hudMsg.text = tantangan != MRJenisTantangan.Tidak ? "FINIS!" : builtArena == 4 ? "FINIS PURWAKARTA!" : DiBukit ? "FINIS CIPTAGELAR!" : MRArenaRajaDaftar.CariArena(builtArena)?.teksFinis ?? "FINIS!";
                 }
                 return;
             }
@@ -1720,7 +1720,7 @@ namespace MidnightRush
                     else if (Mathf.Abs(ai.Lane - playerLat) < 2.4f)
                         ai.LaneTarget = Mathf.Clamp(playerLat + (ai.Lane >= playerLat ? 3.2f : -3.2f), -4.2f, 4.2f);
                 }
-                if (DiBukit) ai.LaneTarget = Mathf.Clamp(ai.LaneTarget, -(roadHalf - 1.2f), roadHalf - 1.2f);
+                if (DiBukit || DiArenaRaja) ai.LaneTarget = Mathf.Clamp(ai.LaneTarget, -(roadHalf - 1.2f), roadHalf - 1.2f);
                 ai.Lane = Mathf.MoveTowards(ai.Lane, ai.LaneTarget, dt * 1.6f);
                 ai.Rig.Dust01 = 0f;
                 ai.Rig.SetBrake(ai.Otak.Rem ? 1f : 0f);
@@ -1848,7 +1848,7 @@ namespace MidnightRush
             string best = bestLapRace > 0f ? FormatTime(bestLapRace) : "-";
             hasilBody.text =
                 $"Posisi finis: {pos} dari 4\n" +
-                (pointToPoint ? $"Waktu {(builtArena == 4 ? "Cikampek - Purwakarta" : DiBukit ? "Cicadas - Ciptagelar" : "tempuh")}: {FormatTime(raceTime)}\n"
+                (pointToPoint ? $"Waktu {(builtArena == 4 ? "Cikampek - Purwakarta" : DiBukit ? "Cicadas - Ciptagelar" : MRArenaRajaDaftar.CariArena(builtArena)?.teksRute ?? "tempuh")}: {FormatTime(raceTime)}\n"
                     : $"Waktu total: {FormatTime(raceTime)}   •   Lap tercepat: {best}\n") +
                 $"Hadiah posisi: +{baseReward:N0} koin\n" +
                 $"Bonus drift: +{driftBonus:N0} koin  (skor {Mathf.RoundToInt(player.DriftScore):N0})\n" +

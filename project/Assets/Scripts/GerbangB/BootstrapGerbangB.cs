@@ -20,7 +20,7 @@ namespace MidnightRush
                 : tantangan != MRJenisTantangan.Tidak ? ArenaTantangan
                 : GameSave.Data.arenaIndex);
         static readonly int[] KartuArena = { MRArenaResmi.Cikampek, MRArenaResmi.Bukit };
-        int ArenaDipilih => MRArenaResmi.Petakan(GameSave.Data.arenaIndex);
+        int ArenaDipilih => MRArenaResmi.PetakanPilihan(GameSave.Data.arenaIndex);
 
         MRCutscene cutscene;
         MRTraffic traffic;

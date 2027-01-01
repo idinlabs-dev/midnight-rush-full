@@ -1,0 +1,66 @@
+// Uji logika arena Raja di luar Unity, memanggil KODE GAME yang sudah dikompilasi.
+// (Lihat LAPORAN.md. Bukan pengganti tes di Unity/HP.)
+using System;
+using System.IO;
+using MidnightRush;
+using MidnightRush.Arenas;
+using UnityEngine;
+
+class Uji
+{
+    static int gagal;
+    static void Cek(bool ok, string l) { Console.WriteLine((ok ? "LULUS " : "GAGAL ") + l); if (!ok) gagal++; }
+
+    // balapan AI sendirian (tanpa rubber band) dengan profil yang sama di tiap rute
+    static float Balap(Spline sp, float start, float finish, out float sMaks)
+    {
+        var p = new MRProfilBalap { puncak = 75f, jelajah = 68f, akselerasi = 14f, rem = 30f, grip = 1f, tempo = 0.883f, gaya = "grip" };
+        var a = new MRKeadaanAI { S = start, Speed = 0f };
+        Func<float, float> k = s => { sp.SampleAt(s, out _, out _, out float c); return c; };
+        float t = 0f, dt = 1f / 60f;
+        while (a.S < finish && t < 900f) { MRPembalapAI.Langkah(a, p, dt, 0f, k, t, 1f, false); t += dt; }
+        sMaks = a.S; return t;
+    }
+
+    static int Main(string[] arg)
+    {
+        string res = arg[0];
+        Cek(MRArenaRajaDaftar.ArenaUntukRank(15) == 6 && MRArenaRajaDaftar.ArenaUntukRank(14) == 7, "Raka -> arena 6, Dimas -> arena 7");
+        bool lain = true; for (int r = 1; r <= 13; r++) lain &= MRArenaRajaDaftar.ArenaUntukRank(r) == 4;
+        Cek(lain, "Raja #1..#13 tetap Cikampek (4)");
+        Cek(MRArenaResmi.Petakan(6) == 6 && MRArenaResmi.Petakan(7) == 7, "duel tidak dipetakan balik ke Cikampek");
+        bool lama = true; foreach (var x in new[] { -1, 0, 1, 2, 3, 4, 99 }) lama &= MRArenaResmi.Petakan(x) == 4;
+        Cek(lama && MRArenaResmi.Petakan(5) == 5, "indeks arena save lama tetap dipetakan seperti dulu");
+        Cek(MRArenaResmi.PetakanPilihan(6) == 4 && MRArenaResmi.PetakanPilihan(7) == 4 && MRArenaResmi.PetakanPilihan(5) == 5, "arena Raja tidak bisa jadi pilihan bebas di save");
+        Cek(MRArenaResmi.SekaliJalan(6) && MRArenaResmi.SekaliJalan(7), "arena Raja point-to-point");
+        var nama = MRArenaRajaDaftar.NamaArena("a", "a", "a", "a", "a", "b");
+        Cek(nama.Length == 8 && nama[6] == "Sawah Cipondoh" && nama[7] == "Industri Suryacipta" && nama[5] == "b", "nama arena indeks 0..7");
+
+        foreach (var info in MRArenaRajaDaftar.Semua)
+        {
+            var rute = MRArenaRajaRute.Urai(File.ReadAllText(Path.Combine(res, info.folder, "route.txt")));
+            var sp = new Spline(rute.titik, 6, true);
+            float start = sp.CumLen[sp.NearestIndex(rute.Titik(rute.startS), 0, sp.Count)];
+            float finish = sp.CumLen[sp.NearestIndex(rute.Titik(rute.finishS), 0, sp.Count)];
+            float kmax = 0f; foreach (var c in sp.Curvature) kmax = Mathf.Max(kmax, c);
+            Cek(start > 40f, $"{info.key}: ada ruang di belakang grid (start {start:0} m)");
+            Cek(sp.Length - finish > 170f, $"{info.key}: sisa jalan sesudah finis {sp.Length - finish:0} m (AI berhenti +160 m)");
+            Cek(1f / kmax > info.setengahLebar + info.bahu, $"{info.key}: radius tikungan terkecil {1f / kmax:0.0} m > setengah jalan+bahu");
+            float t = Balap(sp, start, finish, out float s);
+            Cek(s >= finish, $"{info.key}: AI selesai {finish - start:0} m dalam {t:0.0} s (rata-rata {(finish - start) / t * 3.6f:0} km/j)");
+        }
+        var ck = File.ReadAllText(Path.Combine(res, "ArenaCikampek/World/route.txt"));
+        var pts = new System.Collections.Generic.List<Vector3>(); float cs = 0, cf = 0;
+        var inv = System.Globalization.CultureInfo.InvariantCulture;
+        foreach (var l in ck.Split('\n'))
+        {
+            var f = l.Trim().Split(' ');
+            if (f[0] == "R") { cs = float.Parse(f[1], inv); cf = float.Parse(f[2], inv); }
+            if (f[0] == "P") pts.Add(new Vector3(float.Parse(f[1], inv), 0, float.Parse(f[2], inv)));
+        }
+        float tc = Balap(new Spline(pts.ToArray(), 48), cs, cf, out _);
+        Console.WriteLine($"INFO  pembanding Cikampek: {cf - cs:0} m dalam {tc:0.0} s (rata-rata {(cf - cs) / tc * 3.6f:0} km/j)");
+        Console.WriteLine(gagal == 0 ? "SEMUA LULUS" : gagal + " GAGAL");
+        return gagal;
+    }
+}

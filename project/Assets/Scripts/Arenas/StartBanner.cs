@@ -138,8 +138,12 @@ namespace MidnightRush.Arenas
             float lateral = Mathf.Abs(Vector3.Dot(root.transform.position - gridCenter, right));
             int cols = root.GetComponentsInChildren<Collider>(true).Length;
             foreach (var c in root.GetComponentsInChildren<Collider>(true)) Object.Destroy(c);
-            bool ok = facing > 0.5f && lateral > roadEdge + 1f && hasTex;
-            string msg = $"[MR_ARENA] BANNER {(ok ? "OK" : "PERIKSA")} '{root.name}' facing={facing:0.00} (>0.5 menghadap grid) jarakSamping={lateral:0.0} m (tepi jalan {roadEdge:0.0}) collider={cols}->0 tekstur={src}";
+            // tegak: sumbu atas banner ke atas; tidak tercermin: +X banner = kanan penonton di grid
+            float tegak = Vector3.Dot(root.transform.up, Vector3.up);
+            float searah = Vector3.Dot(root.transform.right, Vector3.Cross(Vector3.up, -face));
+            bool ok = facing > 0.5f && tegak > 0.99f && searah > 0.99f && root.transform.lossyScale.x > 0f
+                && lateral > roadEdge + 1f && hasTex;
+            string msg = $"[MR_ARENA] BANNER {(ok ? "OK" : "PERIKSA")} '{root.name}' facing={facing:0.00} (>0.5 menghadap grid) tegak={tegak:0.00} searah={searah:0.00} jarakSamping={lateral:0.0} m (tepi jalan {roadEdge:0.0}) collider={cols}->0 tekstur={src}";
             if (ok) Debug.Log(msg); else Debug.LogWarning(msg.Replace("[MR_ARENA]", "[MR_ARENA][WARN]"));
             if (!hasTex) Debug.LogWarning("[MR_ARENA][WARN] banner_idin tidak ditemukan! Taruh file gambar di Assets/Resources/banner_idin.png (Texture Type: Default atau Sprite). Sementara dipasang poster teks 'WEB DEVELOPER'.");
         }

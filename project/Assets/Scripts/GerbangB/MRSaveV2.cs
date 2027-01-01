@@ -283,7 +283,7 @@ namespace MidnightRush
             d.liveryIndex = 0;   // livery/stiker dihapus: save lama dinolkan aman
             d.quality = Mathf.Clamp(d.quality, 0, Palette.QualityNames.Length - 1);
             d.cameraMode = Mathf.Clamp(d.cameraMode, 0, 1);
-            d.arenaIndex = Arenas.MRArenaResmi.Petakan(d.arenaIndex);   // 4/5 tetap, arena lama -> Cikampek
+            d.arenaIndex = Arenas.MRArenaResmi.PetakanPilihan(d.arenaIndex);   // 4/5 tetap, arena lama -> Cikampek
 
             // save lama 9 mobil: slot baru mengikuti terbukaAwal katalog (unlock tahap pengembangan)
             if (d.unlockedCars != null && d.unlockedCars.Length == Bootstrap.JumlahMobilLama)

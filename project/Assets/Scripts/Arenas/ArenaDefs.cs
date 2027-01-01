@@ -65,7 +65,10 @@ namespace MidnightRush.Arenas
         static ArenaDef[] Build()
         {
             // Hanya dua arena resmi: Cikampek-Purwakarta + Bukit Halimun.
-            return new[] { ArenaCikampekPurwakarta.Def(), ArenaBukitHalimun.Def() };
+            var daftar = new List<ArenaDef> { ArenaCikampekPurwakarta.Def(), ArenaBukitHalimun.Def() };
+            // arena khusus duel Raja (tidak muncul di Pilih Arena)
+            foreach (var a in MRArenaRajaDaftar.Semua) daftar.Add(MRArenaRajaRute.Def(a));
+            return daftar.ToArray();
         }
     }
 

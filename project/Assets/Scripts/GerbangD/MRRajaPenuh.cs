@@ -30,8 +30,10 @@ namespace MidnightRush
                     throw new InvalidOperationException("rivals-penuh: rank harus unik 1..15");
                 if (Array.IndexOf(Bootstrap.CarModelKeys, r.carModel) < 0)
                     throw new InvalidOperationException("rivals-penuh: carModel tidak dikenal: " + r.carModel);
-                if (r.arena != Bootstrap.ArenaCikampek)
-                    throw new InvalidOperationException("rivals-penuh: arena Raja harus Cikampek (4), rank " + r.rank);
+                int arenaRaja = Arenas.MRArenaRajaDaftar.ArenaUntukRank(r.rank);
+                if (r.arena != Bootstrap.ArenaCikampek && r.arena != arenaRaja)
+                    throw new InvalidOperationException("rivals-penuh: arena Raja tidak dikenal, rank " + r.rank);
+                r.arena = arenaRaja;   // Raja yang sudah punya arena sendiri duel di sana
                 if (r.reqWins < 0 || r.rewardCoins < 0 || string.IsNullOrEmpty(r.name))
                     throw new InvalidOperationException("rivals-penuh: nilai tidak valid, rank " + r.rank);
                 // mobil raja unik + terkunci sampai rajanya kalah (MRMobilRaja)

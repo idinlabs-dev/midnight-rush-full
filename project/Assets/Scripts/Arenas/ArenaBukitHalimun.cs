@@ -22,10 +22,13 @@ namespace MidnightRush.Arenas
         {
             // Lokal: arena lama 0..3 sudah dihapus & save/data diarahkan ke
             // Cikampek; jangan hidupkan pemetaan Pegunungan/Gurun -> Bukit.
-            return arena == Bukit ? Bukit : Cikampek;
+            return arena == Bukit ? Bukit : MRArenaRajaDaftar.Ada(arena) ? arena : Cikampek;
         }
 
-        public static bool SekaliJalan(int arena) => arena == Cikampek || arena == Bukit;
+        // pilihan pemain (save/menu): arena Raja hanya untuk duel, tidak pernah jadi pilihan bebas
+        public static int PetakanPilihan(int arena) => arena == Bukit ? Bukit : Cikampek;
+
+        public static bool SekaliJalan(int arena) => arena == Cikampek || arena == Bukit || MRArenaRajaDaftar.Ada(arena);
     }
 
     public static class ArenaBukitHalimun
