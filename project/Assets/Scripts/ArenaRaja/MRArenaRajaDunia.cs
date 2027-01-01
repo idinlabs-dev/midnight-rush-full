@@ -97,7 +97,9 @@ namespace MidnightRush.World
 
         void PasangNormal(Material m, string nama)
         {
-            var n = Tex(nama); n.wrapMode = TextureWrapMode.Repeat;
+            var n = Resources.Load<Texture2D>(info.folder + nama);
+            if (n == null) return;   // arena tanpa normal map (#10) tetap bisa dimuat
+            n.wrapMode = TextureWrapMode.Repeat;
             m.SetTexture("_BumpMap", n);
             var p = m.GetVector("_Params"); p.z = 1f; m.SetVector("_Params", p);
         }

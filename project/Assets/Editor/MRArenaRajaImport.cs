@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class MRArenaRajaImport : AssetPostprocessor
 {
-    public override uint GetVersion() => 2;   // paksa impor ulang tekstur foto
+    public override uint GetVersion() => 3;   // paksa impor ulang tekstur foto
 
     void OnPreprocessTexture()
     {

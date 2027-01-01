@@ -91,7 +91,7 @@ namespace MidnightRush.Arenas
                 ambLangit = new[] { 0.62f, 0.50f, 0.64f }, ambTanah = new[] { 0.44f, 0.30f, 0.22f },
                 kabut = new[] { 0.46f, 0.24f, 0.17f }, kabutRapat = 0.0040f,
                 langitAtas = new[] { 0.22f, 0.17f, 0.39f }, cakrawala = new[] { 1.00f, 0.59f, 0.27f },
-                batasNyala = 0.4375f, kuatNyala = 0.95f, jarakPandang = 0.85f,
+                batasNyala = 0.4375f, kuatNyala = 0.55f, jarakPandang = 0.85f,
             },
             new MRArenaRajaInfo
             {

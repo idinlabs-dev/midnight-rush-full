@@ -951,6 +951,9 @@ def bangun(repo, rank):
     baru = tema in X.TEMA
     buat_atlas, buat_prefab, buat_tata = X.TEMA[tema] if baru else \
         (atlas_grip, prefab_grip, tata_grip) if tema == "grip" else (atlas_agresif, prefab_agresif, tata_agresif)
+    import arena_hd   # #11 & #12: atlas foto 2048 + objek 3D (rute & tata letak sama)
+    if rank in arena_hd.TEMA:
+        buat_atlas, buat_prefab = arena_hd.TEMA[rank]
     A = buat_atlas()
     P = buat_prefab(A)
     T = Tata(cfg, pts, P)
@@ -967,11 +970,15 @@ def bangun(repo, rank):
         for n, x, y, z, yaw, sk in T.isi:
             f.write("%s %.2f %.2f %.2f %.1f %.3f\n" % (n, x, y, z, yaw, sk))
     import foto_tekstur   # tekstur foto (atlas, jalan, tanah, langit, normal map)
-    foto_tekstur.kerjakan(repo, rank)
+    if rank in arena_hd.TEMA:
+        arena_hd.tekstur(repo, rank)
+    else:
+        foto_tekstur.kerjakan(repo, rank)
     return cfg, T, P, A, out
 
 
 if __name__ == "__main__":
+    sys.modules.setdefault("buat_arena_raja", sys.modules[__name__])
     repo = sys.argv[1] if len(sys.argv) > 1 else "."
     for rank in ([int(a) for a in sys.argv[2:]] or sorted(ARENA, reverse=True)):
         cfg, T, P, A, out = bangun(repo, rank)
