@@ -1,8 +1,18 @@
 {
-  "_catatan": "ANGKA SEMENTARA. §13: jalur+kecepatan bervariasi, berhenti wajar, jumlah aktif dibatasi perangkat.",
+  "_catatan": "Traffic Cikampek-Purwakarta: jalur+kecepatan bervariasi, berhenti wajar, jumlah aktif dibatasi perangkat.",
   "traffic": [
-    { "distrik": "distrik_kota", "kecepatanMin": 8, "kecepatanMaks": 14, "jarakMinAntarTraffic": 18, "jarakReaksiKePemain": 12, "lanePilihan": [-3.2, 0, 3.2], "berhentiWajar": true },
-    { "distrik": "distrik_tol", "kecepatanMin": 18, "kecepatanMaks": 28, "jarakMinAntarTraffic": 26, "jarakReaksiKePemain": 18, "lanePilihan": [-3.2, 0, 3.2], "berhentiWajar": false },
-    { "distrik": "distrik_kampung", "kecepatanMin": 5, "kecepatanMaks": 9, "jarakMinAntarTraffic": 14, "jarakReaksiKePemain": 10, "lanePilihan": [-2.2, 2.2], "berhentiWajar": true }
+    {
+      "distrik": "distrik_cikampek",
+      "kecepatanMin": 10,
+      "kecepatanMaks": 20,
+      "jarakMinAntarTraffic": 20,
+      "jarakReaksiKePemain": 14,
+      "lanePilihan": [
+        -3.2,
+        0,
+        3.2
+      ],
+      "berhentiWajar": true
+    }
   ]
 }

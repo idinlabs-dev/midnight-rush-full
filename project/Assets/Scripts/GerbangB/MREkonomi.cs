@@ -77,7 +77,9 @@ namespace MidnightRush
 
         public static int Harga(int i) => Katalog.mobil[Mathf.Clamp(i, 0, Katalog.mobil.Length - 1)].hargaKoin;
 
+        // Mobil raja: terbuka hanya sesudah rajanya kalah (tidak bisa dibeli).
         public static bool SudahTerbuka(int i) =>
+            MRMobilRaja.RankUntukMobil(i) > 0 ? MRMobilRaja.Terbuka(GameSave.Data, i) :
             i >= 0 && GameSave.Data.unlockedCars != null && i < GameSave.Data.unlockedCars.Length
             && GameSave.Data.unlockedCars[i];
 
@@ -86,6 +88,7 @@ namespace MidnightRush
             var d = GameSave.Data;
             if (i < 0 || i >= MRSaveStore.JumlahMobil) { pesan = "Mobil tidak dikenal."; return false; }
             if (SudahTerbuka(i)) { pesan = "Mobil sudah kamu miliki."; return false; }
+            if (MRMobilRaja.RankUntukMobil(i) > 0) { pesan = MRMobilRaja.PesanKunci(i); return false; }
             int harga = Harga(i);
             if (d.coins < harga) { pesan = $"Koin kurang {harga - d.coins:N0}. Menangkan balapan dulu."; return false; }
             d.coins -= harga;

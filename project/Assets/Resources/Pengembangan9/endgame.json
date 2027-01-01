@@ -1,29 +1,11 @@
 {
- "_catatan": "ANGKA SEMENTARA tuning HP (roadmap §6,§12). Rematch/kontrak sulit setelah Raja #1 (§8). Hadiah rematch di bawah duel pertama, ada lantai, anti farming tanpa batas.",
+ "_catatan": "Rematch Raja tetap. Kontrak sulit/kejaran DIBUANG TOTAL (1 Jan 2027).",
  "pengaliSkillRematchPerMenang": 0.01,
  "pengaliSkillRematchMaks": 1.1,
  "rasioHadiahRematchAwal": 0.5,
  "rasioHadiahRematchLantai": 0.15,
- "hadiahKontrakSulitKoin": 4000,
- "hadiahKontrakSulitBounty": 2500,
- "kontrakSulit": [
-  {
-   "id": "sulit_heat3_lolos",
-   "nama": "Lolos Heat 3",
-   "heat": 3,
-   "targetDetik": 90
-  },
-  {
-   "id": "sulit_roadblock",
-   "nama": "Tembus 2 Roadblock Lalu Lolos",
-   "roadblock": 2
-  },
-  {
-   "id": "sulit_tanpa_tertangkap",
-   "nama": "Kontrak Tanpa Tertangkap",
-   "heat": 2,
-   "targetDetik": 120
-  }
- ],
+ "hadiahKontrakSulitKoin": 0,
+ "hadiahKontrakSulitBounty": 0,
+ "kontrakSulit": [],
  "rasioUlangKontrakSulit": 0.3
 }

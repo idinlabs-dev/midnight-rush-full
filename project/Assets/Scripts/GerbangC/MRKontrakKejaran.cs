@@ -22,7 +22,7 @@ namespace MidnightRush
         public float durasiTargetDetik = 60f;   // bertahan dikejar selama ini
         public int heat = 1;
         public float detikNaikHeat2 = 25f;   // Gerbang D: Heat 1 -> 2 bila sudah terbuka
-        public int arena = 0;                   // Kota Neon
+        public int arena = 4;                   // Cikampek-Purwakarta
     }
 
     public class MRKontrakKejaran : MonoBehaviour
@@ -39,11 +39,11 @@ namespace MidnightRush
         public int RoadblockLewat { get; private set; }
         public System.Func<bool> SyaratTambahan;      // P9 F3: cooldown ditahan sampai terpenuhi
         bool SyaratOk => SyaratTambahan == null || SyaratTambahan();
-        public void TambahBonus(int bounty) { if (Aktif) { BonusRoadblock += bounty; MRGerbangC.BountySesi = BountyBerjalan(); } }
+        public void TambahBonus(int bounty) { }   // bounty dibuang
         // P9 F3/F6: heat awal minimum, tetap dalam batas Heat 3
         public void HeatMinimal(int heat, float sPemain, int arahPemain)
         {
-            if (!Aktif) return;
+            if (!MRGerbangC.Aktif || !Aktif) return;   // Heat dibuang
             Eskalasi.Minimal(heat);
             TerapkanHeat();
             MRGerbangC.Heat = Eskalasi.Heat;
@@ -82,6 +82,7 @@ namespace MidnightRush
         // hanya dari JELAJAH; false bila tidak bisa dimulai
         public bool TerimaKontrak(Transform indukScene, Spline jalan, float sPemain, int arahPemain)
         {
+            if (!MRGerbangC.Aktif) return false;   // kontrak kejaran dibuang total
             if (Aktif || !MRGerbangB.SedangJelajah || jalan == null) return false;
             Bersihkan();
             MuatData();
@@ -111,7 +112,7 @@ namespace MidnightRush
         // Gerbang E (E2): pindah distrik. Status, heat, waktu, dan bounty dipertahankan.
         public void PindahJalan(Transform indukScene, Spline jalan, float sPemain, int arahPemain)
         {
-            if (!Aktif) return;
+            if (!MRGerbangC.Aktif || !Aktif) return;
             int jumlah = unit.Count;
             foreach (var u in unit) if (u != null) u.Bubarkan();
             unit.Clear();
@@ -130,6 +131,7 @@ namespace MidnightRush
 
         void TambahUnit(float sPemain, int arahPemain)
         {
+            if (!MRGerbangC.Aktif) return;   // polisi tidak pernah spawn
             var peran = MRPolisiKoordinasi.PeranUntuk(unit.Count, Eskalasi.Heat);
             unit.Add(MRPolisi.Bangun(induk, spline, sPemain, arahPemain, unit.Count, dataGerak, peran));
             jedaSpawn = 5f;   // unit menyusul satu per satu
@@ -149,6 +151,7 @@ namespace MidnightRush
 
         public MRKejadianRoadblock TickRoadblock(float dt, MRKonteksKejar k)
         {
+            if (!MRGerbangC.Aktif) { Roadblock.Reset(); return MRKejadianRoadblock.Hilang; }
             var lanjut = MRHeatLanjut.Untuk(Eskalasi.Heat);
             bool boleh = Aktif && lanjut != null && lanjut.roadblock && logika.Status == MRStatusKejaran.Dikejar;
             var e = Roadblock.Tick(dt, boleh, k.sPemain, k.latPemain, k.lajuPemain, k.arahPemain, k.panjang, k.batasLat);
@@ -171,6 +174,7 @@ namespace MidnightRush
         // satu titik update, dipanggil dari UpdateJelajah
         public MRStatusKejaran Tick(float dt, MRKonteksKejar konteks, IList<Vector2> hambatan)
         {
+            if (!MRGerbangC.Aktif) { MRGerbangC.ResetSesi(); return MRStatusKejaran.Aman; }
             if (!Aktif) return logika.Status;
             konteks.bantuKejar = logika.DurasiDikejar < Data.durasiTargetDetik || !SyaratOk;
             unitLogika.Clear();
@@ -229,23 +233,23 @@ namespace MidnightRush
         // token sama tidak pernah dibayar dua kali; boleh diulang hanya bila penulisan save gagal
         public bool SimpanHasil()
         {
-            bool ok = MRBounty.Selesaikan(tokenSesi, logika.Status == MRStatusKejaran.Lolos, logika.DurasiDikejar, out var h,
-                Eskalasi.PengaliBounty, BonusRoadblock);
-            if (ok) Hasil = h;
-            GagalSimpan = !ok;
-            return ok;
+            // bounty/ekonomi kejaran dibuang: tidak ada yang disimpan/diambil
+            Hasil = new MRHasilKejaran();
+            GagalSimpan = false;
+            return true;
         }
 
         public void BeriMasaAman(float detik) => logika.BeriMasaAman(detik);
 
         public void JedaSuara(bool jeda)
         {
-            if (sirine != null) { if (jeda) sirine.Pause(); else sirine.UnPause(); }
-            if (MRAudioKejaran.Sirine != null && sirineNyala) MRAudioKejaran.Sirine(!jeda);
+            if (sirine != null) sirine.Stop();   // sirine tidak pernah dipanggil lagi
+            sirineNyala = false;
         }
 
         void NyalakanSirine(bool nyala)
         {
+            if (!MRGerbangC.Aktif) nyala = false;   // sirine polisi dibuang
             if (sirineNyala == nyala) return;
             sirineNyala = nyala;
             if (MRAudioKejaran.Sirine != null) { MRAudioKejaran.Sirine(nyala); return; }

@@ -15,6 +15,7 @@ namespace MidnightRush
         public static void Terapkan(CarRig rig, MRKonfigModif k)
         {
             var akar = MRPartRig.Akar(rig.transform, "PartP11").transform;
+            if (!MRBodi.Aktif) return;   // modifikasi body sudah dihapus
             float w = rig.Bounds.size.x, h = rig.Bounds.size.y, l = rig.Bounds.size.z;
             // saat ceper, bagian terbawah tidak boleh menembus tanah
             float lantai = 0.035f - Mathf.Min(0f, k.tinggiSuspensi * MRModifRig.NaikTurunMaks);

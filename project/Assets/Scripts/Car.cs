@@ -176,7 +176,10 @@ namespace MidnightRush
             // v0.2.0: material PBR dari CarMaterials (Lovable) — cat clearcoat+flake,
             // kaca premultiplied, ban, velg, krom, lampu HDR. Kind() sudah dicocokkan
             // dengan nama material asli model (Paint 1/2, Glass, Tireside, Rim1/2, ...).
-            Look = CarMaterials.ApplyToCar(ModelRoot.gameObject, paint, hero);
+            int idxMobil = modelKey != null ? System.Array.IndexOf(Bootstrap.CarModelKeys, modelKey) : -1;
+            Color? warnaDasar = idxMobil >= 0
+                ? Palette.Paints[Bootstrap.CarPaintDef[idxMobil]].col : (Color?)null;
+            Look = CarMaterials.ApplyToCar(ModelRoot.gameObject, paint, hero, warnaDasar);
             foreach (var r in GetComponentsInChildren<MeshRenderer>())
                 r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
             // layer 8 = mobil: reflection probe pemain tidak memantulkan mobil sendiri

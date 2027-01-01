@@ -13,8 +13,8 @@ namespace MidnightRush
     public static class OpponentStyle
     {
         // urutan prioritas mobil & cat lawan; yang sama dengan pemain dilewati
-        static readonly int[] CarPool = { 9, 11, 13, 10, 12, 14, 18, 17, 15, 16 };   // 5 mobil baru + sport; 9 mobil pertama arsip museum, tidak jadi lawan
-        static readonly int[] SportPool = { 18, 14, 17, 15, 16 };   // RX-7, F40, Supra, SVJ, Senna
+        static readonly int[] CarPool = { 9, 11, 13, 10, 12, 16, 26, 21, 20, 19 };   // 5 mobil baru + final sport; arsip museum + sport lama tidak jadi lawan
+        static readonly int[] SportPool = { 16, 26, 21, 20, 19, 22, 34, 39, 40, 41 };   // final 10 sport
         static readonly int[] PaintPool = { 1, 5, 4, 6, 2 };   // merah, emas, magenta, putih, biru
         static readonly Color[] StripeColors =
         {

@@ -1,5 +1,5 @@
 // =============================================================================
-//  Midnight Rush - Gerbang B (B2 + B3): mode JELAJAH Kota Neon dan alur
+//  Midnight Rush - Gerbang B (B2 + B3): mode JELAJAH Cikampek-Purwakarta dan alur
 //  drive-in bengkel (masuk pelan -> Garasi -> keluar ke jalan).
 //  Memakai jalur StartRace() yang sama; tanpa AI lawan, lap, posisi, finish.
 // =============================================================================
@@ -18,11 +18,11 @@ namespace MidnightRush
         void StartJelajah()
         {
             ResetModeP9();
+            jelajahHalimun = false;
             duelAktif = false;
             tantangan = MRJenisTantangan.Tidak;
             MRGerbangB.Mode = MRGameMode.Jelajah;
-            MRDistrik.TryId(GameSave.Data.distrikTerakhir, out var distrik);
-            MRDistrik.SetAktif(distrik);
+            MRDistrik.SetAktif(MRDistrikId.Cikampek);   // distrik lama di save diarahkan ke Cikampek
             streaming.Batalkan();
             StartRace();
             if (screen != Screen.Balap) MRGerbangB.Mode = MRGameMode.Balap;
@@ -34,7 +34,7 @@ namespace MidnightRush
             hudJelajah = rt.gameObject;
             var tl = new Vector2(0, 1);
             Btn(rt, "‹ KELUAR", tl, tl, new Vector2(40, -116), new Vector2(250, -48), ExitRace, false, 32);
-            judulJelajah = Txt(rt, "JELAJAH • KOTA NEON", 30, Palette.Cyan, TextAnchor.MiddleLeft,
+            judulJelajah = Txt(rt, "JELAJAH • CIKAMPEK-PURWAKARTA", 30, Palette.Cyan, TextAnchor.MiddleLeft,
                 tl, tl, new Vector2(280, -104), new Vector2(760, -60));
             jelajahPetunjuk = Txt(rt, "", 34, Palette.Gold, TextAnchor.MiddleCenter,
                 new Vector2(0.2f, 0.83f), new Vector2(0.8f, 0.83f), new Vector2(0, -30), new Vector2(0, 30));
@@ -43,7 +43,9 @@ namespace MidnightRush
 
         void AturHudMode()
         {
-            bool j = MRGerbangB.SedangJelajah;
+            bool j = MRGerbangB.SedangJelajah || jelajahHalimun;
+            if (judulJelajah != null) judulJelajah.text = jelajahHalimun
+                ? "JELAJAH • BUKIT HALIMUN" : "JELAJAH • CIKAMPEK-PURWAKARTA";
             hudPos.transform.parent.gameObject.SetActive(!j);
             hudLap.transform.parent.gameObject.SetActive(!j);
             autoplayText.transform.parent.gameObject.SetActive(!j);
@@ -59,7 +61,7 @@ namespace MidnightRush
                 titikBengkel.raycastTarget = false;
                 titikBengkel.gameObject.AddComponent<Outline>().effectColor = Color.white;
             }
-            titikBengkel.gameObject.SetActive(j);
+            titikBengkel.gameObject.SetActive(MRGerbangB.SedangJelajah);
         }
 
         // dipanggil StartRace() sesudah grid: pasang atau bersihkan isi Jelajah
@@ -85,6 +87,7 @@ namespace MidnightRush
 
         void AkhiriJelajah()
         {
+            jelajahHalimun = false;
             CatatFrameTraffic();
             streaming.Batalkan();
             if (tiraiStreaming != null) tiraiStreaming.gameObject.SetActive(false);
@@ -203,11 +206,7 @@ namespace MidnightRush
             if (!AdaBengkel) { jelajahPetunjuk.text = ""; return; }
             float jarak = Mathf.Repeat(bengkel.S - spline.CumLen[playerIdx], spline.Length);
             bool diZona = Mathf.Abs(ds) < 14f && lat > 4f && lat < 20f;
-            if (!bengkel.BolehMasuk())
-                jelajahPetunjuk.text = diZona ? "BENGKEL TERTUTUP • lolos dulu dari polisi" : "";
-            else if (diZona && !safeHouse.Boleh(MRGerbangC.SedangDikejar))
-                jelajahPetunjuk.text = $"Safe house siap dalam {safeHouse.Sisa:0} dtk";
-            else if (MRBengkelLogika.DiTrigger(ds, lat))
+            if (MRBengkelLogika.DiTrigger(ds, lat))
                 jelajahPetunjuk.text = laju > bengkel.Logika.KecepatanMaksMasuk ? "Pelankan untuk masuk bengkel" : "Tahan sebentar…";
             else if (diZona) jelajahPetunjuk.text = laju > 8f ? "Pelankan untuk masuk bengkel" : "Masuk lewat pintu bercahaya cyan";
             else if (jarak < 90f || jarak > spline.Length - 15f)

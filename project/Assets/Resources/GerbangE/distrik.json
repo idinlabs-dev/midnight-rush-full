@@ -1,14 +1,17 @@
 {
-  "_catatan": "ANGKA SEMENTARA untuk tuning HP (roadmap §6/§12). Fase 4: distrik modular, tiap .glb.bytes idealnya <= 2-3 MB.",
+  "_catatan": "Distrik tunggal Cikampek-Purwakarta sejak 1 Jan 2027. Arena OSM baru menyusul perintah Idin.",
   "distrik": [
-    { "id": "distrik_kota", "nama": "Kota Neon", "arenaIndex": 0, "berkasGlb": "distrik_kota.glb.bytes", "anggaranMb": 3.0, "trafficPerKualitas0": 3, "trafficPerKualitas1": 5, "trafficPerKualitas2": 7, "suasana": "kepadatan kota + bengkel + gang" },
-    { "id": "distrik_tol", "nama": "Jalan Tol", "arenaIndex": 1, "berkasGlb": "distrik_tol.glb.bytes", "anggaranMb": 3.0, "trafficPerKualitas0": 4, "trafficPerKualitas1": 6, "trafficPerKualitas2": 9, "suasana": "tol cepat penghubung + speedtrap" },
-    { "id": "distrik_kampung", "nama": "Perkampungan", "arenaIndex": -1, "berkasGlb": "distrik_kampung.glb.bytes", "anggaranMb": 2.5, "trafficPerKualitas0": 2, "trafficPerKualitas1": 3, "trafficPerKualitas2": 5, "suasana": "jalan kecil, warung/rumah, tikungan sempit" }
+    {
+      "id": "distrik_cikampek",
+      "nama": "Cikampek-Purwakarta",
+      "arenaIndex": 4,
+      "berkasGlb": "",
+      "anggaranMb": 3.0,
+      "trafficPerKualitas0": 3,
+      "trafficPerKualitas1": 5,
+      "trafficPerKualitas2": 7,
+      "suasana": "arteri Cikampek-Purwakarta + bengkel"
+    }
   ],
-  "gerbangTransisi": [
-    { "dari": "distrik_kota", "ke": "distrik_tol", "jenis": "terowongan", "splineS": -1, "splineSTujuan": -1 },
-    { "dari": "distrik_tol", "ke": "distrik_kota", "jenis": "terowongan", "splineS": -1, "splineSTujuan": -1 },
-    { "dari": "distrik_tol", "ke": "distrik_kampung", "jenis": "jembatan", "splineS": -1, "splineSTujuan": -1 },
-    { "dari": "distrik_kampung", "ke": "distrik_tol", "jenis": "jembatan", "splineS": -1, "splineSTujuan": -1 }
-  ]
+  "gerbangTransisi": []
 }

@@ -12,14 +12,12 @@ namespace MidnightRush
 {
     public partial class Bootstrap
     {
-        const int DuniaKampung = 100;   // kunci builtArena untuk Perkampungan
         readonly MRStreamingDistrik streaming = new MRStreamingDistrik();
         Image tiraiStreaming;
         Text teksStreaming;
 
         bool AdaBengkel => MRAktivitasJelajah.AdaBengkel(MRDistrik.Aktif);
-        int KunciDunia(int arenaIdx) =>
-            MRGerbangB.SedangJelajah && MRDistrik.Aktif == MRDistrikId.Kampung ? DuniaKampung : arenaIdx;
+        int KunciDunia(int arenaIdx) => MRArenaResmi.Petakan(arenaIdx);
 
         void SiapkanGerbangE()
         {
@@ -43,89 +41,26 @@ namespace MidnightRush
         // Membangun dunia balap/jelajah. Objek lama TIDAK dihancurkan di sini.
         void BangunDunia(int kunci, int arenaIdx)
         {
-            if (kunci == DuniaKampung)
+            if (arenaIdx == MRArenaResmi.Bukit)
             {
-                trackRoot = new GameObject("MR_Distrik_Kampung");
-                spline = MRDuniaKampung.Bangun(trackRoot);
-                startOffset = 30f; roadHalf = MRDuniaKampung.SetengahJalan; roadLimit = roadHalf + 0.7f; aiMaxSpeed = 40f;
-            }
-            else if (arenaIdx == 0)
-            {
-                spline = TrackBuilder.MakeSpline();
-                trackRoot = new GameObject("KotaSenja");   // v0.5: dunia dari MRWorld
-                startOffset = 0f; roadLimit = Spline.RoadHalfWidth - 1.05f; aiMaxSpeed = 52f; roadHalf = Spline.RoadHalfWidth;
-            }
-            else if (arenaIdx == 4)
-            {
-                // Cikampek -> Purwakarta: dunia sendiri (MRCikampekWorld), point-to-point
-                var def = ArenaDefs.Get(ArenaId.CikampekPurwakarta);
-                var route = ArenaCikampekPurwakarta.Load();
-                trackRoot = new GameObject("MR_Arena_" + def.key);
-                spline = new Spline(def.controlPoints(), 48);
-                startOffset = route.start;
-                roadLimit = def.halfWidth + def.shoulder * 0.55f; roadHalf = def.halfWidth;
-                aiMaxSpeed = def.aiMaxSpeed;
-                spline.SampleAt(startOffset - 13f, out var gp, out var gt, out _);
-                Vector3 gr = Vector3.Cross(Vector3.up, gt).normalized;
-                StartBanner.Place(trackRoot.transform, gp, gt, gr, def.halfWidth + def.shoulder, gp.y, ahead: 27f, side: 1f, suffix: "_" + def.key);
-            }
-            else
-            {
-                var def = ArenaDefs.Get((ArenaId)arenaIdx);
-                var rt = ArenaBuilder.Build(def);
-                trackRoot = rt.root;
-                MidnightRush.World.MRWorld.HideOld(trackRoot);   // v0.5: dekor lama dimatikan
-                spline = new Spline(def.controlPoints(), 48);
-                startOffset = rt.startDist;
-                roadLimit = def.halfWidth + def.shoulder * 0.55f; roadHalf = def.halfWidth;
-                aiMaxSpeed = def.aiMaxSpeed;
-                // banner Idin WAJIB di start setiap arena, menghadap grid
-                spline.SampleAt(startOffset - 13f, out var gp, out var gt, out _);
-                Vector3 gr = Vector3.Cross(Vector3.up, gt).normalized;
-                StartBanner.Place(trackRoot.transform, gp, gt, gr, def.halfWidth + def.shoulder, gp.y, ahead: 27f, side: 1f, suffix: "_" + def.key);
-                if (arenaIdx == 1)
-                    StartBanner.Place(trackRoot.transform, gp, gt, gr, def.halfWidth + def.shoulder + 12f, gp.y, ahead: 57f, side: -1f, suffix: "_tol_kiri");   // +12: di luar jalur lawan
-            }
-            if (kunci != DuniaKampung)
-            {
-                if (arenaIdx == 4) MidnightRush.World.MRCikampekWorld.Build(trackRoot, spline);
-                else MidnightRush.World.MRWorld.Build(trackRoot, arenaIdx);
-            }
-            MidnightRush.World.ArenaAtmosphere.BuildRoadDetail(trackRoot.transform, spline, roadHalf, arenaIdx);
-            PasangGlbDistrik();
-            Debug.Log($"[MR_ARENA] dunia {kunci} panjang {spline.Length:0} m startOffset {startOffset:0}");
-        }
-
-        // Berkas distrik opsional (tidak ikut zip): dipakai bila ada dan sesuai anggaran.
-        void PasangGlbDistrik()
-        {
-            if (!MRGerbangB.SedangJelajah) return;
-            var d = MRDistrik.Aktif;
-            var ta = Resources.Load<TextAsset>("Distrik/" + MRDistrik.IdTeks(d) + ".glb");
-            if (ta == null) return;
-            var data = ta.bytes;
-            if (!MRDistrik.SesuaiAnggaran(d, data.Length))
-            {
-                Debug.LogWarning($"[MR_DISTRIK] {ta.name} {data.Length / 1048576f:0.0} MB melewati anggaran, dilewati");
+                BangunDuniaBukit();
+                MidnightRush.World.MRBukitWorld.Build(trackRoot, spline);
+                Debug.Log($"[MR_ARENA] dunia Bukit Halimun panjang {spline.Length:0} m startOffset {startOffset:0}");
                 return;
             }
-            try
-            {
-                var akar = new GameObject("MR_GlbDistrik").transform;
-                akar.SetParent(trackRoot.transform, false);
-                foreach (var kv in MidnightRush.World.MRGlb.Load(data))
-                    foreach (var part in kv.Value)
-                    {
-                        var mesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
-                        mesh.vertices = part.v; mesh.normals = part.n; mesh.uv = part.uv; mesh.triangles = part.t;
-                        mesh.UploadMeshData(true);
-                        var go = new GameObject(kv.Key + "_" + part.material);
-                        go.transform.SetParent(akar, false);
-                        go.AddComponent<MeshFilter>().sharedMesh = mesh;
-                        go.AddComponent<MeshRenderer>().sharedMaterial = MRPartRig.Bahan("GlbDistrik", new Color(0.4f, 0.42f, 0.46f));
-                    }
-            }
-            catch (System.Exception e) { Debug.LogWarning("[MR_DISTRIK] GLB dilewati: " + e.Message); }
+            // Cikampek-Purwakarta: dunia sendiri (MRCikampekWorld), point-to-point.
+            var def = ArenaDefs.Get(ArenaId.CikampekPurwakarta);
+            var route = ArenaCikampekPurwakarta.Load();
+            trackRoot = new GameObject("MR_Arena_" + def.key);
+            spline = new Spline(def.controlPoints(), 48);
+            startOffset = route.start;
+            roadLimit = def.halfWidth + def.shoulder * 0.55f; roadHalf = def.halfWidth;
+            aiMaxSpeed = def.aiMaxSpeed;
+            spline.SampleAt(startOffset - 13f, out var gp, out var gt, out _);
+            Vector3 gr = Vector3.Cross(Vector3.up, gt).normalized;
+            StartBanner.Place(trackRoot.transform, gp, gt, gr, def.halfWidth + def.shoulder, gp.y, ahead: 27f, side: 1f, suffix: "_" + def.key);
+            MidnightRush.World.MRCikampekWorld.Build(trackRoot, spline);
+            Debug.Log($"[MR_ARENA] dunia Cikampek panjang {spline.Length:0} m startOffset {startOffset:0}");
         }
 
         void ResetPetaKecil()
@@ -200,12 +135,6 @@ namespace MidnightRush
 
             SiapkanJelajah();
             AturHudMode();
-            // kejaran berlanjut: heat, bounty, dan waktu kontrak tidak direset
-            if (kontrak.Aktif)
-            {
-                SembunyikanDotPolisi();
-                kontrak.PindahJalan(trackRoot.transform, spline, spline.CumLen[playerIdx], 1);
-            }
             Show(Screen.Balap);
             if (camRig != null) { camRig.Dispose(); camRig = null; }
             UpdateCarVisuals(0f);

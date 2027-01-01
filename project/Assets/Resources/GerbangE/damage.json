@@ -2,5 +2,5 @@
   "_catatan": "ANGKA SEMENTARA. §14+§15E: prototype per area TERAKHIR setelah inti stabil; repair baru aktif saat damage siap (§12).",
   "ambangRingan": 4, "ambangSedang": 9, "ambangBerat": 15,
   "jedaDetik": 0.6, "maksObjekFisika": 6,
-  "biayaRepairPenuh": 600, "modeVisualSaja": true
+  "biayaRepairPenuh": 0, "modeVisualSaja": true
 }

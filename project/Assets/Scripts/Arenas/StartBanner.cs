@@ -101,7 +101,7 @@ namespace MidnightRush.Arenas
             frame.Box(new Vector3(w * 0.35f, bottom * 0.5f, 0.1f), new Vector3(0.22f, bottom, 0.22f), Quaternion.identity);
             var fgo = new GameObject("MR_BannerFrame"); fgo.transform.SetParent(root.transform, false);
             fgo.AddComponent<MeshFilter>().sharedMesh = frame.ToMesh("banner_frame");
-            fgo.AddComponent<MeshRenderer>().sharedMaterial = ArenaProps.Mat("darksteel");
+            fgo.AddComponent<MeshRenderer>().sharedMaterial = MRUtil.NewLit("banner_darksteel", new Color(0.16f, 0.18f, 0.22f), 0.45f, 0.6f);
 
             if (tex == null)
             {

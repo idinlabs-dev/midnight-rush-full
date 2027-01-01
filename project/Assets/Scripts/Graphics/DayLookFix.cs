@@ -69,31 +69,19 @@ namespace MidnightRush.Graphics
         {
             switch (arena)
             {
-                case 1: // Jalan Tol: senja biru, aspal basah, kota di kejauhan
-                    return new LookPreset { zenith = C(0.07f, 0.13f, 0.32f), horizon = C(0.45f, 0.42f, 0.62f), ground = C(0.05f, 0.07f, 0.10f),
-                        neonA = C(0.10f, 0.75f, 1f), neonB = C(1f, 0.55f, 0.30f), sun = C(0.62f, 0.45f, 0.40f), sunDir = new Vector3(-0.8f, 0.22f, 0.5f),
-                        amb = C(0.42f, 0.50f, 0.74f), ambGround = C(0.20f, 0.20f, 0.26f), fog = C(0.27f, 0.30f, 0.47f), fogDensity = 0.0024f,
-                        cloud = C(0.16f, 0.18f, 0.34f), ridge = C(0.06f, 0.09f, 0.18f), road = C(0.14f, 0.15f, 0.19f),
-                        night = 0.75f, wet = 0.6f, city = 1f, ridgeOn = 1f, stars = 0.3f, clouds = 0.8f };
-                case 2: // Pegunungan: sunset emas pesisir
-                    return new LookPreset { zenith = C(0.22f, 0.36f, 0.62f), horizon = C(1.0f, 0.66f, 0.34f), ground = C(0.16f, 0.14f, 0.09f),
-                        neonA = C(1f, 0.70f, 0.35f), neonB = C(1f, 0.45f, 0.35f), sun = C(1.0f, 0.66f, 0.30f), sunDir = new Vector3(0.75f, 0.2f, 0.63f),
-                        amb = C(0.55f, 0.56f, 0.70f), ambGround = C(0.36f, 0.26f, 0.17f), fog = C(0.82f, 0.58f, 0.40f), fogDensity = 0.0022f,
-                        cloud = C(0.95f, 0.62f, 0.50f), ridge = C(0.09f, 0.17f, 0.13f), road = C(0.20f, 0.18f, 0.18f),
-                        night = 0f, wet = 0.22f, city = 0f, ridgeOn = 1f, stars = 0f, clouds = 0.75f };
-                case 3: // Ngarai Gurun: siang hangat, batu merah
-                    return new LookPreset { zenith = C(0.20f, 0.46f, 0.82f), horizon = C(0.93f, 0.76f, 0.58f), ground = C(0.40f, 0.22f, 0.12f),
-                        neonA = C(1f, 0.75f, 0.45f), neonB = C(1f, 0.55f, 0.35f), sun = C(1.0f, 0.86f, 0.64f), sunDir = new Vector3(-0.45f, 0.62f, 0.55f),
-                        amb = C(0.62f, 0.68f, 0.82f), ambGround = C(0.55f, 0.34f, 0.20f), fog = C(0.90f, 0.72f, 0.55f), fogDensity = 0.0017f,
-                        cloud = C(1f, 0.95f, 0.90f), ridge = C(0.50f, 0.20f, 0.10f), road = C(0.22f, 0.18f, 0.16f),
-                        night = 0f, wet = 0f, city = 0f, ridgeOn = 1f, mesa = 1f, stars = 0f, clouds = 0.5f };
                 case 4: // Cikampek-Purwakarta: siang cerah (dunia memakai MRCikampekWorld)
                     return new LookPreset { zenith = C(0.24f, 0.45f, 0.80f), horizon = C(0.66f, 0.76f, 0.88f), ground = C(0.22f, 0.25f, 0.16f),
                         neonA = C(1f, 0.85f, 0.6f), neonB = C(1f, 0.6f, 0.4f), sun = C(1.0f, 0.94f, 0.83f), sunDir = new Vector3(0.533f, 0.755f, -0.382f),
                         amb = C(0.62f, 0.70f, 0.86f), ambGround = C(0.40f, 0.36f, 0.28f), fog = C(0.63f, 0.71f, 0.80f), fogDensity = 0.0022f,
                         cloud = C(1f, 0.98f, 0.95f), ridge = C(0.20f, 0.32f, 0.30f), road = C(0.20f, 0.20f, 0.21f),
                         night = 0f, wet = 0f, city = 0f, ridgeOn = 1f, mesa = 0f, stars = 0f, clouds = 0.6f };
-                default: // Kota Neon: malam hujan
+                case 5: // Bukit Halimun: mendung berkabut habis hujan (dunia memakai MRBukitWorld)
+                    return new LookPreset { zenith = C(0.52f, 0.60f, 0.66f), horizon = C(0.66f, 0.72f, 0.72f), ground = C(0.10f, 0.11f, 0.07f),
+                        neonA = C(0.50f, 0.58f, 0.52f), neonB = C(0.52f, 0.56f, 0.60f), sun = C(0.72f, 0.74f, 0.72f), sunDir = new Vector3(0.35f, 0.82f, 0.45f),
+                        amb = C(0.58f, 0.66f, 0.68f), ambGround = C(0.22f, 0.22f, 0.15f), fog = C(0.66f, 0.72f, 0.72f), fogDensity = 0.0045f,
+                        cloud = C(0.80f, 0.83f, 0.84f), ridge = C(0.14f, 0.24f, 0.18f), road = C(0.14f, 0.10f, 0.07f),
+                        night = 0f, wet = 0.3f, city = 0f, ridgeOn = 1f, mesa = 0f, stars = 0f, clouds = 0.9f };
+                default: // showroom/menu: malam neon
                     return new LookPreset { zenith = C(0.012f, 0.022f, 0.085f), horizon = C(0.17f, 0.11f, 0.36f), ground = C(0.015f, 0.02f, 0.045f),
                         neonA = C(0.04f, 0.82f, 1f), neonB = C(1f, 0.10f, 0.70f), sun = C(0.22f, 0.30f, 0.55f), sunDir = new Vector3(-0.4f, 0.7f, -0.55f),
                         amb = C(0.30f, 0.36f, 0.64f), ambGround = C(0.17f, 0.11f, 0.25f), fog = C(0.085f, 0.07f, 0.21f), fogDensity = 0.0034f,
@@ -147,12 +135,24 @@ namespace MidnightRush.Graphics
             var p = Preset(arena);
             look.ApplyGlobals(p);
             look.ApplySun(p, true);
-            if (!MidnightRush.World.MRWorld.Has(trackRoot) && trackRoot.transform.Find("MR_NeonDecor") == null)
+            if (trackRoot.transform.Find("MR_World") == null && trackRoot.transform.Find("MR_NeonDecor") == null)
             {
                 look.Convert(trackRoot, arena);
                 NeonDecor.Build(trackRoot, spline, arena, halfWidth, p);
             }
             look.ApplyCamera(p, arena == 0);
+        }
+
+        // Jelajah Karawang: kota terbuka tanpa spline (tanpa dekorasi neon per trek)
+        public static void EnterTerbuka(int arena)
+        {
+            if (Disabled) return;
+            var look = Ensure();
+            _race = true; _arena = arena; _track = null;
+            var p = Preset(arena);
+            look.ApplyGlobals(p);
+            look.ApplySun(p, true);
+            look.ApplyCamera(p, false);
         }
 
         public static void EnterShowroom()

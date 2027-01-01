@@ -55,7 +55,7 @@ namespace MidnightRush.World
 
         public static void Build(GameObject track, Spline spline)
         {
-            var go = new GameObject(MRWorld.NodeName);   // nama ini membuat DayLookFix tidak menimpa material
+            var go = new GameObject("MR_World");   // nama ini membuat DayLookFix tidak menimpa material
             go.transform.SetParent(track.transform, false);
             go.AddComponent<MRCikampekWorld>().Make(spline);
         }

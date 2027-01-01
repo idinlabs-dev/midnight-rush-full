@@ -18,12 +18,13 @@ namespace MidnightRush
     [Serializable]
     public class MRBountyData
     {
-        public int bountyPerDetikDikejar = 25;
-        public int bountyMilestoneDetik = 30;      // tiap kelipatan durasi ini
-        public int bountyPerMilestone = 400;
-        public int bountyLolos = 1000;             // bonus berhasil lolos
-        public int koinHadiahLolos = 1200;         // terpisah dari bounty
-        public int dendaTertangkapMaks = 800;      // terbatas, tidak bikin soft-lock
+        // Sistem bounty dibuang total: semua angka 0, tidak ada yang diberikan/diambil.
+        public int bountyPerDetikDikejar = 0;
+        public int bountyMilestoneDetik = 30;
+        public int bountyPerMilestone = 0;
+        public int bountyLolos = 0;
+        public int koinHadiahLolos = 0;
+        public int dendaTertangkapMaks = 0;
     }
 
     public struct MRHasilKejaran
@@ -49,48 +50,23 @@ namespace MidnightRush
             if (d == null || d.bountyPerDetikDikejar < 0 || d.bountyMilestoneDetik <= 0 || d.bountyPerMilestone < 0
                 || d.bountyLolos < 0 || d.koinHadiahLolos < 0 || d.dendaTertangkapMaks < 0)
                 throw new InvalidOperationException("GerbangC/bounty.json tidak valid");
+            // paksa nol walau JSON lama masih berisi angka bounty
+            d.bountyPerDetikDikejar = 0; d.bountyPerMilestone = 0; d.bountyLolos = 0;
+            d.koinHadiahLolos = 0; d.dendaTertangkapMaks = 0;
             Data = d;
         }
 
         // per detik penuh + milestone; bonus lolos ditambahkan saat Selesaikan
-        public static int HitungBountySesi(float durasiDikejar)
-        {
-            if (Data == null) MuatData();
-            int detik = Mathf.FloorToInt(Mathf.Clamp(durasiDikejar, 0f, 3600f));
-            return detik * Data.bountyPerDetikDikejar + detik / Data.bountyMilestoneDetik * Data.bountyPerMilestone;
-        }
+        public static int HitungBountySesi(float durasiDikejar) => 0;   // bounty dibuang
 
         public static int MulaiSesi() => ++sesi;
 
-        // false = token basi/sudah dipakai, atau save gagal (perubahan dibatalkan, boleh dicoba lagi)
+        // Bounty dibuang: tidak memberi/mengambil bounty maupun koin, tidak ada denda.
         public static bool Selesaikan(int token, bool lolos, float durasiDikejar, out MRHasilKejaran hasil,
                                       float pengaliHeat = 1f, int bonusSesi = 0)
         {
-            if (Data == null) MuatData();
             hasil = new MRHasilKejaran { lolos = lolos };
             if (token != sesi || token == sesiSelesai) return false;
-
-            var d = GameSave.Data;
-            int koinLama = d.coins, bountyLama = d.bounty;
-            if (lolos)
-            {
-                hasil.bountySesi = Mathf.RoundToInt((HitungBountySesi(durasiDikejar) + Data.bountyLolos) * pengaliHeat) + bonusSesi;
-                hasil.koinHadiah = Data.koinHadiahLolos;
-                d.bounty += hasil.bountySesi;
-                d.coins += hasil.koinHadiah;
-            }
-            else
-            {
-                hasil.denda = Mathf.Min(Data.dendaTertangkapMaks, Mathf.Max(0, d.coins));
-                d.coins -= hasil.denda;
-            }
-
-            if (!GameSave.Store())
-            {
-                d.coins = koinLama;
-                d.bounty = bountyLama;
-                return false;
-            }
             sesiSelesai = token;
             return true;
         }

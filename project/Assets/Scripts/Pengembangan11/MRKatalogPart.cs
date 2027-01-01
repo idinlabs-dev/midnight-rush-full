@@ -40,7 +40,7 @@ namespace MidnightRush
     public class MRPartModif
     {
         public string id = "";
-        public string kategori = "";        // velg|ban|bumperDepan|bumperBelakang|sideSkirt|kapMesin|spoiler|diffuser|neon|knalpot|kacaFilm|mesin|turbo|ecu|transmisi|suspensi|rem|nitro
+        public string kategori = "";        // HANYA performa: ban|mesin|turbo|ecu|transmisi|suspensi|rem|nitro (modif body dihapus 1 Jan 2027)
         public string nama = "";
         public string gaya = "";            // velg: racing|mesh|deepdish|rally; ban: grip|drift|rally; dst
         public int hargaKoin;
@@ -59,17 +59,18 @@ namespace MidnightRush
     {
         public static MRKatalogPartData Katalog { get; private set; } = new MRKatalogPartData();
 
+        // Modifikasi body dihapus (perintah Idin 1 Jan 2027): yang tersisa
+        // hanya upgrade performa. Part body lama di save tidak dikenal katalog
+        // lagi sehingga diabaikan aman (tidak terpasang, tidak berpengaruh).
         public static readonly string[] Kategori =
         {
-            "velg", "ban", "bumperDepan", "bumperBelakang", "sideSkirt", "kapMesin", "spoiler", "diffuser",
-            "neon", "knalpot", "kacaFilm", "mesin", "turbo", "ecu", "transmisi", "suspensi", "rem", "nitro"
+            "ban", "mesin", "turbo", "ecu", "transmisi", "suspensi", "rem", "nitro"
         };
         public static readonly string[] NamaKategori =
         {
-            "Velg", "Ban", "Bumper Depan", "Bumper Belakang", "Side Skirt", "Kap Mesin", "Spoiler", "Diffuser",
-            "Neon Kolong", "Ujung Knalpot", "Kaca Film", "Mesin", "Turbo", "ECU", "Transmisi", "Suspensi", "Rem", "Nitro"
+            "Ban Performa", "Mesin", "Turbo", "ECU", "Transmisi", "Suspensi", "Rem", "Nitro"
         };
-        static readonly string[] Berkas = { "katalog-velg-ban", "katalog-bodykit", "katalog-detail", "katalog-upgrade" };
+        static readonly string[] Berkas = { "katalog-velg-ban", "katalog-upgrade" };
 
         public static void Muat()
         {
@@ -86,6 +87,7 @@ namespace MidnightRush
                     foreach (var p in k.part)
                     {
                         if (p == null || string.IsNullOrEmpty(p.id)) continue;
+                        if (Array.IndexOf(Kategori, p.kategori) < 0) continue;   // part body lama: abaikan
                         if (!ids.Add(p.id)) { Debug.LogWarning("[MR_P11] id part ganda diabaikan: " + p.id); continue; }
                         p.delta = p.delta ?? new MRDeltaStat();
                         p.syarat = p.syarat ?? new MRSyaratPart();

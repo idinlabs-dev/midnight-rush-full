@@ -1,5 +1,5 @@
-// Gerbang D (D5): papan Blacklist 15 Raja, bisa digeser. Syarat menang dan bounty
-// ditampilkan terpisah; Raja yang masih jauh hanya siluet (§8).
+// Gerbang D (D5): papan Blacklist 15 Raja, bisa digeser. Syarat hanya
+// urutan raja + kemenangan balap (bounty dibuang); Raja jauh hanya siluet.
 using System;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,8 +12,9 @@ namespace MidnightRush
 
         class Kartu
         {
-            public Text judul, info, menang, bounty, status, tombolTeks;
-            public RectTransform bountyIsi;
+            public Text judul, info, menang, status, tombolTeks;
+            public RectTransform menangIsi;
+            public GameObject bar;
             public Image bodi, atap, garis;
             public Button tombol;
         }
@@ -73,7 +74,7 @@ namespace MidnightRush
 
             for (int i = 0; i < MRRajaPenuh.Jumlah; i++)
             {
-                int rank = MRRajaPenuh.Jumlah - i;
+                int rank = i + 1;
                 var k = b.kartu[i] = new Kartu();
                 var rt = Kotak(b.isi, "Raja" + rank, 0f, 1f, 1f, 1f);
                 float atas = i * (TinggiKartu + Jarak);
@@ -90,13 +91,13 @@ namespace MidnightRush
                     UiKit.Style(Warna(Kotak(ikon, "Roda", x, 0.18f, x + 0.18f, 0.36f), Color.white), UiKit.Circle, Color.black);
 
                 k.judul = Teks(Kotak(rt, "Judul", 0.21f, 0.74f, 0.74f, 0.97f), font, 32, Color.white);
-                k.info = Teks(Kotak(rt, "Info", 0.21f, 0.50f, 0.74f, 0.74f), font, 21, new Color(0.8f, 0.88f, 1f));
-                k.menang = Teks(Kotak(rt, "Menang", 0.21f, 0.30f, 0.45f, 0.48f), font, 23, Color.white);
-                k.bounty = Teks(Kotak(rt, "Bounty", 0.45f, 0.30f, 0.74f, 0.48f), font, 23, Color.white);
+                k.info = Teks(Kotak(rt, "Info", 0.21f, 0.49f, 0.75f, 0.75f), font, 19, new Color(0.8f, 0.88f, 1f));
+                k.menang = Teks(Kotak(rt, "Menang", 0.21f, 0.30f, 0.74f, 0.48f), font, 23, Color.white);
                 var bar = Kotak(rt, "Bar", 0.21f, 0.23f, 0.74f, 0.27f);
+                k.bar = bar.gameObject;
                 Warna(bar, new Color(1f, 1f, 1f, 0.16f));
-                k.bountyIsi = Kotak(bar, "IsiBar", 0f, 0f, 0f, 1f);
-                Warna(k.bountyIsi, Palette.Gold);
+                k.menangIsi = Kotak(bar, "IsiBar", 0f, 0f, 0f, 1f);
+                Warna(k.menangIsi, Palette.Gold);
                 k.status = Teks(Kotak(rt, "Status", 0.21f, 0.01f, 0.98f, 0.22f), font, 20, Color.white);
 
                 var t = Kotak(rt, "Btn_DUEL", 0.76f, 0.34f, 0.97f, 0.80f);
@@ -141,15 +142,24 @@ namespace MidnightRush
                 k.judul.text = tampak ? $"#{r.rank}  {r.name.ToUpper()} \"{r.alias}\"" : $"#{r.rank}  ???";
                 int mi = MRMuseumMobil.MigrasiIndeks(Mathf.Max(0, Array.IndexOf(Bootstrap.CarModelKeys, r.carModel)));   // nama mobil Raja = mobil aktif padanan arsip
                 k.info.text = tampak
-                    ? $"{Bootstrap.CarNames[mi]} • {Bootstrap.ArenaNames[r.arena]} • gaya {r.gaya} • {Palette.LiveryNames[p.livery]} • {Angka(r.rewardCoins)} koin"
+                    ? $"{Bootstrap.CarNames[mi]} • {Bootstrap.ArenaNames[Arenas.MRArenaResmi.Petakan(r.arena)]} • {Angka(r.rewardCoins)} koin\n{r.keahlian}"
                     : "Identitas terungkap saat kamu makin dekat.";
-                k.menang.text = tampak ? $"{(d.wins >= r.reqWins ? "✔" : "✘")} Menang {Mathf.Min(d.wins, r.reqWins)}/{r.reqWins}" : "";
-                k.bounty.text = tampak ? $"{(d.bounty >= r.reqBounty ? "✔" : "✘")} Bounty {Angka(Mathf.Min(d.bounty, r.reqBounty))}/{Angka(r.reqBounty)}" : "";
-                k.bountyIsi.anchorMax = new Vector2(tampak ? Mathf.Clamp01(d.bounty / (float)Mathf.Max(1, r.reqBounty)) : 0f, 1f);
+                // tanpa syarat menang/bounty: baris itu dipakai untuk kesiapan mobil
+                bool siapan = tampak && r.reqWins == 0 && st != MRStatusRaja.Terkalahkan;
+                k.bar.SetActive(!siapan);
+                k.menang.rectTransform.anchorMin = new Vector2(0.21f, siapan ? 0.21f : 0.30f);
+                k.menang.rectTransform.anchorMax = new Vector2(0.75f, siapan ? 0.49f : 0.48f);
+                k.menang.fontSize = siapan ? 19 : 23;
+                k.menang.text = siapan ? MRSpekMobil.Kesiapan(r, mi)
+                    : tampak ? (r.reqWins > 0
+                        ? $"{(d.wins >= r.reqWins ? "✔" : "✘")} Menang {Mathf.Min(d.wins, r.reqWins)}/{r.reqWins}"
+                        : "✔ Syarat kemenangan terpenuhi") : "";
+                k.menangIsi.anchorMax = new Vector2(tampak
+                    ? (r.reqWins > 0 ? Mathf.Clamp01(d.wins / (float)r.reqWins) : 1f) : 0f, 1f);
 
                 if (st == MRStatusRaja.Terkalahkan)
                 {
-                    k.status.text = "★ TERKALAHKAN"; k.status.color = Palette.Gold;
+                    k.status.text = $"★ TERKALAHKAN — {Bootstrap.CarNames[mi]} TERBUKA PERMANEN"; k.status.color = Palette.Gold;
                 }
                 else if (st == MRStatusRaja.Terbuka)
                 {
@@ -165,11 +175,11 @@ namespace MidnightRush
                 k.tombolTeks.text = st == MRStatusRaja.Terbuka ? "DUEL ▶" : st == MRStatusRaja.Terkalahkan ? "MENANG" : "TERKUNCI";
             }
             ringkas.text = tumbang == MRRajaPenuh.Jumlah ? "SEMUA RAJA TUMBANG — KAMU RAJA TENGAH MALAM!"
-                : $"{tumbang}/15 Raja tumbang • Heat kontrak maksimal: {MRKarierLanjut.HeatTerbuka()}";
+                : $"{tumbang}/15 Raja tumbang";
 
             // gulung otomatis ke target berikutnya
             int berikut = MRKarierLanjut.RankBerikutnya();
-            float y = berikut == 0 ? 0f : (MRRajaPenuh.Jumlah - berikut) * (TinggiKartu + Jarak);
+            float y = berikut == 0 ? 0f : (berikut - 1) * (TinggiKartu + Jarak);
             isi.anchoredPosition = new Vector2(0f, Mathf.Max(0f, y - (TinggiKartu + Jarak)));
         }
     }

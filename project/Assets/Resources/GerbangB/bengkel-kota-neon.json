@@ -1,7 +1,7 @@
 {
-  "_catatan": "splineS 200 = ruas lurus Kota Neon (gedung MRReal dikosongkan di sini; -1 = otomatis). Isi angka (meter sepanjang spline) untuk memindahkan bengkel, sisi 'kanan' atau 'kiri'. Ukuran zona drive-in ada di MRBengkelLogika.cs.",
+  "_catatan": "splineS -1 = otomatis ruas paling lurus Cikampek-Purwakarta. Isi angka (meter sepanjang spline) untuk memindahkan bengkel, sisi 'kanan' atau 'kiri'.",
   "namaBengkel": "BENGKEL MIDNIGHT",
-  "splineS": 200,
+  "splineS": -1,
   "sisi": "kanan",
   "kecepatanMaksMasuk": 3.0,
   "tahanDetikUntukMasuk": 0.5

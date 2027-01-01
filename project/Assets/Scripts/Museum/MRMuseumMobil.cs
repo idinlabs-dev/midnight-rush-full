@@ -32,15 +32,27 @@ namespace MidnightRush
         // fosil unik yang dipajang (kembaran mobil sport aktif sudah dikurangi)
         public static readonly int[] IndeksFosil = { 2, 5, 6, 7, 8 };
 
-        // mobil yang masih bisa dipilih/dipakai: 5 mobil baru + 28 sport = 33
+        // mobil yang masih bisa dipilih/dipakai: 5 mobil baru + final 10 sport = 15.
+        // 18 sport lama dibuang 1 Jan 2027 (perintah Idin: yang kepakai saja);
+        // GLB-nya dihapus, indeks katalognya dipertahankan supaya save lama
+        // tidak bergeser, tapi tidak lagi aktif. Dragon March (42) belum masuk
+        // daftar ini: terkunci sampai kalahkan Mr. Idin The Dragon.
         public static readonly int[] IndeksAktif =
         {
             9, 10, 11, 12, 13,
-            14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29,
-            30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41
+            16, 19, 20, 21, 22, 26, 34, 39, 40, 41
         };
 
-        public static bool IsArsip(int idx) => idx >= IndeksArsipAwal && idx <= IndeksArsipAkhir;
+        public static bool IsAktif(int idx)
+        {
+            foreach (int a in IndeksAktif) if (a == idx) return true;
+            return false;
+        }
+
+        // arsip museum 0..8 + 18 sport lama yang dibuang = tidak bisa dipakai
+        public static bool IsArsip(int idx) =>
+            (idx >= IndeksArsipAwal && idx <= IndeksArsipAkhir) ||
+            (idx >= 14 && idx <= 41 && !IsAktif(idx));
 
         public static bool IsFosil(int idx)
         {
@@ -55,15 +67,34 @@ namespace MidnightRush
         {
             switch (idx)
             {
-                case 0: return 14;  // VELOCE ROSSO  -> VELOCE QUARANTA (bentuk sama, F40)
-                case 1: return 24;  // BAVARIA GT    -> BAVARIA M4 CSL (bentuk sama, M4)
+                case 0: return 26;  // VELOCE ROSSO  -> TORO REVUELTO
+                case 1: return 22;  // BAVARIA GT    -> STUTTGART GT3 RS
                 case 2: return 22;  // STUTTGART S   -> STUTTGART GT3 RS
-                case 3: return 29;  // ALBION AERO   -> ALBION F1 (bentuk sama, F1 LM)
+                case 3: return 16;  // ALBION AERO   -> ALBION SENNA
                 case 4: return 20;  // TORO WEDGE    -> TORO STO (bentuk sama, Huracan EVO)
                 case 5: return 19;  // ALSACE ROYALE -> ALSACE CHIRON
-                case 6: return 23;  // STREET TUNER  -> SENJA GT-R R35
+                case 6: return 13;  // STREET TUNER  -> SENJA DRIFT
                 case 7: return 12;  // RALLY         -> RIMBA RALLY
                 case 8: return 13;  // DRIFT         -> SENJA DRIFT
+                // 18 sport lama yang dibuang 1 Jan 2027 -> padanan final 10
+                case 14: return 21; // VELOCE QUARANTA   -> VELOCE SF90
+                case 15: return 26; // TORO SVJ          -> TORO REVUELTO
+                case 17: return 13; // SENJA SUPRA MK4   -> SENJA DRIFT
+                case 18: return 13; // SENJA RX-7 FD     -> SENJA DRIFT
+                case 23: return 20; // SENJA GT-R R35    -> TORO STO
+                case 24: return 22; // BAVARIA M4 CSL    -> STUTTGART GT3 RS
+                case 25: return 19; // ALSACE DIVO       -> ALSACE CHIRON
+                case 27: return 21; // VELOCE LAFERRARI  -> VELOCE SF90
+                case 28: return 16; // ALBION P1         -> ALBION SENNA
+                case 29: return 16; // ALBION F1         -> ALBION SENNA
+                case 30: return 34; // STUTTGART TAYCAN  -> STUTTGART AMG ONE
+                case 31: return 13; // SENJA GR SUPRA    -> SENJA DRIFT
+                case 32: return 20; // SENJA NSX         -> TORO STO
+                case 33: return 22; // BAVARIA R8 V10    -> STUTTGART GT3 RS
+                case 35: return 34; // STUTTGART AMG GT  -> STUTTGART AMG ONE
+                case 36: return 41; // ALBION FORD GT    -> ALBION VALKYRIE
+                case 37: return 10; // BANTENG CORVETTE  -> BANTENG V8
+                case 38: return 10; // BANTENG VIPER     -> BANTENG V8
                 default: return idx;
             }
         }

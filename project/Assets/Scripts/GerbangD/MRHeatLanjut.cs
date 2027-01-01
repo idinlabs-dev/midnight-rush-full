@@ -25,8 +25,7 @@ namespace MidnightRush
 
         public static void MuatData()
         {
-            Heat2 = Muat("GerbangD/heat2", 2);
-            Heat3 = Muat("GerbangD/heat3", 3);
+            Heat2 = null; Heat3 = null;   // Heat dibuang total
         }
 
         static MRHeatLanjutData Muat(string path, int heat)
@@ -41,48 +40,28 @@ namespace MidnightRush
             return d;
         }
 
-        // null = Heat 1 (perilaku Gerbang C)
-        public static MRHeatLanjutData Untuk(int heat) =>
-            heat >= 3 ? Heat3 : heat == 2 ? Heat2 : null;
+        public static MRHeatLanjutData Untuk(int heat) => null;   // Heat dibuang
     }
 
     // eskalasi selama satu kontrak
     public class MRHeatEskalasi
     {
-        public int Heat { get; private set; } = 1;
-        public int HeatMaks { get; private set; } = 1;
+        public int Heat { get; private set; } = 0;
+        public int HeatMaks { get; private set; } = 0;
         public float DurasiDiHeat { get; private set; }
         float detikNaikDariHeat1 = 25f;
 
         public void Mulai(int heatMaks, float detikNaikHeat2)
         {
-            HeatMaks = Mathf.Clamp(heatMaks, 1, 3);
-            Heat = HeatMaks >= 3 ? 2 : 1;
-            detikNaikDariHeat1 = detikNaikHeat2;
-            DurasiDiHeat = 0f;
+            HeatMaks = 0; Heat = 0; DurasiDiHeat = 0f;   // Heat dibuang
         }
 
         // P9: paksa heat awal minimum (kontrak sulit / heat tersimpan)
-        public void Minimal(int heat)
-        {
-            heat = Mathf.Clamp(heat, 1, 3);
-            HeatMaks = Mathf.Max(HeatMaks, heat);
-            if (heat > Heat) { Heat = heat; DurasiDiHeat = 0f; }
-        }
+        public void Minimal(int heat) { Heat = 0; HeatMaks = 0; }   // Heat dibuang
 
-        // true tepat saat heat naik; waktu hanya berjalan saat DIKEJAR
-        public bool Tick(float dt, bool dikejar)
-        {
-            if (!dikejar) return false;
-            DurasiDiHeat += dt;
-            if (Heat >= HeatMaks) return false;
-            float batas = Heat == 1 ? detikNaikDariHeat1 : MRHeatLanjut.Heat2.detikNaikHeat;
-            if (DurasiDiHeat < batas) return false;
-            Heat++;
-            DurasiDiHeat = 0f;
-            return true;
-        }
+        // Heat dibuang: tidak pernah naik.
+        public bool Tick(float dt, bool dikejar) => false;
 
-        public float PengaliBounty => Heat == 1 ? 1f : MRHeatLanjut.Untuk(Heat).pengaliBounty;
+        public float PengaliBounty => 1f;   // bounty dibuang
     }
 }

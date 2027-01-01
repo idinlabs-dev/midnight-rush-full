@@ -15,8 +15,7 @@ namespace MidnightRush
 
         void BangunLayarStiker()
         {
-            tombolStiker = TombolP9(panels[Screen.Garasi].transform, "STIKER  ▶", 0.05f, 0.27f, 0.075f, 32,
-                () => Show(Screen.Stiker), false, 28).transform.parent.gameObject;
+            // tombol STIKER dihapus: modif body/stiker hilang (layar tidak bisa dibuka lagi)
 
             var p = Panel(Screen.Stiker).transform;
             Img(p, "Sisi", new Vector2(0.50f, 0f), Vector2.one, NolP9, new Vector2(0, -119), new Color(0.012f, 0.022f, 0.045f, 0.9f));

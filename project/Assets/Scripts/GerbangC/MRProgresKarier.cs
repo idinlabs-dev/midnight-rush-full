@@ -12,22 +12,28 @@ namespace MidnightRush
     {
         public static bool Terkalahkan(int rank)
         {
+            if (rank == MRRajaIdin.Rank) return GameSave.Data.idinTerkalahkan;
             var a = GameSave.Data.rajaTerkalahkan;
             return a != null && rank >= 1 && rank <= a.Length && a[rank - 1];
         }
 
-        public static bool Raja15Terkalahkan => Terkalahkan(15);
+        public static bool RajaIdinTerkalahkan => Terkalahkan(1);
 
         // false = save gagal; tanda dibatalkan
-        public static bool TandaiRaja15Terkalahkan()
+        public static bool TandaiRajaIdinTerkalahkan()
         {
             var d = GameSave.Data;
             if (d.rajaTerkalahkan == null || d.rajaTerkalahkan.Length != MRSaveStore.JumlahRaja)
                 d.rajaTerkalahkan = new bool[MRSaveStore.JumlahRaja];
-            bool lama = d.rajaTerkalahkan[14];
-            d.rajaTerkalahkan[14] = true;
+            bool lama = d.rajaTerkalahkan[0];
+            bool lamaIdin = d.idinTerkalahkan;
+            d.rajaTerkalahkan[0] = true;
+            d.idinTerkalahkan = true;
+            MRDragonMarch.Sinkron(d);
             if (GameSave.Store()) return true;
-            d.rajaTerkalahkan[14] = lama;
+            d.rajaTerkalahkan[0] = lama;
+            d.idinTerkalahkan = lamaIdin;
+            MRDragonMarch.Sinkron(d);
             return false;
         }
     }

@@ -55,6 +55,7 @@ namespace MidnightRush
         public static MRPolisi Bangun(Transform induk, Spline spline, float sPemain, int arahPemain, int nomor, MRHeatData data,
                                       MRPeranPolisi peran = MRPeranPolisi.Pengejar)
         {
+            if (!MRGerbangC.Aktif) return null;   // polisi tidak boleh spawn di mode apa pun
             var go = new GameObject("MR_Polisi_" + nomor);
             go.transform.SetParent(induk, false);
             var p = go.AddComponent<MRPolisi>();
@@ -64,7 +65,7 @@ namespace MidnightRush
                 ? MRPolisiKoordinasi.SpawnInterceptor(nomor, sPemain, arahPemain, spline.Length)
                 : MRPolisiGerak.Spawn(nomor, sPemain, arahPemain, spline.Length, data);
 
-            p.Rig = CarRig.Create("CarAI", peran == MRPeranPolisi.Interceptor ? new Color(0.04f, 0.05f, 0.09f) : new Color(0.92f, 0.93f, 0.95f), 0, isPlayer: false, modelKey: "bavaria_m4_csl")   // bavaria_gt arsip museum; polisi pakai kembaran aktifnya;
+            p.Rig = CarRig.Create("CarAI", peran == MRPeranPolisi.Interceptor ? new Color(0.04f, 0.05f, 0.09f) : new Color(0.92f, 0.93f, 0.95f), 0, isPlayer: false, modelKey: "stuttgart_gt3rs");   // sport lama dibuang; polisi pakai GT3 RS final
             p.Rig.gameObject.name = "MobilPolisi_" + nomor;
             p.Rig.transform.SetParent(go.transform, true);   // ikut disembunyikan/dihapus bersama unit
             try { CarContactShadow.Attach(p.Rig.gameObject, 0.82f); }

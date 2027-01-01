@@ -1,5 +1,5 @@
 // =============================================================================
-//  Midnight Rush - Gerbang B (B2): visual traffic Kota Neon.
+//  Midnight Rush - Gerbang B (B2): visual traffic Cikampek-Purwakarta.
 //  Gerak & keputusan ada di MRTrafficLogika; kelas ini hanya memasang mobil 3D.
 // =============================================================================
 using System.Collections.Generic;
@@ -32,6 +32,7 @@ namespace MidnightRush
                 // tidak kembar dengan mobil & cat pemain; traffic hanya mobil
                 // aktif (9 mobil pertama arsip museum tidak ikut jalan)
                 car = MRMuseumMobil.IndeksAktif[(System.Array.IndexOf(MRMuseumMobil.IndeksAktif, car) + 1) % MRMuseumMobil.IndeksAktif.Length];
+                if (car == MRDragonMarch.Indeks) car = MRMuseumMobil.IndeksAktif[0];   // eksklusif, bukan traffic
                 if (car == playerCar) car = MRMuseumMobil.IndeksAktif[(System.Array.IndexOf(MRMuseumMobil.IndeksAktif, car) + 1) % MRMuseumMobil.IndeksAktif.Length];
                 paint = (paint + 3) % Palette.Paints.Length;
                 if (paint == playerPaint) paint = (paint + 1) % Palette.Paints.Length;

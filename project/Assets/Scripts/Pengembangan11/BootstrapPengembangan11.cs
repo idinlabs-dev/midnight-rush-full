@@ -13,7 +13,7 @@ namespace MidnightRush
     public partial class Bootstrap
     {
         const int BarisP11 = 11, TombolPerBaris = 3;
-        enum TabPribadi { Part, Tampilan, Tuning, Stiker }
+        enum TabPribadi { Part, Tuning }   // TAMPILAN/STIKER dihapus: modif body hilang
 
         class BarisUi
         {
@@ -32,36 +32,40 @@ namespace MidnightRush
         LayarP11 layarToko, layarPribadi;
         GameObject tombolTokoP11;
         TabPribadi tabPribadi;
-        int kategoriP11, halamanP11, stikerP11, bentukP11, presetLiveryP11;
+        int kategoriP11, halamanP11;
         string konfirmasiP11 = "";
         Screen asalPribadi = Screen.Menu;
+        enum KonteksP11 { Semua, Performa, Tampilan }
+        KonteksP11 konteksP11;
+        readonly GameObject[] tabP11 = new GameObject[2];
+        static bool KategoriBoleh(string k, KonteksP11 konteks)
+        {
+            if (MRBodi.KategoriBodi(k)) return false;
+            bool tampilan = k == "velg" || k == "neon" || k == "knalpot" || k == "kacaFilm";
+            return konteks == KonteksP11.Semua || tampilan == (konteks == KonteksP11.Tampilan);
+        }
 
         void SiapkanPengembangan11()
         {
             MRKatalogPart.Muat();
             MRGarasiPribadi.PemainDiBengkel = () => DiBengkel && MRGerbangC.BolehMasukBengkel();
 
-            layarToko = BangunLayarP11(Screen.Toko, "TOKO BENGKEL", () => Show(Screen.Garasi));
+            layarToko = BangunLayarP11(Screen.Toko, "TOKO UPGRADE", () => Show(Screen.Garasi));
             layarPribadi = BangunLayarP11(Screen.Pribadi, "GARASI PRIBADI", () => Show(DiBengkel ? Screen.Garasi : asalPribadi));
-            string[] tab = { "PART", "TAMPILAN", "TUNING", "STIKER" };
+            string[] tab = { "UPGRADE", "TUNING" };
             for (int i = 0; i < tab.Length; i++)
             {
                 int idx = i;
-                float x = 0.515f + i * 0.12f;
-                TombolP9(panels[Screen.Pribadi].transform, tab[i], x, x + 0.112f, 0.818f, 26, () =>
+                float x = 0.515f + i * 0.24f;
+                tabP11[i] = TombolP9(panels[Screen.Pribadi].transform, tab[i], x, x + 0.23f, 0.818f, 26, () =>
                 {
                     tabPribadi = (TabPribadi)idx;
                     halamanP11 = 0;
                     BatalPreviewP11();
                     SegarkanP11("");
-                }, false, 22);
+                }, false, 22).transform.parent.gameObject;
             }
 
-            var garasi = panels[Screen.Garasi].transform;
-            TombolP9(garasi, "GARASI PRIBADI  ▶", 0.03f, 0.25f, 0.81f, 32, () => BukaGarasiPribadiP11(), true, 26);
-            tombolTokoP11 = TombolP9(garasi, "TOKO SPAREPART  ▶", 0.03f, 0.25f, 0.72f, 32, () => BukaTokoBengkelP11(), true, 26)
-                .transform.parent.gameObject;
-            TombolP9(panels[Screen.Menu].transform, "GARASI PRIBADI", 0.37f, 0.57f, 0.54f, 40, () => BukaGarasiPribadiP11(), false, 32);
             if (tiraiStreaming != null) tiraiStreaming.transform.SetAsLastSibling();
         }
 
@@ -112,7 +116,8 @@ namespace MidnightRush
 
         void BukaGarasiPribadiP11()
         {
-            asalPribadi = screen == Screen.Garasi ? Screen.Garasi : Screen.Menu;
+            konteksP11 = screen == Screen.Menu ? KonteksP11.Semua : KonteksP11.Performa;
+            asalPribadi = screen == Screen.Menu ? Screen.Menu : Screen.Garasi;
             tabPribadi = TabPribadi.Part;
             halamanP11 = 0;
             SetPratinjau(-1);
@@ -126,7 +131,7 @@ namespace MidnightRush
             if (s != Screen.Toko && s != Screen.Pribadi) { MRPreviewPart.Batal(); return; }
             MRPreviewPart.Batal();
             BangunUlangShowroom();
-            SegarkanP11(s == Screen.Toko ? "Beli sekali, milik selamanya. Pasang di GARASI PRIBADI." : "");
+            SegarkanP11(s == Screen.Toko ? "Upgrade performa saja. Beli sekali, pasang di GARASI PRIBADI." : "");
         }
 
         void GantiMobilP11(int arah)
@@ -139,7 +144,6 @@ namespace MidnightRush
                 MRPreviewPart.Batal();
                 PilihMobil(c);
                 mobilKotor = true;
-                stikerP11 = 0;
                 SegarkanP11("");
                 return;
             }
@@ -185,17 +189,19 @@ namespace MidnightRush
             if (screen != Screen.Toko && screen != Screen.Pribadi) return;
             bool toko = screen == Screen.Toko;
             var u = toko ? layarToko : layarPribadi;
+            if (toko) konteksP11 = KonteksP11.Semua;
+            for (int i = 0; i < tabP11.Length; i++)
+                if (tabP11[i] != null) tabP11[i].SetActive(konteksP11 != KonteksP11.Tampilan || i == 0);
+            if (!KategoriBoleh(MRKatalogPart.Kategori[kategoriP11], konteksP11))
+                kategoriP11 = Array.FindIndex(MRKatalogPart.Kategori, x => KategoriBoleh(x, konteksP11));
             foreach (var b in u.baris) b.go.SetActive(false);
             int car = MobilModif;
             u.mobil.text = CarNames[car] + "\n● " + GameSave.Data.coins.ToString("N0") + " koin";
             if (pesan != null) u.pesan.text = pesan;
             u.stat.text = TeksStatP11(car);
 
-            if (toko) IsiPartP11(u, car, true);
-            else if (tabPribadi == TabPribadi.Part) IsiPartP11(u, car, false);
-            else if (tabPribadi == TabPribadi.Tampilan) IsiTampilanP11(u, car);
-            else if (tabPribadi == TabPribadi.Tuning) IsiTuningP11(u, car);
-            else IsiStikerP11(u, car);
+            if (toko || tabPribadi == TabPribadi.Part) IsiPartP11(u, car, toko);
+            else IsiTuningP11(u, car);
         }
 
         string TeksStatP11(int car)
@@ -227,7 +233,8 @@ namespace MidnightRush
             int n = MRKatalogPart.Kategori.Length;
             Action<int> ganti = arah =>
             {
-                kategoriP11 = (kategoriP11 + arah + n) % n;
+                do kategoriP11 = (kategoriP11 + arah + n) % n;
+                while (!KategoriBoleh(MRKatalogPart.Kategori[kategoriP11], konteksP11));
                 halamanP11 = 0;
                 BatalPreviewP11();
                 SegarkanP11("");
@@ -280,12 +287,6 @@ namespace MidnightRush
             IsiBaris(u, 2, p.nama);
             IsiBaris(u, 3, MRStatModif.TeksDelta(MRStatModif.DeltaPasang(MobilModif, p)));
             IsiBaris(u, 4, MRProgresPart.TeksSyarat(p));
-            IsiBaris(u, 5, "Tampilan " + (MRPreviewPart.LihatSebelum ? "SEBELUM" : "SESUDAH"), ("BANDING", () =>
-            {
-                MRPreviewPart.LihatSebelum = !MRPreviewPart.LihatSebelum;
-                BangunUlangShowroom();
-                SegarkanP11(null);
-            }));
             if (toko && punya) IsiBaris(u, 6, "Sudah di garasi pribadi.");
             else
             {
@@ -300,29 +301,6 @@ namespace MidnightRush
                 }));
             }
             IsiBaris(u, 7, "", ("BATAL", () => { BatalPreviewP11(); SegarkanP11(""); }));
-        }
-
-        // ---------------- TAMPILAN (gratis) ----------------
-        void IsiTampilanP11(LayarP11 u, int car)
-        {
-            var k = MRGarasiPribadi.Konfig(car);
-            Action<Action<MRKonfigModif>> ubah = f =>
-            {
-                var x = MRGarasiPribadi.Konfig(car).Salin();
-                f(x);
-                SetelahUbahP11(MRGarasiPribadi.SimpanKonfig(car, x) ? "Tersimpan." : "Gagal menyimpan.");
-            };
-            IsiBaris(u, 0, "Warna velg: " + MRVelgBan.NamaWarnaVelg[k.warnaVelg], ("›", () => ubah(x => x.warnaVelg = (x.warnaVelg + 1) % 7)));
-            IsiBaris(u, 1, "Kaliper: " + MRVelgBan.NamaWarnaKaliper[k.warnaKaliper], ("›", () => ubah(x => x.warnaKaliper = (x.warnaKaliper + 1) % 5)));
-            string[] ukuran = { "Kecil", "Standar", "Besar" }, tebal = { "Tipis", "Standar", "Tebal" };
-            IsiBaris(u, 2, "Ukuran velg: " + ukuran[k.ukuranVelg], ("−", () => ubah(x => x.ukuranVelg--)), ("+", () => ubah(x => x.ukuranVelg++)));
-            IsiBaris(u, 3, "Ketebalan ban: " + tebal[k.ketebalanBan], ("−", () => ubah(x => x.ketebalanBan--)), ("+", () => ubah(x => x.ketebalanBan++)));
-            IsiBaris(u, 4, $"Tinggi suspensi: {k.tinggiSuspensi * 100f:+0;-0;0}%", ("−", () => ubah(x => x.tinggiSuspensi -= 0.25f)), ("+", () => ubah(x => x.tinggiSuspensi += 0.25f)));
-            IsiBaris(u, 5, $"Camber: {k.camber * 100f:0}%", ("−", () => ubah(x => x.camber -= 0.2f)), ("+", () => ubah(x => x.camber += 0.2f)));
-            float grip = MRStance.PengaliGrip(k.tinggiSuspensi, k.camber);
-            IsiBaris(u, 6, grip >= 0.999f ? "Stance aman: grip normal." : $"Stance ekstrem: grip -{(1f - grip) * 100f:0}%");
-            IsiBaris(u, 7, "Lampu depan: " + MRLampuDetail.NamaWarna[k.warnaLampuDepan], ("›", () => ubah(x => x.warnaLampuDepan = (x.warnaLampuDepan + 1) % 7)));
-            IsiBaris(u, 8, "Lampu belakang: " + MRLampuDetail.NamaWarna[k.warnaLampuBelakang], ("›", () => ubah(x => x.warnaLampuBelakang = (x.warnaLampuBelakang + 1) % 7)));
         }
 
         // ---------------- TUNING + PRESET ----------------
@@ -359,66 +337,5 @@ namespace MidnightRush
             }
         }
 
-        // ---------------- STIKER + PRESET LIVERY ----------------
-        void IsiStikerP11(LayarP11 u, int car)
-        {
-            if (!MREditorStiker.Terbuka) { IsiBaris(u, 0, "Editor stiker masih terkunci."); return; }
-            var isi = MREditorStiker.Set(car).isi;
-            stikerP11 = Mathf.Clamp(stikerP11, 0, Mathf.Max(0, isi.Length - 1));
-            var bentuk = MREditorStiker.Katalog.bentuk;
-            bentukP11 %= bentuk.Length;
-            IsiBaris(u, 0, $"Baru: {MRBentukStiker.Nama(bentuk[bentukP11])} ({MREditorStiker.Katalog.hargaKoinPerStiker} koin)",
-                ("›", () => { bentukP11++; SegarkanP11(""); }),
-                ("PASANG", () =>
-                {
-                    bool ok = MREditorStikerBebas.Tambah(car, MRPanelStiker.DuaPintu, bentuk[bentukP11], out var p);
-                    if (ok) { stikerP11 = MREditorStiker.Set(car).isi.Length - 1; SetelahUbahP11(p); }
-                    else SegarkanP11(p);
-                }));
-
-            if (isi.Length > 0)
-            {
-                var s = isi[stikerP11];
-                Action<Action<MRStikerMobil>> ubah = f =>
-                {
-                    bool ok = MREditorStiker.Ubah(car, stikerP11, f);
-                    SetelahUbahP11(ok ? "" : "Gagal menyimpan.");
-                };
-                IsiBaris(u, 1, $"Stiker {stikerP11 + 1}/{isi.Length}: {MRBentukStiker.Nama(s.idBentuk)}",
-                    ("‹", () => { stikerP11 = (stikerP11 + isi.Length - 1) % isi.Length; SegarkanP11(""); }),
-                    ("›", () => { stikerP11 = (stikerP11 + 1) % isi.Length; SegarkanP11(""); }));
-                IsiBaris(u, 2, "Panel: " + MREditorStikerBebas.NamaPanel[s.panel], ("›", () => ubah(x => x.panel = (x.panel + 1) % 7)));
-                IsiBaris(u, 3, "Lapisan: " + (s.lapisan + 1),
-                    ("BAWAH", () => { MREditorStikerBebas.GeserLapisan(car, stikerP11, -1); SetelahUbahP11(""); }),
-                    ("ATAS", () => { MREditorStikerBebas.GeserLapisan(car, stikerP11, 1); SetelahUbahP11(""); }));
-                IsiBaris(u, 4, "Maju / mundur", ("−", () => ubah(x => x.x -= 0.05f)), ("+", () => ubah(x => x.x += 0.05f)));
-                IsiBaris(u, 5, "Geser silang / tinggi", ("−", () => ubah(x => x.y -= 0.05f)), ("+", () => ubah(x => x.y += 0.05f)));
-                IsiBaris(u, 6, "Ukuran", ("−", () => ubah(x => x.skala -= 0.1f)), ("+", () => ubah(x => x.skala += 0.1f)));
-                IsiBaris(u, 7, $"Putar: {s.rotasi:0}°", ("⟲", () => ubah(x => x.rotasi -= MREditorStiker.LangkahRotasi)), ("⟳", () => ubah(x => x.rotasi += MREditorStiker.LangkahRotasi)));
-                IsiBaris(u, 8, "Warna / hapus (koin tidak kembali)",
-                    ("WARNA", () => ubah(x => x.warnaAksen = (x.warnaAksen + 1) % Palette.Paints.Length)),
-                    ("HAPUS", () => { MREditorStiker.Hapus(car, stikerP11); SetelahUbahP11("Stiker dihapus."); }));
-            }
-
-            var preset = GameSave.Data.presetLiveryPemain;
-            IsiBaris(u, 9, $"Preset livery: {preset.Length}/{MRSaveV7.MaksPresetLivery}", ("SIMPAN", () =>
-            {
-                int no = 1;
-                while (Array.Exists(GameSave.Data.presetLiveryPemain, x => x.nama == "Livery " + no)) no++;
-                MREditorStikerBebas.SimpanPresetLivery(car, "Livery " + no, out var p);
-                SegarkanP11(p);
-            }));
-            if (preset.Length == 0) return;
-            presetLiveryP11 %= preset.Length;
-            int biaya = MREditorStikerBebas.BiayaMuat(car, presetLiveryP11);
-            IsiBaris(u, 10, preset[presetLiveryP11].nama + (biaya > 0 ? $" ({biaya:N0})" : ""),
-                ("›", () => { presetLiveryP11++; SegarkanP11(""); }),
-                ("MUAT", () =>
-                {
-                    bool ok = MREditorStikerBebas.MuatPresetLivery(car, presetLiveryP11, out var p);
-                    if (ok) SetelahUbahP11(p); else SegarkanP11(p);
-                }),
-                ("HAPUS", () => { MREditorStikerBebas.HapusPresetLivery(presetLiveryP11); SegarkanP11("Preset dihapus."); }));
-        }
     }
 }

@@ -65,7 +65,7 @@
       "syarat": {
         "terbuka": true,
         "menangBalapan": 0,
-        "bounty": 30000,
+        "bounty": 0,
         "misiId": "",
         "langka": true
       }

@@ -1,8 +1,8 @@
 // =============================================================================
-//  Gerbang E (E10): PROTOTYPE kerusakan bodi per area.
-//  Default mode visual saja (performa tidak berubah). Repair di garasi/bengkel
-//  (bengkel tetap tertutup saat dikejar, jadi repair tidak menghapus polisi).
-//  Data: Resources/GerbangE/damage.json.
+//  Gerbang E (E10): kerusakan bodi DIMATIKAN TOTAL atas perintah Idin
+//  (1 Jan 2027): tabrakan tidak merusak mobil — tidak ada visual rusak,
+//  tidak ada biaya repair, tidak ada penurunan performa. Field save
+//  damageArea tetap ada (save lama aman) tapi selalu dinolkan/diabaikan.
 // =============================================================================
 using System;
 using UnityEngine;
@@ -26,7 +26,8 @@ namespace MidnightRush
 
     public class MRDamageBodi
     {
-        public const float PenaltiMaks = 0.08f;
+        public const bool Aktif = false;   // fitur kerusakan dimatikan total
+        public const float PenaltiMaks = 0f;
         public readonly MRTingkatDamage[] Area = new MRTingkatDamage[4];
         float jedaSisa;
 
@@ -39,14 +40,8 @@ namespace MidnightRush
             return d ?? new MRDamageData();
         }
 
-        public MRTingkatDamage Nilai(MRDamageData d, float kecepatanRelatif)
-        {
-            if (d == null || jedaSisa > 0f) return MRTingkatDamage.Utuh;
-            if (kecepatanRelatif >= d.ambangBerat) return MRTingkatDamage.Berat;
-            if (kecepatanRelatif >= d.ambangSedang) return MRTingkatDamage.Sedang;
-            if (kecepatanRelatif >= d.ambangRingan) return MRTingkatDamage.Ringan;
-            return MRTingkatDamage.Utuh;
-        }
+        public MRTingkatDamage Nilai(MRDamageData d, float kecepatanRelatif) =>
+            MRTingkatDamage.Utuh;   // tabrakan sekeras apa pun: bodi tetap utuh
 
         public void Tick(float dt) { jedaSisa = Mathf.Max(0f, jedaSisa - dt); }
         public void MulaiJeda(MRDamageData d) { jedaSisa = d != null ? d.jedaDetik : 0.6f; }
@@ -59,25 +54,21 @@ namespace MidnightRush
         // true bila tingkat suatu area naik
         public bool Benturan(MRDamageData d, float kecepatanRelatif, float x, float y)
         {
-            var t = Nilai(d, kecepatanRelatif);
-            if (t == MRTingkatDamage.Utuh) return false;
-            MulaiJeda(d);
-            int a = (int)AreaDari(x, y);
-            if (t <= Area[a]) return false;
-            Area[a] = t;
-            return true;
+            for (int i = 0; i < 4; i++) Area[i] = MRTingkatDamage.Utuh;
+            return false;
         }
 
         public void Muat(int car)
         {
+            // kerusakan lama di save dibersihkan, tidak pernah ditampilkan lagi
             var s = GameSave.Data.damageArea;
-            for (int i = 0; i < 4; i++) Area[i] = (MRTingkatDamage)Mathf.Clamp(s[car * 4 + i], 0, 3);
+            for (int i = 0; i < 4; i++) { Area[i] = MRTingkatDamage.Utuh; if (s != null && car * 4 + i < s.Length) s[car * 4 + i] = 0; }
         }
 
         public void Tulis(int car)
         {
             var s = GameSave.Data.damageArea;
-            for (int i = 0; i < 4; i++) s[car * 4 + i] = (int)Area[i];
+            for (int i = 0; i < 4; i++) s[car * 4 + i] = 0;
         }
 
         static int Jumlah(int car)
@@ -87,24 +78,16 @@ namespace MidnightRush
             return n;
         }
 
-        public static int BiayaRepair(MRDamageData d, int car) =>
-            Jumlah(car) == 0 ? 0 : Mathf.Max(1, Mathf.RoundToInt(d.biayaRepairPenuh * Jumlah(car) / 12f));
+        public static int BiayaRepair(MRDamageData d, int car) => 0;   // tidak ada biaya repair
 
-        public static float PengaliPerforma(MRDamageData d, int car) =>
-            d.modeVisualSaja ? 1f : 1f - Mathf.Min(PenaltiMaks, Jumlah(car) * 0.01f);
+        public static float PengaliPerforma(MRDamageData d, int car) => 1f;   // performa tidak pernah turun
 
         public static bool Perbaiki(MRDamageData d, int car, out string pesan)
         {
             var s = GameSave.Data;
-            int biaya = BiayaRepair(d, car);
-            if (biaya == 0) { pesan = "Bodi masih utuh."; return false; }
-            if (s.coins < biaya) { pesan = $"Koin kurang {biaya - s.coins:N0}. Mobil tetap bisa dipakai."; return false; }
-            var lama = (int[])s.damageArea.Clone();
-            s.coins -= biaya;
-            for (int i = 0; i < 4; i++) s.damageArea[car * 4 + i] = 0;
-            if (!GameSave.Store()) { s.coins += biaya; s.damageArea = lama; pesan = "Gagal menyimpan. Koin tidak dipotong."; return false; }
-            pesan = $"Bodi diperbaiki (-{biaya:N0} koin).";
-            return true;
+            for (int i = 0; i < 4; i++) if (s.damageArea != null && car * 4 + i < s.damageArea.Length) s.damageArea[car * 4 + i] = 0;
+            pesan = "Bodi selalu utuh. Fitur kerusakan dimatikan.";
+            return false;
         }
     }
 }

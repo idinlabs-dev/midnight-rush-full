@@ -26,10 +26,10 @@ namespace MidnightRush
             hudTantangan = Txt(hudRoot.transform, "", 40, Palette.Gold, TextAnchor.MiddleCenter,
                 new Vector2(0.3f, 0.86f), new Vector2(0.7f, 0.86f), new Vector2(0, -34), new Vector2(0, 34));
             var menu = panels[Screen.Menu].transform;
-            Btn(menu, "SPRINT A-B", new Vector2(0.70f, 0.355f), new Vector2(0.825f, 0.355f),
-                new Vector2(0, -44), new Vector2(0, 44), () => MulaiTantangan(MRJenisTantangan.Sprint), false, 26);
-            Btn(menu, "TIME TRIAL", new Vector2(0.835f, 0.355f), new Vector2(0.96f, 0.355f),
-                new Vector2(0, -44), new Vector2(0, 44), () => MulaiTantangan(MRJenisTantangan.TimeTrial), false, 26);
+            Btn(menu, "SPRINT A-B", new Vector2(0.535f, 0.175f), new Vector2(0.685f, 0.175f),
+                new Vector2(0, -44), new Vector2(0, 44), () => MulaiTantangan(MRJenisTantangan.Sprint), false, 30);
+            Btn(menu, "TIME TRIAL", new Vector2(0.695f, 0.175f), new Vector2(0.845f, 0.175f),
+                new Vector2(0, -44), new Vector2(0, 44), () => MulaiTantangan(MRJenisTantangan.TimeTrial), false, 30);
             pausePanel.transform.SetAsLastSibling();
         }
 
@@ -53,8 +53,9 @@ namespace MidnightRush
             BersihkanGerbang();
             hudTantangan.text = "";
             timeTrial = null;
-            pointToPoint = arenaIdx == 4 || tantangan != MRJenisTantangan.Tidak;
+            pointToPoint = Arenas.MRArenaResmi.SekaliJalan(arenaIdx) || tantangan != MRJenisTantangan.Tidak;
             if (arenaIdx == 4) finishS = Arenas.ArenaCikampekPurwakarta.Load().finish;
+            else if (DiBukit) finishS = JarakSpline(Arenas.ArenaBukitHalimun.Load().finishS);
             if (tantangan == MRJenisTantangan.Tidak) return;
 
             tokenTantangan = MRTantangan.MulaiSesi();
@@ -164,62 +165,8 @@ namespace MidnightRush
             Show(Screen.Hasil);
         }
 
-        // ================= Roadblock Heat 3 =================
-        void UpdateRoadblock(float dt, MRKonteksKejar k)
-        {
-            var e = kontrak.TickRoadblock(dt, k);
-            var rb = kontrak.Roadblock;
-            switch (e)
-            {
-                case MRKejadianRoadblock.Muncul:
-                    BangunRoadblock(rb, k.batasLat);
-                    hudMsg.text = $"ROADBLOCK {rb.Data.jarakPeringatan:0} m • celah {(rb.SisiCelah * rb.Arah > 0 ? "KANAN ▶" : "◀ KIRI")}";
-                    PlayBeep(520f); Invoke(nameof(ClearMsg), 3f);
-                    break;
-                case MRKejadianRoadblock.LewatCelah:
-                case MRKejadianRoadblock.Diterobos:
-                    if (e == MRKejadianRoadblock.Diterobos)
-                    {
-                        player.Vel *= 0.45f; shake = 0.35f; fxSrc.PlayOneShot(clipCrash, 0.6f);
-                    }
-                    hudMsg.text = $"ROADBLOCK TEMBUS! +{rb.Data.bountyTembus} bounty";
-                    PlayBeep(1320f); Invoke(nameof(ClearMsg), 2f);
-                    break;
-                case MRKejadianRoadblock.Tertahan:
-                    // mundurkan ke depan barikade, buang laju searah
-                    spline.SampleAt(rb.S, out _, out var t, out _);
-                    Vector3 maju = t * rb.Arah;
-                    float ds = MRPolisiGerak.Selisih(k.sPemain, rb.S, k.panjang) * rb.Arah;
-                    player.Pos -= maju * Mathf.Clamp(MRRoadblockLogika.JarakBentur + 0.1f - ds, 0f, 3f);
-                    float laju = Vector3.Dot(player.Vel, maju);
-                    if (laju > 0f) player.Vel -= maju * (laju * 1.15f);
-                    if (laju > 4f) { fxSrc.PlayOneShot(clipCrash, 0.35f); shake = 0.2f; }
-                    break;
-                case MRKejadianRoadblock.Hilang:
-                    HapusRoadblock();
-                    break;
-            }
-        }
-
-        // lat positif = kanan arah spline (sama dengan MRPolisi.Pasang)
-        void BangunRoadblock(MRRoadblockLogika rb, float batasLat)
-        {
-            HapusRoadblock();
-            objRoadblock = AkarDiSpline("MR_Roadblock", rb.S);
-            var beton = Res.FxMat("MR_RB_Beton", new Color(1f, 0.62f, 0.08f), additive: false, depthWrite: true);
-            var merah = Res.FxMat("MR_RB_Merah", new Color(1f, 0.08f, 0.1f));
-            var biru = Res.FxMat("MR_RB_Biru", new Color(0.1f, 0.35f, 1f));
-            float lebarJalan = batasLat + 0.9f;
-            float dari = -lebarJalan, sampai = lebarJalan - rb.Data.lebarCelah - 0.9f;
-            int n = Mathf.Max(2, Mathf.CeilToInt((sampai - dari) / 1.8f));
-            float lebar = (sampai - dari) / n;
-            for (int i = 0; i < n; i++)
-            {
-                float x = (dari + lebar * (i + 0.5f)) * (rb.SisiCelah > 0 ? 1f : -1f);
-                Balok(objRoadblock.transform, "Barikade", new Vector3(x, 0.55f, 0f), new Vector3(lebar * 0.92f, 1.1f, 0.6f), beton);
-                Balok(objRoadblock.transform, "Lampu", new Vector3(x, 1.25f, 0f), new Vector3(0.45f, 0.18f, 0.25f), i % 2 == 0 ? merah : biru);
-            }
-        }
+        // Roadblock polisi dibuang total.
+        void UpdateRoadblock(float dt, MRKonteksKejar k) { HapusRoadblock(); }
 
         void HapusRoadblock()
         {

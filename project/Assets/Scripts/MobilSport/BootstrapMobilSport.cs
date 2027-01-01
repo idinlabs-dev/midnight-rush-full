@@ -13,7 +13,7 @@ namespace MidnightRush
             Debug.Log("[MR_MOBILSPORT] katalog " + MRMobilSportData.Jumlah +
                       " mobil sport, indeks global " + MRMobilSportRegistrasi.IndeksAwal +
                       ".." + (MRMobilSportRegistrasi.TotalMobilRencana - 1));
-            MRMobilSportValidasi.LogStatusSemua();
+            // MRMobilSportValidasi.LogStatusSemua(); // Tahap 1 blank hitam 1 Jan 2027: validasi memuat semua GLB HD di Awake, dimatikan.
         }
     }
 }

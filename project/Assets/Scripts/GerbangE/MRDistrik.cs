@@ -1,5 +1,5 @@
 // =============================================================================
-//  Gerbang E (E1): distrik modular Kota <-> Tol <-> Perkampungan
+//  Gerbang E (E1): distrik tunggal Cikampek-Purwakarta
 //  Roadmap: Fase 4, §13, §15 E. Data: Resources/GerbangE/distrik.json
 //  Distrik = lapisan jelajah di atas arena lama. Kota = arena 0, Tol = arena 1,
 //  Perkampungan = dunia baru (arenaIndex -1, dibangun MRDuniaKampung).
@@ -11,7 +11,7 @@ using UnityEngine;
 
 namespace MidnightRush
 {
-    public enum MRDistrikId { Kota = 0, Tol = 1, Kampung = 2 }
+    public enum MRDistrikId { Cikampek = 0 }   // distrik tunggal sejak 1 Jan 2027
 
     [Serializable]
     public class MRDistrikData
@@ -41,48 +41,34 @@ namespace MidnightRush
 
     public static class MRDistrik
     {
-        static readonly string[] Id = { "distrik_kota", "distrik_tol", "distrik_kampung" };
+        static readonly string[] Id = { "distrik_cikampek" };
         public static MRDistrikKatalog Katalog { get; private set; } = Bawaan();
-        public static MRDistrikId Aktif { get; private set; } = MRDistrikId.Kota;
+        public static MRDistrikId Aktif { get; private set; } = MRDistrikId.Cikampek;
 
         public static string IdTeks(MRDistrikId d) => Id[(int)d];
+        // id distrik lama (kota/tol/kampung) dari save lama diarahkan ke Cikampek
         public static bool TryId(string s, out MRDistrikId d)
         {
-            int i = Array.IndexOf(Id, s);
-            d = i < 0 ? MRDistrikId.Kota : (MRDistrikId)i;
-            return i >= 0;
+            d = MRDistrikId.Cikampek;
+            return true;
         }
-        public static void SetAktif(MRDistrikId d) => Aktif = d;
+        public static void SetAktif(MRDistrikId d) => Aktif = MRDistrikId.Cikampek;
 
         // dipakai bila JSON hilang/rusak: game tetap jalan
         public static MRDistrikKatalog Bawaan() => new MRDistrikKatalog
         {
             distrik = new[]
             {
-                new MRDistrikData { id = "distrik_kota", nama = "Kota Neon", arenaIndex = 0, anggaranMb = 3f, trafficPerKualitas0 = 3, trafficPerKualitas1 = 5, trafficPerKualitas2 = 7 },
-                new MRDistrikData { id = "distrik_tol", nama = "Jalan Tol", arenaIndex = 1, anggaranMb = 3f, trafficPerKualitas0 = 4, trafficPerKualitas1 = 6, trafficPerKualitas2 = 9 },
-                new MRDistrikData { id = "distrik_kampung", nama = "Perkampungan", arenaIndex = -1, anggaranMb = 2.5f, trafficPerKualitas0 = 2, trafficPerKualitas1 = 3, trafficPerKualitas2 = 5 },
+                new MRDistrikData { id = "distrik_cikampek", nama = "Cikampek-Purwakarta", arenaIndex = 4, anggaranMb = 3f, trafficPerKualitas0 = 3, trafficPerKualitas1 = 5, trafficPerKualitas2 = 7 },
             },
-            gerbangTransisi = new[]
-            {
-                new MRGerbangTransisi { dari = "distrik_kota", ke = "distrik_tol", jenis = "terowongan" },
-                new MRGerbangTransisi { dari = "distrik_tol", ke = "distrik_kota", jenis = "terowongan" },
-                new MRGerbangTransisi { dari = "distrik_tol", ke = "distrik_kampung", jenis = "jembatan" },
-                new MRGerbangTransisi { dari = "distrik_kampung", ke = "distrik_tol", jenis = "jembatan" },
-            },
+            gerbangTransisi = new MRGerbangTransisi[0],
         };
 
         public static bool Valid(MRDistrikKatalog k)
         {
-            if (k == null || k.distrik == null || k.distrik.Length != 3 || k.gerbangTransisi == null) return false;
-            for (int i = 0; i < 3; i++)
-            {
-                var d = k.distrik[i];
-                if (d == null || d.id != Id[i] || d.anggaranMb <= 0f || d.arenaIndex < -1 || d.arenaIndex > 4) return false;
-            }
-            foreach (var g in k.gerbangTransisi)
-                if (g == null || !TryId(g.dari, out var a) || !TryId(g.ke, out var b) || a == b) return false;
-            return true;
+            if (k == null || k.distrik == null || k.distrik.Length != 1 || k.gerbangTransisi == null) return false;
+            var d = k.distrik[0];
+            return d != null && d.id == Id[0] && d.anggaranMb > 0f && d.arenaIndex == 4 && k.gerbangTransisi.Length == 0;
         }
 
         public static bool MuatKatalog()
@@ -100,7 +86,7 @@ namespace MidnightRush
         public static string Nama(MRDistrikId d) => Data(d).nama;
 
         // arena lama untuk pencahayaan/atmosfer; kampung memakai suasana arena 0
-        public static int ArenaBasis(MRDistrikId d) => Mathf.Max(0, Data(d).arenaIndex);
+        public static int ArenaBasis(MRDistrikId d) => 4;   // Cikampek-Purwakarta
 
         public static int JumlahTraffic(MRDistrikId d, int kualitas)
         {

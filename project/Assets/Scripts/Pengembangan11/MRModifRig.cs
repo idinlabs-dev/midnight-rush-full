@@ -16,13 +16,12 @@ namespace MidnightRush
         public static void Terapkan(CarRig rig, MRKonfigModif k)
         {
             if (rig == null || k == null) return;
-            MRVelgBan.Bersihkan(rig);
-            rig.AturStance(0f, 0f);              // velg ditempel pada roda tegak
-            MRVelgBan.Terapkan(rig, k);
+            MRVelgBan.Bersihkan(rig);   // bersihkan tempelan velg lama saja
+            rig.AturStance(0f, 0f);
+            // velg/bodykit/lampu/stiker dihapus total: tidak dipasang lagi
+            // (patch Bukit menyisakan velg/cat/stiker; velg+stiker ditolak).
             float naik = k.tinggiSuspensi * NaikTurunMaks;
             rig.AturStance(naik, k.camber * CamberMaksDeg);
-            MRBodyKitModular.Terapkan(rig, k);
-            MRLampuDetail.Terapkan(rig, k);
 
             SejajarkanBodi(rig, k);
         }

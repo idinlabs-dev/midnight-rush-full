@@ -11,7 +11,7 @@ namespace MidnightRush
     public class MRSprintData
     {
         public string nama = "SPRINT";
-        public int arena = 0;
+        public int arena = 4;   // Cikampek-Purwakarta
         public float jarakMeter = 3000f;
         public int hadiahKoin = 1500;
     }
@@ -20,7 +20,7 @@ namespace MidnightRush
     public class MRTimeTrialData
     {
         public string nama = "TIME TRIAL";
-        public int arena = 1;
+        public int arena = 4;   // Cikampek-Purwakarta
         public float jarakMeter = 3600f;
         public int jumlahCheckpoint = 6;          // termasuk finish
         public float waktuAwalDetik = 45f;
@@ -51,8 +51,8 @@ namespace MidnightRush
             if (d == null || d.sprint == null || d.sprint.Length == 0 || d.timeTrial == null || d.timeTrial.Length == 0)
                 throw new InvalidOperationException("GerbangD/sprint-timetrial.json tidak ada / rusak");
             var s = d.sprint[0]; var t = d.timeTrial[0];
-            if (s.arena < 0 || s.arena > 3 || s.jarakMeter < 500f || s.hadiahKoin < 0
-                || t.arena < 0 || t.arena > 3 || t.jarakMeter < 500f || t.jumlahCheckpoint < 1
+            if (s.arena != Bootstrap.ArenaCikampek || s.jarakMeter < 500f || s.hadiahKoin < 0
+                || t.arena != Bootstrap.ArenaCikampek || t.jarakMeter < 500f || t.jumlahCheckpoint < 1
                 || t.waktuAwalDetik <= 0f || t.hadiahKoin < 0 || t.koinPerDetikSisa < 0 || t.detikSisaMaks < 0)
                 throw new InvalidOperationException("sprint-timetrial.json: nilai tidak valid");
             Sprint = s; TimeTrial = t;

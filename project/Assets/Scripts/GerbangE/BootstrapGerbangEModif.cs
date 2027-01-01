@@ -11,7 +11,7 @@ namespace MidnightRush
 {
     public partial class Bootstrap
     {
-        enum TabModif { Turbo, Tuning, Part, Cat, Bodi }
+        enum TabModif { Turbo, Tuning }   // tab PART/CAT+/BODI dihapus: modif body hilang
         const int BarisMaks = 7, PerHalaman = 6;
 
         class Baris { public GameObject go; public Text label, tombol; public Action aksi; }
@@ -19,25 +19,22 @@ namespace MidnightRush
         readonly Baris[] baris = new Baris[BarisMaks];
         TabModif tabModif;
         Text modifPesan, modifMobil;
-        int halamanPart;
-        MRPartVisualData partDipilih;
-        bool bandingkanAsli;
         int konfirmasiTurbo = -1;
 
         void BuildModif()
         {
-            Btn(panels[Screen.Garasi].transform, "TUNING & PART  ▶", new Vector2(0.64f, 0.075f), new Vector2(0.945f, 0.075f),
+            Btn(panels[Screen.Garasi].transform, "UPGRADE & TUNING  ▶", new Vector2(0.64f, 0.075f), new Vector2(0.945f, 0.075f),
                 new Vector2(0, -32), new Vector2(0, 32), () => { Show(Screen.Modif); }, true, 30);
 
             var p = Panel(Screen.Modif);
             Img(p.transform, "Sisi", new Vector2(0.50f, 0f), Vector2.one, Vector2.zero, new Vector2(0, -119), new Color(0.012f, 0.022f, 0.045f, 0.9f));
-            Header(p.transform, "TUNING & PART", () => { AkhiriPratinjauPart(); Show(Screen.Garasi); });
-            string[] nama = { "TURBO", "TUNING", "PART", "CAT+", "BODI" };
+            Header(p.transform, "UPGRADE & TUNING", () => Show(Screen.Garasi));
+            string[] nama = { "TURBO", "TUNING" };
             for (int i = 0; i < nama.Length; i++)
             {
                 int idx = i;
-                float x = 0.515f + i * 0.095f;
-                Btn(p.transform, nama[i], new Vector2(x, 0.815f), new Vector2(x + 0.088f, 0.815f),
+                float x = 0.515f + i * 0.24f;
+                Btn(p.transform, nama[i], new Vector2(x, 0.815f), new Vector2(x + 0.23f, 0.815f),
                     new Vector2(0, -28), new Vector2(0, 28), () => BukaTab((TabModif)idx), false, 24);
             }
             for (int i = 0; i < BarisMaks; i++)
@@ -61,46 +58,17 @@ namespace MidnightRush
 
         void BukaTab(TabModif t)
         {
-            // Pengembangan 11: part E8 lama digantikan sparepart di garasi pribadi
-            if (t == TabModif.Part) { BukaGarasiPribadiP11(); return; }
-            AkhiriPratinjauPart();
             tabModif = t;
-            halamanPart = 0;
             konfirmasiTurbo = -1;
             modifPesan.text = "";
             RefreshModif();
         }
 
-        void AkhiriPratinjauPart()
-        {
-            if (partDipilih == null && !bandingkanAsli) return;
-            partDipilih = null; bandingkanAsli = false;
-            BangunUlangShowroom();
-        }
-
-        void SetelahUbahVisual()
-        {
-            mobilKotor = true;
-            thumbs.Invalidate();
-            BangunUlangShowroom();
-            RefreshCoins();
-            RefreshModif();
-        }
-
-        // showroom menampilkan konfigurasi tersimpan, atau pratinjau part yang dipilih
+        // Modif body/stiker/underglow dihapus: showroom hanya mobil + cat.
         void TerapkanPartShowroom()
         {
             if (stage == null || stage.Rig == null) return;
-            int car = MobilDilihat;
-            var k = MRPartVisual.Konfig(car).Salin();
-            if (partDipilih != null && !bandingkanAsli) k.Pasang(partDipilih.kategori, partDipilih.id);
-            MRPartRig.Terapkan(stage.Rig, k);
-            MRStikerRig.Terapkan(stage.Rig, car);
-            var d = new MRDamageBodi();
-            d.Muat(car);
-            MRPartRig.Kerusakan(stage.Rig, d.Area);
-            TerapkanDamageLanjut(stage.Rig, d.Area, car);
-            MRModifRig.Terapkan(stage.Rig, MRPreviewPart.Konfig(car));
+            new MRDamageBodi().Muat(MobilDilihat);   // bersihkan kerusakan lama; visual rusak mati
         }
 
         void Isi(int i, string label, string tombol, Action aksi)
@@ -124,11 +92,18 @@ namespace MidnightRush
             switch (tabModif)
             {
                 case TabModif.Turbo: TabTurbo(car); break;
-                case TabModif.Tuning: TabTuning(car); break;
-                case TabModif.Part: TabPart(car); break;
-                case TabModif.Cat: TabCat(car); break;
-                default: TabBodi(car); break;
+                default: TabTuning(car); break;
             }
+        }
+
+        string PratinjauTurbo(int car, CarPhysics p, int level)
+        {
+            var def = MRKelasMobil.Cari(CarModelKeys[car]);
+            if (def == null) return MRTuning.Pratinjau(p.MaxSpeed, p.Accel, level);
+            var pasang = MRUpgradePerforma.PasangKelas(car, MRGarasiPribadi.Konfig(car));
+            pasang.turbo = level;
+            var s = MRKelasMobil.Hitung(def, pasang);
+            return $"{s.kecepatan:0} km/j • akselerasi {s.akselerasi:0.0}";
         }
 
         void TabTurbo(int car)
@@ -137,10 +112,10 @@ namespace MidnightRush
             var p = new CarPhysics { MaxSpeed = CarStats[car, 0], Accel = CarStats[car, 1] };
             MRUpgrade.Terapkan(p, car);
             Isi(0, $"Turbo/Transmisi: {MRUpgrade.NamaTingkat[lv]}", null, null);
-            Isi(1, "Sekarang: " + MRTuning.Pratinjau(p.MaxSpeed, p.Accel, lv), null, null);
+            Isi(1, "Sekarang: " + PratinjauTurbo(car, p, lv), null, null);
             if (lv >= 3) { Isi(2, "Sudah tingkat maksimum.", null, null); return; }
             int harga = MRTuning.HargaTurbo(car);
-            Isi(2, $"Sesudah ({MRUpgrade.NamaTingkat[lv + 1]}): " + MRTuning.Pratinjau(p.MaxSpeed, p.Accel, lv + 1), null, null);
+            Isi(2, $"Sesudah ({MRUpgrade.NamaTingkat[lv + 1]}): " + PratinjauTurbo(car, p, lv + 1), null, null);
             Isi(3, $"Harga {harga:N0} koin", konfirmasiTurbo == car ? "YAKIN?" : "BELI", () =>
             {
                 if (!DiBengkel) { modifPesan.text = "Beli turbo di BENGKEL mode Jelajah."; return; }
@@ -178,84 +153,6 @@ namespace MidnightRush
                     RefreshModif();
                 });
             }
-        }
-
-        void TabPart(int car)
-        {
-            var semua = Array.FindAll(MRTuning.Katalog.partVisual, x => MRPartVisual.Didukung(x, CarModelKeys[car]));
-            if (partDipilih != null)
-            {
-                var p = partDipilih;
-                bool punya = MRPartVisual.Dimiliki(car, p.id);
-                Isi(0, "Pratinjau: " + p.nama, null, null);
-                Isi(1, "Tampilan " + (bandingkanAsli ? "SEBELUM" : "SESUDAH"), "BANDINGKAN",
-                    () => { bandingkanAsli = !bandingkanAsli; BangunUlangShowroom(); RefreshModif(); });
-                Isi(2, punya ? "Sudah dimiliki" : $"Harga {p.hargaKoin:N0} koin", punya ? "PASANG" : "BELI", () =>
-                {
-                    MRPartVisual.BeliDanPasang(car, p, out string pesan);
-                    modifPesan.text = pesan;
-                    partDipilih = null; bandingkanAsli = false;
-                    SetelahUbahVisual();
-                });
-                Isi(3, "", "BATAL", () => { AkhiriPratinjauPart(); RefreshModif(); });
-                return;
-            }
-            int halaman = Mathf.Max(1, (semua.Length + PerHalaman - 1) / PerHalaman);
-            halamanPart %= halaman;
-            for (int i = 0; i < PerHalaman && halamanPart * PerHalaman + i < semua.Length; i++)
-            {
-                var p = semua[halamanPart * PerHalaman + i];
-                bool terpasang = MRPartVisual.Konfig(car).Slot(p.kategori) == p.id;
-                bool punya = MRPartVisual.Dimiliki(car, p.id);
-                Isi(i, p.nama + (terpasang ? "  ✓" : punya ? "  (punya)" : $"  • {p.hargaKoin:N0}"), terpasang ? "LEPAS" : "LIHAT", () =>
-                {
-                    if (terpasang)
-                    {
-                        modifPesan.text = MRPartVisual.UbahKonfig(car, k => k.Pasang(p.kategori, "")) ? p.nama + " dilepas." : "Gagal menyimpan.";
-                        SetelahUbahVisual();
-                        return;
-                    }
-                    partDipilih = p; bandingkanAsli = false;
-                    BangunUlangShowroom(); RefreshModif();
-                });
-            }
-            if (halaman > 1) Isi(PerHalaman, $"Halaman {halamanPart + 1}/{halaman}", "LANJUT ›", () => { halamanPart++; RefreshModif(); });
-        }
-
-        void TabCat(int car)
-        {
-            var k = MRPartVisual.Konfig(car);
-            Action<Action<MRKonfigVisualMobil>> ubah = f =>
-            {
-                modifPesan.text = MRPartVisual.UbahKonfig(car, f) ? "Tersimpan." : "Gagal menyimpan.";
-                SetelahUbahVisual();
-            };
-            Isi(0, "Jenis cat: " + (MRJenisCat)k.jenisCat, "GANTI", () => ubah(x => x.jenisCat = (x.jenisCat + 1) % 3));
-            Isi(1, "Warna aksen (spoiler/kit): " + Palette.Paints[k.warnaAksen].name, "GANTI",
-                () => ubah(x => x.warnaAksen = (x.warnaAksen + 1) % Palette.Paints.Length));
-            if (k.nomorBalap > 0)
-            {
-                Isi(2, "Nomor balap: " + k.nomorBalap, "+1", () => ubah(x => x.nomorBalap = x.nomorBalap % 99 + 1));
-                Isi(3, "", "+10", () => ubah(x => x.nomorBalap = (x.nomorBalap + 9) % 99 + 1));
-            }
-            else Isi(2, "Nomor balap: beli di tab PART", null, null);
-            Isi(4, "Warna cat & livery ada di Garasi.", null, null);
-        }
-
-        void TabBodi(int car)
-        {
-            var d = new MRDamageBodi();
-            d.Muat(car);
-            for (int i = 0; i < 4; i++) Isi(i, $"{(MRAreaDamage)i}: {d.Area[i]}", null, null);
-            int biaya = MRDamageBodi.BiayaRepair(damageData, car);
-            Isi(4, damageData.modeVisualSaja ? "Mode visual: performa tidak berubah." : "Kerusakan mengurangi performa (maks 8%).", null, null);
-            Isi(5, biaya == 0 ? "Bodi utuh." : $"Biaya repair {biaya:N0} koin", biaya == 0 ? null : "PERBAIKI", () =>
-            {
-                MRDamageBodi.Perbaiki(damageData, car, out string pesan);
-                modifPesan.text = pesan;
-                damage.Muat(car);
-                SetelahUbahVisual();
-            });
         }
 
         // ================= Ekspor / impor save (E9) =================

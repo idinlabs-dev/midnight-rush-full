@@ -1,21 +1,92 @@
 {
   "_catatan": "Total 3.6 detik. Koordinat relatif mobil (x kanan, y atas, z depan). jenis 'geser': kamera dari->ke; 'orbit': dari/ke = (sudut derajat dari depan, tinggi, radius); 'pan': kamera dari (relatif pemain) -> ke (relatif rival), pandangan pindah dari pemain ke rival.",
   "shots": [
-    { "nama": "knalpot", "jenis": "geser", "durasi": 1.1, "fov": 46, "fovAkhir": 52,
-      "dari": { "x": -0.75, "y": 0.34, "z": -3.3 }, "ke": { "x": -1.35, "y": 0.5, "z": -3.9 },
-      "lihatDari": { "x": -0.35, "y": 0.45, "z": -2.1 }, "lihatKe": { "x": -0.1, "y": 0.55, "z": -1.0 } },
-    { "nama": "orbit", "jenis": "orbit", "durasi": 1.4, "fov": 46, "fovAkhir": 46,
-      "dari": { "x": -130, "y": 0.9, "z": 4.8 }, "ke": { "x": -35, "y": 1.25, "z": 5.2 },
-      "lihatDari": { "x": 0, "y": 0.6, "z": 0 }, "lihatKe": { "x": 0, "y": 0.65, "z": 0 } },
-    { "nama": "rival", "jenis": "pan", "durasi": 1.1, "fov": 50, "fovAkhir": 40,
-      "dari": { "x": -1.8, "y": 1.6, "z": -2.5 }, "ke": { "x": -2.4, "y": 1.3, "z": 4.6 },
-      "lihatDari": { "x": 0, "y": 0.8, "z": 3 }, "lihatKe": { "x": 0, "y": 0.6, "z": 0 } }
+    {
+      "nama": "knalpot",
+      "jenis": "geser",
+      "durasi": 1.1,
+      "fov": 46,
+      "fovAkhir": 52,
+      "dari": {
+        "x": -0.75,
+        "y": 0.34,
+        "z": -3.3
+      },
+      "ke": {
+        "x": -1.35,
+        "y": 0.5,
+        "z": -3.9
+      },
+      "lihatDari": {
+        "x": -0.35,
+        "y": 0.45,
+        "z": -2.1
+      },
+      "lihatKe": {
+        "x": -0.1,
+        "y": 0.55,
+        "z": -1.0
+      }
+    },
+    {
+      "nama": "orbit",
+      "jenis": "orbit",
+      "durasi": 1.4,
+      "fov": 46,
+      "fovAkhir": 46,
+      "dari": {
+        "x": -130,
+        "y": 0.9,
+        "z": 4.8
+      },
+      "ke": {
+        "x": -35,
+        "y": 1.25,
+        "z": 5.2
+      },
+      "lihatDari": {
+        "x": 0,
+        "y": 0.6,
+        "z": 0
+      },
+      "lihatKe": {
+        "x": 0,
+        "y": 0.65,
+        "z": 0
+      }
+    },
+    {
+      "nama": "rival",
+      "jenis": "pan",
+      "durasi": 1.1,
+      "fov": 50,
+      "fovAkhir": 40,
+      "dari": {
+        "x": -1.8,
+        "y": 1.6,
+        "z": -2.5
+      },
+      "ke": {
+        "x": -2.4,
+        "y": 1.3,
+        "z": 4.6
+      },
+      "lihatDari": {
+        "x": 0,
+        "y": 0.8,
+        "z": 3
+      },
+      "lihatKe": {
+        "x": 0,
+        "y": 0.6,
+        "z": 0
+      }
+    }
   ],
   "arena": [
-    { "misi": "MISI: MALAM PERTAMA DI KOTA NEON", "raja": "RAJA NEON \u2014 BARA" },
-    { "misi": "MISI: PENGUASA JALAN TOL", "raja": "RAJA TOL \u2014 SURYA" },
-    { "misi": "MISI: TANJAKAN SENJA", "raja": "RAJA GUNUNG \u2014 LINTANG" },
-    { "misi": "MISI: DEBU NGARAI", "raja": "RAJA GURUN \u2014 SAGARA" },
-    { "misi": "MISI: CIKAMPEK KE PURWAKARTA", "raja": "RAJA PANTURA \u2014 JAKA" }
+    {
+      "misi": "MISI: CIKAMPEK KE PURWAKARTA",
+      "raja": "RAJA PANTURA — JAKA"
+    }
   ]
 }

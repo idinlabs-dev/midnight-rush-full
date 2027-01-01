@@ -29,7 +29,7 @@ namespace MidnightRush
         {
             int raja = 0;
             if (d.rajaTerkalahkan != null) foreach (var k in d.rajaTerkalahkan) if (k) raja++;
-            return new MRRingkasanSave { versi = d.version, koin = d.coins, bounty = d.bounty, rajaTerkalahkan = raja,
+            return new MRRingkasanSave { versi = d.version, koin = d.coins, bounty = 0, rajaTerkalahkan = raja,   // bounty dibuang
                 diubahPada = waktu, checksum = MRSaveV4.Checksum(GameSave.KeJson(d)) };
         }
 

@@ -1,196 +1,77 @@
 {
-  "_catatan": "ANGKA SEMENTARA tuning HP. Semua syarat terbuka=true (unlock tahap pengembangan, perintah Idin); struktur syarat untuk nanti. Part performa wajib kompromi.",
-  "part": [
-    {
-      "id": "velg_racing_01",
-      "kategori": "velg",
-      "nama": "Velg Racing Palang Ramping",
-      "gaya": "racing",
-      "hargaKoin": 2500,
-      "mobilDidukung": [],
-      "delta": {
-        "kecepatan": 0,
-        "akselerasi": 1,
-        "handling": 3,
-        "grip": -1,
-        "rem": 0,
-        "nitro": 0
-      },
-      "syarat": {
-        "terbuka": true,
-        "menangBalapan": 0,
-        "bounty": 0,
-        "misiId": "",
-        "langka": false
-      }
-    },
-    {
-      "id": "velg_mesh_01",
-      "kategori": "velg",
-      "nama": "Velg Mesh Klasik",
-      "gaya": "mesh",
-      "hargaKoin": 2200,
-      "mobilDidukung": [],
-      "delta": {
-        "kecepatan": -1,
-        "akselerasi": 0,
-        "handling": 2,
-        "grip": 0,
-        "rem": 0,
-        "nitro": 0
-      },
-      "syarat": {
-        "terbuka": true,
-        "menangBalapan": 0,
-        "bounty": 0,
-        "misiId": "",
-        "langka": false
-      }
-    },
-    {
-      "id": "velg_deepdish_01",
-      "kategori": "velg",
-      "nama": "Velg Deep Dish Lebar",
-      "gaya": "deepdish",
-      "hargaKoin": 3200,
-      "mobilDidukung": [],
-      "delta": {
-        "kecepatan": 0,
-        "akselerasi": -1,
-        "handling": -2,
-        "grip": 3,
-        "rem": 0,
-        "nitro": 0
-      },
-      "syarat": {
-        "terbuka": true,
-        "menangBalapan": 0,
-        "bounty": 0,
-        "misiId": "",
-        "langka": false
-      }
-    },
-    {
-      "id": "velg_rally_01",
-      "kategori": "velg",
-      "nama": "Velg Rally Kuat",
-      "gaya": "rally",
-      "hargaKoin": 2000,
-      "mobilDidukung": [
-        "rally",
-        "street_tuner",
-        "drift"
-      ],
-      "delta": {
-        "kecepatan": -2,
-        "akselerasi": 0,
-        "handling": 0,
-        "grip": 2,
-        "rem": 0,
-        "nitro": 0
-      },
-      "syarat": {
-        "terbuka": true,
-        "menangBalapan": 0,
-        "bounty": 0,
-        "misiId": "",
-        "langka": false
-      }
-    },
-    {
-      "id": "velg_racing_02",
-      "kategori": "velg",
-      "nama": "Velg Racing Karbon",
-      "gaya": "racing",
-      "hargaKoin": 6000,
-      "mobilDidukung": [],
-      "delta": {
-        "kecepatan": 0,
-        "akselerasi": 2,
-        "handling": 5,
-        "grip": -2,
-        "rem": 0,
-        "nitro": 0
-      },
-      "syarat": {
-        "terbuka": true,
-        "menangBalapan": 0,
-        "bounty": 20000,
-        "misiId": "",
-        "langka": true
-      }
-    },
-    {
-      "id": "ban_grip_01",
-      "kategori": "ban",
-      "nama": "Ban Grip Jalan Raya",
-      "gaya": "grip",
-      "hargaKoin": 2800,
-      "mobilDidukung": [],
-      "delta": {
-        "kecepatan": -1,
-        "akselerasi": 0,
-        "handling": 2,
-        "grip": 5,
-        "rem": 0,
-        "nitro": 0
-      },
-      "syarat": {
-        "terbuka": true,
-        "menangBalapan": 0,
-        "bounty": 0,
-        "misiId": "",
-        "langka": false
-      }
-    },
-    {
-      "id": "ban_drift_01",
-      "kategori": "ban",
-      "nama": "Ban Drift Licin",
-      "gaya": "drift",
-      "hargaKoin": 2600,
-      "mobilDidukung": [],
-      "delta": {
-        "kecepatan": 0,
-        "akselerasi": 0,
-        "handling": 4,
-        "grip": -4,
-        "rem": -1,
-        "nitro": 0
-      },
-      "syarat": {
-        "terbuka": true,
-        "menangBalapan": 0,
-        "bounty": 0,
-        "misiId": "",
-        "langka": false
-      }
-    },
-    {
-      "id": "ban_rally_01",
-      "kategori": "ban",
-      "nama": "Ban Rally Tanah",
-      "gaya": "rally",
-      "hargaKoin": 2400,
-      "mobilDidukung": [
-        "rally",
-        "street_tuner"
-      ],
-      "delta": {
-        "kecepatan": -3,
-        "akselerasi": 0,
-        "handling": -1,
-        "grip": 3,
-        "rem": 0,
-        "nitro": 0
-      },
-      "syarat": {
-        "terbuka": true,
-        "menangBalapan": 0,
-        "bounty": 0,
-        "misiId": "",
-        "langka": false
-      }
-    }
-  ]
+ "_catatan": "ANGKA SEMENTARA tuning HP. Semua syarat terbuka=true (unlock tahap pengembangan, perintah Idin); struktur syarat untuk nanti. Part performa wajib kompromi.",
+ "part": [
+  {
+   "id": "ban_grip_01",
+   "kategori": "ban",
+   "nama": "Ban Grip Jalan Raya",
+   "gaya": "grip",
+   "hargaKoin": 2800,
+   "mobilDidukung": [],
+   "delta": {
+    "kecepatan": -1,
+    "akselerasi": 0,
+    "handling": 2,
+    "grip": 5,
+    "rem": 0,
+    "nitro": 0
+   },
+   "syarat": {
+    "terbuka": true,
+    "menangBalapan": 0,
+    "bounty": 0,
+    "misiId": "",
+    "langka": false
+   }
+  },
+  {
+   "id": "ban_drift_01",
+   "kategori": "ban",
+   "nama": "Ban Drift Licin",
+   "gaya": "drift",
+   "hargaKoin": 2600,
+   "mobilDidukung": [],
+   "delta": {
+    "kecepatan": 0,
+    "akselerasi": 0,
+    "handling": 4,
+    "grip": -4,
+    "rem": -1,
+    "nitro": 0
+   },
+   "syarat": {
+    "terbuka": true,
+    "menangBalapan": 0,
+    "bounty": 0,
+    "misiId": "",
+    "langka": false
+   }
+  },
+  {
+   "id": "ban_rally_01",
+   "kategori": "ban",
+   "nama": "Ban Rally Tanah",
+   "gaya": "rally",
+   "hargaKoin": 2400,
+   "mobilDidukung": [
+    "rally",
+    "street_tuner"
+   ],
+   "delta": {
+    "kecepatan": -3,
+    "akselerasi": 0,
+    "handling": -1,
+    "grip": 3,
+    "rem": 0,
+    "nitro": 0
+   },
+   "syarat": {
+    "terbuka": true,
+    "menangBalapan": 0,
+    "bounty": 0,
+    "misiId": "",
+    "langka": false
+   }
+  }
+ ]
 }

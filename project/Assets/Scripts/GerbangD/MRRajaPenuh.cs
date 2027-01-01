@@ -1,4 +1,5 @@
-// Gerbang D (D4): 15 Raja #15 -> #1, syarat bertahap + hadiah duel anti klaim ganda.
+// Blacklist: 15 Raja #1 -> #15 sesuai urutan duel. Mr. Idin #1 terkuat
+// level dewa pertama diduel; tabel rasio menang #15 91% .. #1 1% tidak digeser.
 // Data: Resources/GerbangD/rivals-penuh.json. Logika murni (diuji di tests/).
 using System;
 using UnityEngine;
@@ -8,7 +9,10 @@ namespace MidnightRush
     public static class MRRajaPenuh
     {
         public const int Jumlah = 15;
-        public static MRRajaData[] Semua { get; private set; }   // urut rank 15..1
+        public static MRRajaData[] Semua { get; private set; }   // urut rank 1..15 (urutan duel)
+
+        // Tabel patch Blacklist persis, indeks rank-1: #1 Mr. Idin 1% .. #15 Raka 91%.
+        static readonly int[] RasioMenangTabel = { 1, 5, 9, 15, 21, 30, 36, 43, 51, 55, 63, 71, 78, 84, 91 };
 
         static int sesi, sesiSelesai, rankSesi;
 
@@ -22,18 +26,29 @@ namespace MidnightRush
             var urut = new MRRajaData[Jumlah];
             foreach (var r in data.rivals)
             {
-                if (r == null || r.rank < 1 || r.rank > Jumlah || urut[Jumlah - r.rank] != null)
+                if (r == null || r.rank < 1 || r.rank > Jumlah || urut[r.rank - 1] != null)
                     throw new InvalidOperationException("rivals-penuh: rank harus unik 1..15");
                 if (Array.IndexOf(Bootstrap.CarModelKeys, r.carModel) < 0)
                     throw new InvalidOperationException("rivals-penuh: carModel tidak dikenal: " + r.carModel);
-                if (r.arena < 0 || r.arena > 3)
-                    throw new InvalidOperationException("rivals-penuh: arena Raja harus 0..3, rank " + r.rank);
-                if (r.reqWins < 0 || r.reqBounty < 0 || r.rewardCoins < 0 || string.IsNullOrEmpty(r.name))
+                if (r.arena != Bootstrap.ArenaCikampek)
+                    throw new InvalidOperationException("rivals-penuh: arena Raja harus Cikampek (4), rank " + r.rank);
+                if (r.reqWins < 0 || r.rewardCoins < 0 || string.IsNullOrEmpty(r.name))
                     throw new InvalidOperationException("rivals-penuh: nilai tidak valid, rank " + r.rank);
-                urut[Jumlah - r.rank] = r;
+                // mobil raja unik + terkunci sampai rajanya kalah (MRMobilRaja)
+                if (Array.IndexOf(Bootstrap.CarModelKeys, r.carModel) != MRMobilRaja.MobilPerRank[r.rank - 1])
+                    throw new InvalidOperationException("rivals-penuh: mobil Raja tidak sesuai peta kunci, rank " + r.rank);
+                if (r.lvMesin < 0 || r.lvMesin > 3 || r.lvBan < 0 || r.lvBan > 3 || r.lvRem < 0 || r.lvRem > 3
+                    || r.lvNitro < 0 || r.lvNitro > 3 || r.lvTurbo < 0 || r.lvTurbo > 3
+                    || r.tempo < 0.5f || r.tempo > 1.4f || r.karetKejar < 0f || r.karetKejar > 0.35f
+                    || r.karetTunggu < 0f || r.karetTunggu > 0.35f)
+                    throw new InvalidOperationException("rivals-penuh: performa Raja tidak valid, rank " + r.rank);
+                if (r.rasioMenang != RasioMenangTabel[r.rank - 1])
+                    throw new InvalidOperationException("rivals-penuh: rasio menang tabel berubah, rank " + r.rank);
+                r.reqBounty = 0;   // bounty dibuang: syarat raja hanya urutan + kemenangan
+                urut[r.rank - 1] = r;
             }
             for (int i = 1; i < Jumlah; i++)
-                if (urut[i].reqWins < urut[i - 1].reqWins || urut[i].reqBounty < urut[i - 1].reqBounty)
+                if (urut[i].reqWins < urut[i - 1].reqWins)
                     throw new InvalidOperationException("rivals-penuh: syarat harus naik bertahap, rank " + urut[i].rank);
             Semua = urut;
         }
@@ -41,7 +56,7 @@ namespace MidnightRush
         public static MRRajaData Untuk(int rank)
         {
             if (Semua == null) MuatData();
-            return rank >= 1 && rank <= Jumlah ? Semua[Jumlah - rank] : null;
+            return rank >= 1 && rank <= Jumlah ? Semua[rank - 1] : null;
         }
 
         static string Angka(int v) => v.ToString("N0").Replace(",", ".");
@@ -51,12 +66,10 @@ namespace MidnightRush
         {
             var d = GameSave.Data;
             alasan = "";
-            if (r.rank < Jumlah && !MRProgresKarier.Terkalahkan(r.rank + 1))
-                alasan = $"Kalahkan Raja #{r.rank + 1} dulu";
+            if (r.rank > 1 && !MRProgresKarier.Terkalahkan(r.rank - 1))
+                alasan = $"Kalahkan Raja #{r.rank - 1} dulu";
             if (d.wins < r.reqWins)
                 alasan += (alasan.Length > 0 ? "\n" : "") + $"Kurang {r.reqWins - d.wins} kemenangan balap";
-            if (d.bounty < r.reqBounty)
-                alasan += (alasan.Length > 0 ? "\n" : "") + $"Kurang {Angka(r.reqBounty - d.bounty)} bounty dari kontrak kejaran";
             return alasan.Length == 0;
         }
 
@@ -72,10 +85,10 @@ namespace MidnightRush
         {
             if (MRProgresKarier.Terkalahkan(rank)) return true;
             int berikut = MRKarierLanjut.RankBerikutnya();
-            return rank >= berikut - 1;
+            return berikut == 0 || rank <= berikut + 1;
         }
 
-        // kesulitan bertahap: 1.040 (#15, sama dengan Gerbang C) sampai 1.110 (#1)
+        // skill persis tabel: 1.110 (#1 Mr. Idin terkuat) turun sampai 1.040 (#15 Raka)
         public static float SkillAI(int rank) => 1.04f + (Jumlah - Mathf.Clamp(rank, 1, Jumlah)) * 0.005f;
 
         public static int MulaiSesi(int rank) { rankSesi = rank; return ++sesi; }

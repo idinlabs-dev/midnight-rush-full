@@ -443,3 +443,9 @@ Gelombang 2:
   tiap mobil punya batasan kecepatan sendiri, kecepatan standar beda,
   maksimal upgrade beda.
 - Setelah Dragon March di tangan user, speed-nya bertambah sesuai modifikasi user.
+
+## Keputusan Idin 1 Jan 2027 09:33 WIB — Mobil default + mobil beli
+- Mobil default user utama ditentukan di pengembangan berikutnya, speed biasa saja.
+- Selain mobil gratis dari mengalahkan raja Blacklist, user juga akan ada mobil tambahan untuk dibeli.
+- Harga disesuaikan nanti. Mobil yang bisa dibeli: mobil brand terkenal.
+- Mobil raja Blacklist tidak bisa dibeli, terbuka jika raja kalah (09:28 WIB).

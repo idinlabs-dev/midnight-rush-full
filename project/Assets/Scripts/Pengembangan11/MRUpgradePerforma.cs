@@ -45,6 +45,7 @@ namespace MidnightRush
             string key = Bootstrap.CarModelKeys[Car(car)];
             foreach (var kat in MRKatalogPart.Kategori)
             {
+                if (!MRBodi.Aktif && MRBodi.KategoriBodi(kat)) continue;
                 var p = MRKatalogPart.Cari(k.Slot(kat));
                 if (p == null || !MRKatalogPart.Didukung(p, key)) continue;
                 t.kecepatan += p.delta.kecepatan; t.akselerasi += p.delta.akselerasi; t.handling += p.delta.handling;
@@ -61,6 +62,14 @@ namespace MidnightRush
         public static void Terapkan(CarPhysics p, int car, MRKonfigModif k)
         {
             car = Car(car);
+            var defKelas = MRKelasMobil.Cari(Bootstrap.CarModelKeys[car]);
+            if (defKelas != null)
+            {
+                // 16 mobil berkelas: stok -> maksimum per mobil (part & slider tidak bisa melewati maksimum)
+                MRKelasMobil.Terapkan(p, defKelas, PasangKelas(car, k), PermukaanKasar);
+                TerapkanJenis(p, k);
+                return;
+            }
             MRUpgrade.Terapkan(p, car);
             MRTuning.Terapkan(p, car);
 
@@ -72,6 +81,37 @@ namespace MidnightRush
             p.BrakeDecel *= Kali(d.rem, 0.015f);
             p.NitroKapasitas *= Kali(d.nitro, 0.02f);
 
+            TerapkanJenis(p, k);
+
+            float r = GameSave.Data.tuningRem[car];   // + = rem agresif, sedikit kurang stabil
+            p.BrakeDecel *= 1f + 0.1f * r;
+            p.SteerMul *= 1f - 0.03f * r;
+
+            // mobil di luar tabel tidak boleh melampaui maksimum tertinggi di bawah Dragon March
+            float batas = MRKelasMobil.KecepatanMaksSelainDragon();
+            if (batas > 0f) p.MaxSpeed = Math.Min(p.MaxSpeed, MRKelasMobil.MaxSpeedUntuk(batas, p.Accel));
+        }
+
+        public static MRKelasPasang PasangKelas(int car, MRKonfigModif k)
+        {
+            car = Car(car);
+            var t = MRTuning.Untuk(car);
+            var d = TotalDelta(car, k);
+            return new MRKelasPasang
+            {
+                mesin = MRUpgrade.Level(car, MRKategoriUpgrade.Mesin), turbo = MRTuning.Turbo(car),
+                ban = MRUpgrade.Level(car, MRKategoriUpgrade.Ban), rem = MRUpgrade.Level(car, MRKategoriUpgrade.Rem),
+                nitro = MRUpgrade.Level(car, MRKategoriUpgrade.Nitro),
+                sliderGripDrift = t.gripVsDrift, sliderAkselTop = t.akselerasiVsTopSpeed,
+                sliderNitro = t.nitroKuatVsTahanLama, sliderRem = GameSave.Data.tuningRem[car],
+                dKecepatan = d.kecepatan, dAkselerasi = d.akselerasi, dHandling = d.handling,
+                dGrip = d.grip, dRem = d.rem, dNitro = d.nitro,
+                stance = MRRustP11Ffi.PengaliGripStance(k.tinggiSuspensi, k.camber),
+            };
+        }
+
+        static void TerapkanJenis(CarPhysics p, MRKonfigModif k)
+        {
             // jenis hanya berlaku bila part-nya benar-benar terpasang
             if (k.ban.Length > 0)
             {
@@ -81,11 +121,6 @@ namespace MidnightRush
             if (k.suspensi.Length > 0) p.DriftGripMul *= k.jenisSuspensi == 1 ? 0.9f : 1.05f;
             if (k.nitro.Length > 0) p.NitroDorong *= k.fokusNitro == 0 ? 1.15f : 0.9f;
 
-            float r = GameSave.Data.tuningRem[car];   // + = rem agresif, sedikit kurang stabil
-            p.BrakeDecel *= 1f + 0.1f * r;
-            p.SteerMul *= 1f - 0.03f * r;
-
-            p.GripMul *= MRRustP11Ffi.PengaliGripStance(k.tinggiSuspensi, k.camber);
         }
 
         static int Car(int car) => Math.Max(0, Math.Min(car, MRSaveStore.JumlahMobil - 1));

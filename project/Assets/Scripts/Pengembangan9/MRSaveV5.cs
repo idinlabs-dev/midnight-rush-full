@@ -31,25 +31,23 @@ namespace MidnightRush
             d.rematchMenang = Pas(d.rematchMenang, MRSaveStore.JumlahRaja);
             for (int i = 0; i < d.rematchMenang.Length; i++) d.rematchMenang[i] = Mathf.Clamp(d.rematchMenang[i], 0, 999);
             d.kelasSelesai = d.kelasSelesai ?? new string[0];
-            d.kontrakSulitSelesai = d.kontrakSulitSelesai ?? new string[0];
+            d.kontrakSulitSelesai = new string[0];   // kontrak kejaran dibuang, field lama diabaikan
             d.heatPerCar = Pas(d.heatPerCar, mobil);
             d.heatCatSiap = Pas(d.heatCatSiap, mobil);
             d.impoundStrike = Pas(d.impoundStrike, mobil);
             d.mobilDitahan = Pas(d.mobilDitahan, mobil);
             d.tahanSisa = Pas(d.tahanSisa, mobil);
+            // Heat/impound dibuang total: field save lama dinolkan agar mobil
+            // lama yang sempat ditahan bebas lagi dan tidak mengunci progres.
             for (int i = 0; i < mobil; i++)
             {
-                d.heatPerCar[i] = HeatAman(d.heatPerCar[i]);
-                d.impoundStrike[i] = Mathf.Clamp(d.impoundStrike[i], 0, 9);
-                d.tahanSisa[i] = Mathf.Clamp(d.tahanSisa[i], 0, 99);
+                d.heatPerCar[i] = 0f;
+                d.heatCatSiap[i] = false;
+                d.impoundStrike[i] = 0;
+                d.mobilDitahan[i] = false;
+                d.tahanSisa[i] = 0;
             }
             d.modeCuaca = Mathf.Clamp(d.modeCuaca, 0, ModeCuacaMaks);
-
-            // anti soft-lock: harus selalu ada mobil terbuka yang tidak ditahan
-            bool adaBebas = false;
-            for (int i = 0; i < mobil; i++) adaBebas |= d.unlockedCars[i] && !d.mobilDitahan[i];
-            if (!adaBebas)
-                for (int i = 0; i < mobil; i++) { d.mobilDitahan[i] = false; d.impoundStrike[i] = 0; d.tahanSisa[i] = 0; }
         }
     }
 

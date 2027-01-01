@@ -9,7 +9,7 @@ namespace MidnightRush
     {
         public float jarakPeringatan = 180f;  // terlihat cukup awal (§9.1)
         public float lebarCelah = 4.5f;       // celah wajib ada
-        public int bountyTembus = 600;        // sekali per roadblock (§9.2)
+        public int bountyTembus = 0;          // bounty/roadblock dibuang
         public float jedaAntarRoadblock = 45f;
         public float jedaPertama = 6f;
         public float lajuTerobos = 22f;       // m/s; di atas ini barikade bisa diterobos
@@ -50,6 +50,7 @@ namespace MidnightRush
         public MRKejadianRoadblock Tick(float dt, bool bolehMuncul, float sPemain, float latPemain, float laju,
                                         int arahPemain, float panjang, float batasLat)
         {
+            if (!MRGerbangC.Aktif) { Aktif = false; return MRKejadianRoadblock.Hilang; }
             if (!Aktif)
             {
                 if (!bolehMuncul || panjang < Data.jarakPeringatan * 2f) return MRKejadianRoadblock.Tidak;

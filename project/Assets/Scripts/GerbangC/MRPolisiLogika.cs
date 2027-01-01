@@ -73,6 +73,7 @@ namespace MidnightRush
 
         public MRStatusKejaran Tick(MRKejaranInput input, float dt)
         {
+            if (!MRGerbangC.Aktif) { BustedBar = 0f; CooldownSisa = 0f; return MRStatusKejaran.Aman; }
             if (!input.kontrakAktif || Selesai || dt <= 0f) return Status;
             dt = Mathf.Min(dt, 0.1f);   // lonjakan dt (kembali dari latar belakang) tidak menghukum
             MasaAman = Mathf.Max(0f, MasaAman - dt);

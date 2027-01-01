@@ -1,14 +1,14 @@
 {
- "_catatan": "Roadmap §9.1 heat per mobil + pursuit breaker, §9.2 impound strike ditunda dengan jalan pemulihan. Angka sementara.",
- "naikPerLolosHeat3": 0.5,
- "turunGantiCat": 0.5,
- "turunPerSesiMobilLain": 0.1,
- "pursuitBreakerPerArena": 3,
- "strikeUntukImpound": 3,
- "biayaTebusMaks": 3000,
- "naikPerLolosHeat2": 0.25,
- "radiusDeteksiPerHeat": 0.1,
- "sesiLepasOtomatis": 3,
- "bountyBreaker": 400,
- "jedaPolisiDetik": 3.5
+ "_catatan": "Heat per mobil/impound/pursuit breaker DIBUANG TOTAL (1 Jan 2027).",
+ "naikPerLolosHeat3": 0,
+ "turunGantiCat": 0,
+ "turunPerSesiMobilLain": 0,
+ "pursuitBreakerPerArena": 0,
+ "strikeUntukImpound": 0,
+ "biayaTebusMaks": 0,
+ "naikPerLolosHeat2": 0,
+ "radiusDeteksiPerHeat": 0,
+ "sesiLepasOtomatis": 0,
+ "bountyBreaker": 0,
+ "jedaPolisiDetik": 0
 }

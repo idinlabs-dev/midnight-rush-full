@@ -48,10 +48,9 @@ namespace MidnightRush
             alasan = "";
             var s = GameSave.Data;
             if (t == null || t.mobilIndeks == null) alasan = "Tantangan tidak tersedia";
-            else if (!MREndgame.EndgameTerbuka()) alasan = "Terbuka setelah Raja #1 tumbang";
+            else if (!MREndgame.EndgameTerbuka()) alasan = "Terbuka setelah semua Raja Blacklist tumbang";
             else if (Array.IndexOf(t.mobilIndeks, car) < 0) alasan = "Butuh mobil kelas " + t.kelas + ": " + NamaMobil(t);
             else if (!s.unlockedCars[car]) alasan = "Mobil belum dimiliki";
-            else if (s.mobilDitahan[car]) alasan = "Mobil sedang ditahan polisi";
             return alasan.Length == 0;
         }
 
@@ -66,9 +65,9 @@ namespace MidnightRush
         public static int MobilSiap(MRTantanganKelasData t)
         {
             var s = GameSave.Data;
-            if (Array.IndexOf(t.mobilIndeks, s.carIndex) >= 0 && s.unlockedCars[s.carIndex] && !s.mobilDitahan[s.carIndex]) return s.carIndex;
+            if (Array.IndexOf(t.mobilIndeks, s.carIndex) >= 0 && s.unlockedCars[s.carIndex]) return s.carIndex;
             foreach (var c in t.mobilIndeks)
-                if (c >= 0 && c < 9 && s.unlockedCars[c] && !s.mobilDitahan[c]) return c;
+                if (c >= 0 && c < 9 && s.unlockedCars[c]) return c;
             return -1;
         }
 

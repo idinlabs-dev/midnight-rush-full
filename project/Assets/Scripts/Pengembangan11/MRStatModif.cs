@@ -21,6 +21,10 @@ namespace MidnightRush
         public static readonly string[] Nama = { "KECEPATAN", "AKSELERASI", "HANDLING", "GRIP", "REM", "NITRO" };
         static readonly int[] HandlingDasar = { 72, 66, 64, 74, 62, 56, 76, 70, 68 };
 
+        // mobil 9 ke atas: dari data kelincahan per mobil (rumus yang sama dengan layar Pilih Mobil)
+        static int HandlingMobil(int car) => car < HandlingDasar.Length
+            ? HandlingMobil(car) : Jepit((Bootstrap.CarKelincahan[car] - 1f) * 10f);
+
         static int Jepit(float v) => Math.Max(0, Math.Min(100, (int)Math.Floor(v + 0.5f)));
 
         public static MRStatMobil Hitung(int car) => Hitung(car, MRGarasiPribadi.Konfig(car));
@@ -28,18 +32,27 @@ namespace MidnightRush
         public static MRStatMobil Hitung(int car, MRKonfigModif k)
         {
             car = Math.Max(0, Math.Min(car, MRSaveStore.JumlahMobil - 1));
+            var def = MRKelasMobil.Cari(Bootstrap.CarModelKeys[car]);
+            if (def != null)
+            {
+                var s = MRKelasMobil.Hitung(def, MRUpgradePerforma.PasangKelas(car, k));
+                return new MRStatMobil
+                {
+                    kecepatan = Jepit(s.kecepatan * 100f / 420f), akselerasi = Jepit(s.akselerasi * 100f / 27f),
+                    handling = Jepit(s.handling), grip = Jepit(s.grip), rem = Jepit(s.rem), nitro = Jepit(s.nitro),
+                };
+            }
             var p = new CarPhysics { MaxSpeed = Bootstrap.CarStats[car, 0], Accel = Bootstrap.CarStats[car, 1] };
             MRUpgrade.Terapkan(p, car);
             MRTuning.Terapkan(p, car);
             var d = MRUpgradePerforma.TotalDelta(car, k);
             float r = GameSave.Data.tuningRem[car];
-            float stance = MRStance.PengaliGrip(k.tinggiSuspensi, k.camber);
             return new MRStatMobil
             {
                 kecepatan = Jepit(p.MaxSpeed * 0.75f + d.kecepatan),
                 akselerasi = Jepit(p.Accel * 3.5f + d.akselerasi),
                 handling = Jepit(HandlingDasar[car] * (1f - 0.03f * r) + d.handling),
-                grip = Jepit((60f * p.GripMul + d.grip) * stance),
+                grip = Jepit(60f * p.GripMul + d.grip),
                 rem = Jepit(p.BrakeDecel * 1.8f * (1f + 0.1f * r) + d.rem),
                 nitro = Jepit(50f * p.NitroKapasitas * p.NitroDorong + d.nitro),
             };

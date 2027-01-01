@@ -2,16 +2,16 @@
  "_catatan": "ANGKA SEMENTARA. Sprint A-B + checkpoint/time trial prioritas awal §10, masuk Gerbang D §15. Satu contoh tiap mode dulu.",
  "sprint": [
   {
-   "nama": "SPRINT KOTA NEON",
-   "arena": 0,
+   "nama": "SPRINT CIKAMPEK",
+   "arena": 4,
    "jarakMeter": 3000,
    "hadiahKoin": 1500
   }
  ],
  "timeTrial": [
   {
-   "nama": "TIME TRIAL JALAN TOL",
-   "arena": 1,
+   "nama": "TIME TRIAL CIKAMPEK-PURWAKARTA",
+   "arena": 4,
    "waktuAwalDetik": 45,
    "bonusPerCheckpointDetik": 12,
    "bonusMaksDetik": 60,

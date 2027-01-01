@@ -1,7 +1,7 @@
 {
  "_catatan": "Damage §14 part swap dulu, deformasi eksperimen satu mobil. Cuaca §15 kandidat jangka panjang, grip terbatas dan terbaca pemain.",
  "damage": {
-  "deformasiAktif": true,
+  "deformasiAktif": false,
   "eksperimenDeformasiMobilIndeks": 6,
   "dalamPerTingkat": 0.035,
   "maksVertex": 80000

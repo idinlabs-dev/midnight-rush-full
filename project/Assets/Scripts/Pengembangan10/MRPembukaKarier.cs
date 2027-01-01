@@ -25,7 +25,7 @@ namespace MidnightRush
         public static bool PemainBaru => GameSave.Data.races == 0 && GameSave.Data.wins == 0;
 
         public static bool SudahPernahMain(SaveData d) =>
-            d.races > 0 || d.wins > 0 || d.bounty > 0 ||
+            d.races > 0 || d.wins > 0 ||
             (d.aktivitasSelesai != null && d.aktivitasSelesai.Length > 0) ||
             (d.rajaTerkalahkan != null && Array.IndexOf(d.rajaTerkalahkan, true) >= 0);
 

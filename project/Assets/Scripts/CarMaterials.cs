@@ -26,17 +26,35 @@ namespace MidnightRush
 {
     public class CarLook
     {
-        public Material Paint, Head, Tail;
+        public Material Paint, Livery, Head, Tail;
+        public Color WarnaDasar;   // warna bawaan mobil ini; pilihan garasi dihitung relatif dari sini
         public Color? WarnaRem;   // Pengembangan 11: warna lampu belakang pilihan pemain
         public void SetPaint(Color c, float metallic = -1f)
         {
             if (Paint == null) return;
+            Color pilihan = c;
             c = CarMaterials.ReadablePaint(c);
             Paint.SetColor("_BaseColor", c);
             float lum = c.r * 0.2126f + c.g * 0.7152f + c.b * 0.0722f;
             // putih/perak terang: metallic rendah (kesan pearl, tidak jadi krom). Lainnya 0.5.
             float m = metallic >= 0f ? metallic : (lum > 0.72f ? 0.22f : 0.48f);
             Paint.SetFloat("_Metallic", m);
+            // Bodi mobil baru = tekstur material "livery" (material "paint" hanya
+            // permukaan bawah/aksen). Warna garasi diterapkan sebagai geser hue +
+            // skala saturasi/terang relatif warna bawaan mobil, jadi gradasi
+            // tekstur tetap hidup dan warna sheet utuh saat pilihan = bawaan.
+            if (Livery != null)
+            {
+                Color.RGBToHSV(WarnaDasar, out float h0, out float s0, out float v0);
+                Color.RGBToHSV(pilihan, out float h1, out float s1, out float v1);
+                float geser = h1 - h0;
+                if (geser > 0.5f) geser -= 1f; else if (geser < -0.5f) geser += 1f;
+                // warna nyaris abu (grafit/putih): hue tidak berarti, cukup desaturasi
+                if (s1 < 0.12f) geser = 0f;
+                Livery.SetFloat("_HueGeser", geser);
+                Livery.SetFloat("_SatKali", Mathf.Clamp(s1 / Mathf.Max(s0, 0.15f), 0f, 1.6f));
+                Livery.SetFloat("_ValKali", Mathf.Clamp(v1 / Mathf.Max(v0, 0.2f), 0.4f, 1.1f));
+            }
         }
         public void SetBrake(float brake01)
         {
@@ -224,6 +242,7 @@ namespace MidnightRush
             if (Has(n, "exhaustdark")) return null; // knalpot gelap tetap asli
             if (Has(n, "chrome", "exhaust", "knalpot", "mirror")) return "chrome";
             if (Has(n, "paint 2", "paint2")) return "paint2"; // aksen two-tone grafit
+            if (Has(n, "livery")) return "livery"; // tekstur bodi mobil baru: cat garasi via hue shift
             if (Has(n, "paint", "carpaint", "body", "cat_", "bodi")) return "paint";
             return null;
         }
@@ -243,15 +262,15 @@ namespace MidnightRush
             return world.y < 0.08f && flat < 0.08f && wide > 1.2f && height < 0.35f;
         }
 
-        public static CarLook ApplyToCar(GameObject car, Color paintColor, bool hero)
+        public static CarLook ApplyToCar(GameObject car, Color paintColor, bool hero, Color? warnaDasar = null)
         {
             var look = new CarLook
             {
                 Paint = Paint(paintColor, hero),
                 Head = Emissive("LampuDepan", HeadHdr),
                 Tail = Emissive("LampuBelakang", TailIdle),
+                WarnaDasar = warnaDasar ?? paintColor,
             };
-            look.SetPaint(paintColor);
             Material glass = Glass(), tire = Tire(), rim = Rim(new Color(0.32f, 0.33f, 0.36f)), chrome = Chrome();
             // integrasi: aksen two-tone + karbon bertekstur + sein HDR (diturunkan ikut koreksi emisi)
             Material paint2 = Paint(new Color(0.07f, 0.075f, 0.09f), hero: false);
@@ -291,6 +310,9 @@ namespace MidnightRush
                     switch (kind)
                     {
                         case "paint": rep = look.Paint; paintFound = true; break;
+                        case "livery":
+                            if (look.Livery == null) look.Livery = Adopt(mats[i]);
+                            rep = look.Livery; paintFound = true; break;
                         case "paint2": rep = paint2; break;
                         case "carbon": rep = carbon; break;
                         case "signal": rep = signal; break;
@@ -326,6 +348,7 @@ namespace MidnightRush
                 biggest.sharedMaterials = mats;
                 log.Append(" | FALLBACK cat -> ").Append(biggest.name);
             }
+            look.SetPaint(paintColor);   // setelah Livery terpasang: hue shift ikut terisi
             Debug.Log(log.ToString());
             return look;
         }

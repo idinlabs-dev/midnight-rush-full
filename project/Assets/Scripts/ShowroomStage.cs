@@ -53,6 +53,7 @@ namespace MidnightRush
             s.SnapshotRenderSettings();
             s.BuildRoom();
             s.SpawnCar(carPrefab, paint, livery, modelKey);
+            s.BuildPanggung();
             s.shiftNow = s.ScreenShiftDeg;
             return s;
         }
@@ -62,11 +63,23 @@ namespace MidnightRush
         float spinBase = -18f;
         float screenCenter = 0.34f;   // pusat mobil di layar: -1 kiri .. +1 kanan
         float fitDistance;
-        public void SetFraming(bool garage)
+        // tengah = layar GARASI remake: mobil di tengah, panggung berputar terus
+        bool tengah;
+        float jedaPutar, pitchKini = 7.5f, targetKini = 0.58f;
+        Transform panggung, panggungPutar;
+        static float spinTersimpan = 148f;
+        bool baruDibuat = true;
+        public void SetFraming(bool garage, bool tengah = false)
         {
-            screenCenter = garage ? -0.385f : 0.34f;
+            this.tengah = tengah;
+            screenCenter = tengah ? -0.11f : garage ? -0.385f : 0.34f;
             spinBase = garage ? 148f : -18f;
+            // showroom dibangun ulang tiap ganti mobil: lanjutkan sudut panggung, jangan meloncat
+            if (tengah && baruDibuat) spin = spinTersimpan;
+            if (panggung != null) panggung.gameObject.SetActive(tengah);
+            if (panggungPutar != null) panggungPutar.gameObject.SetActive(tengah);
         }
+        public void PutarPanggung(float deltaPixels) { spin += deltaPixels * 0.35f; jedaPutar = 2.5f; }
 
         // integrasi: stage di-toggle SetActive oleh Bootstrap (bukan Destroy),
         // jadi suasana ruangan diterapkan ulang tiap masuk layar showroom.
@@ -85,24 +98,63 @@ namespace MidnightRush
         }
         public void Orbit(float deltaPixels) => orbitVel += deltaPixels * 0.25f;
 
+        // mode SHOWROOM: lampu sorot pameran, putaran penuh 20 detik
+        bool pameran;
+        GameObject lampuPameran;
+        public void SetPameran(bool aktif)
+        {
+            pameran = aktif;
+            if (aktif && lampuPameran == null) BangunLampuPameran();
+            if (lampuPameran != null) lampuPameran.SetActive(aktif);
+        }
+        void BangunLampuPameran()
+        {
+            lampuPameran = new GameObject("LampuPameran");
+            lampuPameran.transform.SetParent(transform, false);
+            Sorot(new Vector3(0f, 4.4f, -0.6f), new Color(1f, 0.96f, 0.9f), 40f, 62f);
+            if (GraphicsSetup.Tier == GfxTier.Low) return;
+            Sorot(new Vector3(-3.4f, 3.2f, 2.2f), new Color(0.3f, 0.85f, 1f), 22f, 55f);
+            Sorot(new Vector3(3.4f, 3.2f, 2.2f), new Color(1f, 0.35f, 0.75f), 20f, 55f);
+        }
+        void Sorot(Vector3 posisi, Color warna, float intensitas, float sudut)
+        {
+            var go = new GameObject("Sorot");
+            go.transform.SetParent(lampuPameran.transform, false);
+            go.transform.localPosition = posisi;
+            go.transform.LookAt(transform.position + Vector3.up * 0.5f);
+            var l = go.AddComponent<Light>();
+            l.type = LightType.Spot; l.color = warna; l.intensity = intensitas;
+            l.range = 11f; l.spotAngle = sudut; l.shadows = LightShadows.None;
+        }
+
         void LateUpdate()
         {
             float dt = Time.unscaledDeltaTime;
-            spin = Mathf.LerpAngle(spin, spinBase + Mathf.Sin(Time.unscaledTime * 0.35f) * 13f, 1f - Mathf.Exp(-3f * dt));
+            if (tengah)
+            {
+                if (jedaPutar > 0f) jedaPutar -= dt; else spin = Mathf.Repeat(spin + 9f * dt, 360f);
+            }
+            else spin = Mathf.LerpAngle(spin, spinBase + Mathf.Sin(Time.unscaledTime * 0.35f) * 13f, 1f - Mathf.Exp(-3f * dt));
             orbitYaw += orbitVel * dt;
             orbitVel = Mathf.Lerp(orbitVel, 0f, 1f - Mathf.Exp(-4f * dt));
             // v0.4.2: jarak & geser dihitung dari ukuran model dan rasio layar,
             // supaya mobil selalu utuh di area kosong (dulu terpotong di layar Pilih Mobil).
             float tanH = Mathf.Tan(Fov * 0.5f * Mathf.Deg2Rad) * (cam != null ? cam.aspect : 16f / 9f);
             float length = Rig != null ? Mathf.Max(Rig.Bounds.size.x, Rig.Bounds.size.z) : 4.5f;
-            fitDistance = Mathf.Clamp(length * 1.12f / (2f * tanH * 0.56f), Distance, 11f);
+            fitDistance = Mathf.Clamp(length * 1.12f / (2f * tanH * (tengah ? 0.47f : 0.56f)), Distance, 12f);
             ScreenShiftDeg = Mathf.Atan(screenCenter * tanH) * Mathf.Rad2Deg;
+            if (baruDibuat && tengah) { shiftNow = ScreenShiftDeg; pitchKini = 11f; targetKini = 0.40f; }
+            baruDibuat = false;
+            if (tengah) spinTersimpan = spin;
             shiftNow = Mathf.Lerp(shiftNow, ScreenShiftDeg, 1f - Mathf.Exp(-6f * dt)); // transisi halus menu<->garasi
             if (turntable != null) turntable.localRotation = Quaternion.Euler(0f, spin, 0f);
 
             if (cam == null) return;
-            Vector3 target = Origin + Vector3.up * TargetHeight;
-            Quaternion q = Quaternion.Euler(Pitch, 20f + orbitYaw, 0f);
+            float halus = 1f - Mathf.Exp(-6f * dt);
+            pitchKini = Mathf.Lerp(pitchKini, tengah ? 11f : Pitch, halus);
+            targetKini = Mathf.Lerp(targetKini, tengah ? 0.40f : TargetHeight, halus);
+            Vector3 target = Origin + Vector3.up * targetKini;
+            Quaternion q = Quaternion.Euler(pitchKini, 20f + orbitYaw, 0f);
             cam.transform.position = target + q * (Vector3.back * fitDistance);
             cam.transform.LookAt(target);
             cam.transform.Rotate(0f, -shiftNow, 0f, Space.World);
@@ -217,6 +269,63 @@ namespace MidnightRush
             mr.sharedMaterial = mat;
             mr.shadowCastingMode = ShadowCastingMode.Off;
             return go;
+        }
+
+        // ---------------- panggung putar neon (layar GARASI) ----------------
+        void BuildPanggung()
+        {
+            float panjang = Rig != null ? Mathf.Max(Rig.Bounds.size.x, Rig.Bounds.size.z) : 4.5f;
+            float r = panjang * 0.64f;
+            panggung = new GameObject("Panggung").transform;
+            panggung.SetParent(transform, false);
+            panggungPutar = new GameObject("PanggungPutar").transform;
+            panggungPutar.SetParent(turntable != null ? turntable : transform, false);
+            Color cyan = new Color(0f, 1.3f, 1.8f), biru = new Color(0.05f, 0.35f, 1.6f);
+            Cincin(panggung, "CincinLuar", r, r + 0.075f, 0.012f, cyan, 0f, 1, 1f);
+            Cincin(panggung, "CincinDalam", r * 0.86f, r * 0.86f + 0.028f, 0.010f, biru, 0f, 1, 1f);
+            Cincin(panggung, "CincinPantul", r + 0.11f, r + 0.23f, -0.03f, cyan * 0.45f, 0f, 1, 1f);
+            // segmen di piringan ikut berputar bersama mobil
+            Cincin(panggungPutar, "CincinSegmen", r * 0.91f, r * 0.96f, 0.014f, cyan * 0.8f, 0f, 24, 0.45f);
+            panggung.gameObject.SetActive(false);
+            panggungPutar.gameObject.SetActive(false);
+
+            // bingkai garasi di depan jendela kota
+            var tiang = new Color(0.02f, 0.9f, 1.4f);
+            BarMirrored("TiangKiri", new Vector3(-5.6f, 1.9f, 8.4f), new Vector3(0.06f, 3.6f, 0.06f), tiang);
+            BarMirrored("TiangKanan", new Vector3(5.6f, 1.9f, 8.4f), new Vector3(0.06f, 3.6f, 0.06f), new Color(1.4f, 0.1f, 0.9f));
+            Bar("BalokAtas", new Vector3(0f, 3.75f, 8.4f), new Vector3(11.2f, 0.06f, 0.06f), tiang * 0.7f);
+        }
+
+        void Cincin(Transform induk, string nama, float dalam, float luar, float y, Color hdr, float mulai, int potong, float isi)
+        {
+            const int Ruas = 96;
+            int perPotong = Mathf.Max(1, Ruas / potong);
+            var v = new System.Collections.Generic.List<Vector3>();
+            var n = new System.Collections.Generic.List<Vector3>();
+            var tri = new System.Collections.Generic.List<int>();
+            for (int s = 0; s < potong; s++)
+            {
+                float a0 = mulai + Mathf.PI * 2f * s / potong, lebar = Mathf.PI * 2f / potong * isi;
+                for (int i = 0; i <= perPotong; i++)
+                {
+                    float a = a0 + lebar * i / perPotong;
+                    var arah = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                    v.Add(arah * dalam); v.Add(arah * luar); n.Add(Vector3.up); n.Add(Vector3.up);
+                    if (i == perPotong) continue;
+                    int b = v.Count - 2;
+                    tri.Add(b); tri.Add(b + 2); tri.Add(b + 1);
+                    tri.Add(b + 1); tri.Add(b + 2); tri.Add(b + 3);
+                }
+            }
+            var mesh = new Mesh { name = nama };
+            mesh.SetVertices(v); mesh.SetNormals(n); mesh.SetTriangles(tri, 0); mesh.RecalculateBounds();
+            var go = new GameObject(nama);
+            go.transform.SetParent(induk, false);
+            go.transform.localPosition = new Vector3(0f, y, 0f);
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var mr = go.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = CarMaterials.Emissive(nama, hdr);
+            mr.shadowCastingMode = ShadowCastingMode.Off;
         }
 
         void Bar(string name, Vector3 localPos, Vector3 size, Color hdr)

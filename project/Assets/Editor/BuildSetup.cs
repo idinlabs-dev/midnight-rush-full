@@ -10,8 +10,8 @@ public static class BuildSetup
 
     // Versi di satu tempat. VersionCode WAJIB naik setiap rilis agar APK baru
     // bisa menimpa versi lama tanpa uninstall (0.1.0=1, 0.1.1=2, 0.2.0=3, 0.2.1=4, 0.2.2=5).
-    const string AppVersion = "0.9.1";
-    const int AppVersionCode = 34;
+    const string AppVersion = "0.9.5";
+    const int AppVersionCode = 38;
     const string PackageId = "com.idin.midnightrush";
 
     public static void SetupProject()
@@ -282,7 +282,7 @@ public static class BuildSetup
     // Simulasi headless: fisika, drift, nitro, AI lap, posisi, finis, save.
     public static void SimTest()
     {
-        var spline = TrackBuilder.MakeSpline();
+        var spline = new Spline(MidnightRush.Arenas.ArenaDefs.Get(MidnightRush.Arenas.ArenaId.CikampekPurwakarta).controlPoints(), 48);
         Debug.Log($"SIM trackLength={spline.Length:F1}m samples={spline.Count}");
         bool ok = true;
 

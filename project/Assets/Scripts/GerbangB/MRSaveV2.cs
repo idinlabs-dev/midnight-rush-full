@@ -31,7 +31,7 @@ namespace MidnightRush
         public int races = 0;
         public int wins = 0;
         public int cameraMode = 0;       // 0 Medium 1 Kokpit
-        public int arenaIndex = 0;
+        public int arenaIndex = 4;   // Cikampek-Purwakarta, arena tunggal
         public int carIndex = 0;
 
         // ---- v2 ----
@@ -42,14 +42,17 @@ namespace MidnightRush
         public int bounty = 0;           // skor progres, tidak bisa dibelanjakan
 
         // ---- v3 (Gerbang C) ----
-        public bool[] rajaTerkalahkan;   // indeks = rank - 1 (Raja #15 -> 14)
+        public bool[] rajaTerkalahkan;   // indeks = rank - 1 (Raja #1 Mr. Idin -> 0)
+        // Mr. Idin The Dragon, Raja #1 terkuat pertama diduel. Field terpisah
+        // pembuka Dragon March.
+        public bool idinTerkalahkan;
 
         // ---- v4 (Gerbang E) ----
         public int[] turboPerCar;
         public float[] tuningGripDrift, tuningAkselTop, tuningNitro;
         public MRKonfigVisualMobil[] visualPerCar;
         public string[] partDimiliki;    // "indeksMobil:idPart"
-        public string distrikTerakhir = "distrik_kota";
+        public string distrikTerakhir = "distrik_cikampek";
         public string[] aktivitasSelesai;
         public string[] rekorId;
         public float[] rekorNilai;
@@ -89,10 +92,10 @@ namespace MidnightRush
 
     public class MRSaveStore
     {
-        public const int Versi = 7;
+        public const int Versi = 8;
         public const int JumlahRaja = 15;
         public static int JumlahMobil => Bootstrap.CarNames.Length;
-        public const int JumlahArena = 5;
+        public const int JumlahArena = 6;   // Cikampek(4) + Bukit Halimun(5); slot lama dipertahankan
         public const int TingkatMaks = 3;
         public const string NamaFile = "midnight-rush-save.json";
 
@@ -102,7 +105,7 @@ namespace MidnightRush
 
         public int KoinAwal = 3000;
         public int MobilAwal = 9;        // KENCANA SAGA (9 mobil pertama arsip museum)
-        public int[] CatBawaan = { 1, 6, 0, 5, 7, 2, 4, 2, 5, 3, 1, 4, 7, 5, 1, 5, 5, 6, 1, 2, 3, 1, 6, 0, 0, 2, 5, 1, 5, 5, 6, 1, 1, 6, 6, 5, 2, 5, 7, 6, 6, 7 };
+        public int[] CatBawaan = { 1, 6, 0, 5, 7, 2, 4, 2, 5, 3, 1, 4, 7, 5, 1, 5, 5, 6, 1, 2, 3, 1, 6, 0, 0, 2, 5, 1, 5, 5, 6, 1, 1, 6, 6, 5, 2, 5, 7, 6, 6, 7, 0 };
 
         public MRSumberMuat Sumber { get; private set; }
         public bool Dimigrasi { get; private set; }
@@ -121,8 +124,7 @@ namespace MidnightRush
             var d = new SaveData { version = Versi, coins = KoinAwal, level = 1, carIndex = MobilAwal };
             d.paintIndex = CatBawaan[MobilAwal];
             Normalisasi(d);
-            for (int i = Bootstrap.JumlahMobilLama; i < JumlahMobil; i++)
-                d.unlockedCars[i] = MREkonomi.Katalog == null || MREkonomi.Katalog.mobil[i].terbukaAwal;
+            MRMobilRaja.Sinkron(d);   // mobil raja terkunci sampai rajanya kalah
             return d;
         }
 
@@ -177,6 +179,27 @@ namespace MidnightRush
             if (d.version < 5) MigrasiV4(d);
             if (d.version < 6) MRSaveV6.Migrasi(d);
             if (d.version < 7) MRSaveV7.Migrasi(d);
+            if (d.version < 8) MigrasiV7(d);
+        }
+
+        // v7 -> v8: penomoran Blacklist dibetulkan. Identitas raja tetap:
+        // Mr. Idin lama #15 -> #1, Raka #14 -> #15, Dimas #13 -> #14, dst.
+        // Array progres/rematch dirotasi kanan satu supaya progres mengikuti
+        // identitas raja dan mobilnya, bukan nomor lamanya.
+        void MigrasiV7(SaveData d)
+        {
+            d.rajaTerkalahkan = RotasiRaja(d.rajaTerkalahkan);
+            d.rematchMenang = RotasiRaja(d.rematchMenang);
+            d.version = 8;
+        }
+
+        static T[] RotasiRaja<T>(T[] a)
+        {
+            if (a == null || a.Length != JumlahRaja) return a;
+            var b = new T[JumlahRaja];
+            b[0] = a[JumlahRaja - 1];
+            for (int i = 1; i < JumlahRaja; i++) b[i] = a[i - 1];
+            return b;
         }
 
         // v4 -> v5: hanya menambah field netral. Isi v4 (koin, mobil, rekor, damage) tidak disentuh.
@@ -200,7 +223,7 @@ namespace MidnightRush
         {
             d.turboPerCar = null; d.tuningGripDrift = d.tuningAkselTop = d.tuningNitro = null;
             d.visualPerCar = null; d.damageArea = null;
-            d.distrikTerakhir = "distrik_kota";
+            d.distrikTerakhir = "distrik_cikampek";
             d.version = 4;
         }
 
@@ -235,22 +258,24 @@ namespace MidnightRush
             d.coins = Mathf.Max(0, d.coins);
             d.wins = Mathf.Max(0, d.wins);
             d.rajaTerkalahkan = Pas(d.rajaTerkalahkan, JumlahRaja, i => false);
-            d.bounty = Mathf.Max(0, d.bounty);
+            d.bounty = 0;   // bounty dibuang total, field save lama dinolkan/diabaikan
             d.level = Mathf.Max(1, d.level);
             d.paintIndex = Mathf.Clamp(d.paintIndex, 0, Palette.Paints.Length - 1);
-            d.liveryIndex = Mathf.Clamp(d.liveryIndex, 0, Palette.LiveryNames.Length - 1);
+            d.liveryIndex = 0;   // livery/stiker dihapus: save lama dinolkan aman
             d.quality = Mathf.Clamp(d.quality, 0, Palette.QualityNames.Length - 1);
             d.cameraMode = Mathf.Clamp(d.cameraMode, 0, 1);
-            d.arenaIndex = Mathf.Clamp(d.arenaIndex, 0, JumlahArena - 1);
+            d.arenaIndex = Arenas.MRArenaResmi.Petakan(d.arenaIndex);   // 4/5 tetap, arena lama -> Cikampek
 
             // save lama 9 mobil: slot baru mengikuti terbukaAwal katalog (unlock tahap pengembangan)
             if (d.unlockedCars != null && d.unlockedCars.Length == Bootstrap.JumlahMobilLama)
                 d.unlockedCars = Pas(d.unlockedCars, JumlahMobil, i =>
                     MREkonomi.Katalog == null || MREkonomi.Katalog.mobil[i].terbukaAwal);
             d.unlockedCars = Pas(d.unlockedCars, JumlahMobil, i => false);
-            // UNLOCK PENGEMBANGAN (perintah Idin 31 Des 2026): semua mobil terbuka
-            for (int i = 0; i < JumlahMobil; i++) d.unlockedCars[i] = true;
-            d.pembukaSelesai = true;   // UNLOCK PENGEMBANGAN: Blacklist langsung terbuka
+            // Aturan Idin 1 Jan 2027: mobil raja tidak bisa dibeli, terbuka
+            // permanen sesudah rajanya kalah. Save lama aman: data per-mobil
+            // (upgrade/cat/koin) tidak disentuh, kunci mengikuti progres raja.
+            MRMobilRaja.Sinkron(d);
+            d.pembukaSelesai = true;   // Blacklist langsung terbuka
             d.upgradeMesin = Tingkat(d.upgradeMesin);
             d.upgradeBan = Tingkat(d.upgradeBan);
             d.upgradeRem = Tingkat(d.upgradeRem);
@@ -260,7 +285,7 @@ namespace MidnightRush
             for (int i = 0; i < JumlahMobil; i++)
             {
                 d.paintPerCar[i] = Mathf.Clamp(d.paintPerCar[i], 0, Palette.Paints.Length - 1);
-                d.liveryPerCar[i] = Mathf.Clamp(d.liveryPerCar[i], 0, Palette.LiveryNames.Length - 1);
+                d.liveryPerCar[i] = 0;   // livery/stiker dihapus
             }
             d.menangPertama = Pas(d.menangPertama, JumlahArena, i => false);
             d.turboPerCar = Tingkat(d.turboPerCar);
@@ -279,7 +304,7 @@ namespace MidnightRush
             d.aktivitasSelesai = d.aktivitasSelesai ?? new string[0];
             d.rekorId = d.rekorId ?? new string[0];
             d.rekorNilai = Pas(d.rekorNilai, d.rekorId.Length, i => 0f);
-            if (!MRDistrik.TryId(d.distrikTerakhir, out _)) d.distrikTerakhir = "distrik_kota";
+            if (!MRDistrik.TryId(d.distrikTerakhir, out _)) d.distrikTerakhir = "distrik_cikampek";
             d.damageArea = Pas(d.damageArea, JumlahMobil * 4, i => 0);
             for (int i = 0; i < d.damageArea.Length; i++) d.damageArea[i] = Mathf.Clamp(d.damageArea[i], 0, 3);
             d.kontrakGiliranTanggal = d.kontrakGiliranTanggal ?? "";
@@ -290,10 +315,8 @@ namespace MidnightRush
             // Museum Mobil: save lama yang menunjuk 9 mobil pertama (arsip)
             // dimigrasi ke mobil aktif padanannya; data per-mobil tidak digeser.
             if (MRMuseumMobil.IsArsip(d.carIndex))
-            {
                 d.carIndex = MRMuseumMobil.MigrasiIndeks(d.carIndex);
-                d.unlockedCars[d.carIndex] = true;
-            }
+            MRMobilRaja.Sinkron(d);
             if (!d.unlockedCars[d.carIndex])
             {
                 d.carIndex = MobilAwal;

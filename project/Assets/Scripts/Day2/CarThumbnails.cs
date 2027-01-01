@@ -36,6 +36,24 @@ namespace MidnightRush
             if (shown[i] != key && !queue.Contains(i)) queue.Enqueue(i);
         }
 
+        // daftar vertikal GARASI: target kedua untuk mobil yang sama
+        readonly Dictionary<int, RawImage> garasiTargets = new Dictionary<int, RawImage>();
+        public void RegisterGarasi(int index, RawImage target) { garasiTargets[index] = target; target.enabled = false; }
+        public void RequestGarasi(int i, int paint, int livery)
+        {
+            // sudah pernah difoto untuk layar lain: pakai lagi; belum ada foto: foto ulang
+            if (garasiTargets.TryGetValue(i, out var g) && g != null && g.texture == null)
+            {
+                if (shown[i] == paint + ":" + livery && targets[i] != null && targets[i].texture != null)
+                {
+                    g.texture = targets[i].texture;
+                    g.enabled = true;
+                }
+                else shown[i] = null;
+            }
+            Request(i, paint, livery);
+        }
+
         // dipakai setelah "BALIK ARAH MOBIL"
         public void Invalidate()
         {
@@ -61,9 +79,7 @@ namespace MidnightRush
             var rig = CarRig.Create("CarPlayer", Palette.Paints[paints[i]].col, liveries[i],
                 isPlayer: false, hero: true, modelKey: Bootstrap.CarModelKeys[i]);
             rig.gameObject.name = "ThumbMobil";   // awalan khusus: tidak ikut diberi lampu balap
-            MRPartRig.Terapkan(rig, MRPartVisual.Konfig(i));
-            MRStikerRig.Terapkan(rig, i);
-            MRModifRig.Terapkan(rig, MRGarasiPribadi.Konfig(i));
+            // modif body/stiker dihapus: thumbnail mobil polos + cat saja
             rig.transform.position = Booth;
             rig.transform.localScale = new Vector3(Bootstrap.CarScale[i, 0], Bootstrap.CarScale[i, 1], Bootstrap.CarScale[i, 2]);
             foreach (var p in rig.GetComponentsInChildren<ParticleSystem>(true)) p.gameObject.SetActive(false);
@@ -93,6 +109,11 @@ namespace MidnightRush
                 if (targets[i].texture != null) Destroy(targets[i].texture);
                 targets[i].texture = tex;
                 targets[i].enabled = true;
+            }
+            if (garasiTargets.TryGetValue(i, out var garasi) && garasi != null)
+            {
+                garasi.texture = tex;
+                garasi.enabled = true;
             }
             if (museumTargets.TryGetValue(i, out var museum) && museum != null)
             {

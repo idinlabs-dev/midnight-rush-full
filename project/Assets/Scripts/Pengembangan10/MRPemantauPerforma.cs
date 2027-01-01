@@ -61,7 +61,7 @@ namespace MidnightRush
             };
             BacaAndroid(p);
             Terakhir = p;
-            if (skenarioAktif.Contains("+heat3+traffic+hujan+ghost")) { SampelTerberat++; jumlahFpsTerberat += p.fps; }
+            if (skenarioAktif.Contains("+traffic+hujan+ghost")) { SampelTerberat++; jumlahFpsTerberat += p.fps; }
             string baris = MRUkurPerforma.BarisCsv(p);
             Debug.Log("[MR_PERF] " + baris);
             try

@@ -1,123 +1,104 @@
 {
-  "_catatan": "ANGKA SEMENTARA. Fase 4: beacon cyan, bengkel safe house tersebar, speedtrap tol (koin+bounty terpisah). splineS -1 = ukur/tempatkan sendiri.",
-  "aktivitas": [
-    {
-      "id": "beacon_kota_01",
-      "jenis": "beacon",
-      "distrik": "distrik_kota",
-      "splineS": -1,
-      "targetKmh": 0,
-      "hadiahKoin": 0,
-      "hadiahBounty": 0,
-      "misi": "kontrak"
-    },
-    {
-      "id": "bengkel_kota",
-      "jenis": "bengkel",
-      "distrik": "distrik_kota",
-      "splineS": -1,
-      "targetKmh": 0,
-      "hadiahKoin": 0,
-      "hadiahBounty": 0
-    },
-    {
-      "id": "bengkel_kampung",
-      "jenis": "bengkel",
-      "distrik": "distrik_kampung",
-      "splineS": -1,
-      "targetKmh": 0,
-      "hadiahKoin": 0,
-      "hadiahBounty": 0
-    },
-    {
-      "id": "speedtrap_tol_01",
-      "jenis": "speedtrap",
-      "distrik": "distrik_tol",
-      "splineS": -1,
-      "targetKmh": 180,
-      "hadiahKoin": 400,
-      "hadiahBounty": 300
-    },
-    {
-      "id": "speedtrap_tol_02",
-      "jenis": "speedtrap",
-      "distrik": "distrik_tol",
-      "splineS": -1,
-      "targetKmh": 210,
-      "hadiahKoin": 700,
-      "hadiahBounty": 500
-    },
-    {
-      "id": "beacon_tol_01",
-      "jenis": "beacon",
-      "distrik": "distrik_tol",
-      "splineS": -1,
-      "targetKmh": 0,
-      "hadiahKoin": 0,
-      "hadiahBounty": 0,
-      "misi": "sprint"
-    },
-    {
-      "id": "beacon_kampung_01",
-      "jenis": "beacon",
-      "distrik": "distrik_kampung",
-      "splineS": -1,
-      "targetKmh": 0,
-      "hadiahKoin": 0,
-      "hadiahBounty": 0,
-      "misi": "timetrial"
-    }
-  ],
-  "aktivitasLanjutan": [
-    {
-      "id": "drift_kota_01",
-      "jenis": "drift",
-      "distrik": "distrik_kota",
-      "nama": "DRIFT TARGET",
-      "targetSkor": 900,
-      "batasDetik": 60,
-      "jarakMeter": 0,
-      "hadiahKoin": 600
-    },
-    {
-      "id": "kru_kota_01",
-      "jenis": "kru",
-      "distrik": "distrik_kota",
-      "nama": "ESTAFET KRU",
-      "targetSkor": 0,
-      "batasDetik": 75,
-      "jarakMeter": 1500,
-      "hadiahKoin": 700
-    },
-    {
-      "id": "drag_tol_01",
-      "jenis": "drag",
-      "distrik": "distrik_tol",
-      "nama": "DUEL DRAG",
-      "targetSkor": 0,
-      "batasDetik": 14,
-      "jarakMeter": 600,
-      "hadiahKoin": 500
-    },
-    {
-      "id": "bersih_tol_01",
-      "jenis": "bersih",
-      "distrik": "distrik_tol",
-      "nama": "TANTANGAN BERSIH",
-      "targetSkor": 3,
-      "batasDetik": 75,
-      "jarakMeter": 1800,
-      "hadiahKoin": 500
-    },
-    {
-      "id": "kurir_kampung_01",
-      "jenis": "kurir",
-      "distrik": "distrik_kampung",
-      "nama": "KURIR BERISIKO",
-      "targetSkor": 0,
-      "batasDetik": 80,
-      "jarakMeter": 1200,
-      "hadiahKoin": 800
-    }
-  ]
+ "_catatan": "Aktivitas Jelajah Cikampek-Purwakarta: beacon sprint/time trial, bengkel, speedtrap (hadiah koin saja, bounty dibuang). splineS -1 = otomatis.",
+ "aktivitas": [
+  {
+   "id": "bengkel_cikampek",
+   "jenis": "bengkel",
+   "distrik": "distrik_cikampek",
+   "splineS": -1,
+   "targetKmh": 0,
+   "hadiahKoin": 0,
+   "hadiahBounty": 0
+  },
+  {
+   "id": "speedtrap_cikampek_01",
+   "jenis": "speedtrap",
+   "distrik": "distrik_cikampek",
+   "splineS": -1,
+   "targetKmh": 180,
+   "hadiahKoin": 400,
+   "hadiahBounty": 0
+  },
+  {
+   "id": "speedtrap_cikampek_02",
+   "jenis": "speedtrap",
+   "distrik": "distrik_cikampek",
+   "splineS": -1,
+   "targetKmh": 210,
+   "hadiahKoin": 700,
+   "hadiahBounty": 0
+  },
+  {
+   "id": "beacon_cikampek_01",
+   "jenis": "beacon",
+   "distrik": "distrik_cikampek",
+   "splineS": -1,
+   "targetKmh": 0,
+   "hadiahKoin": 0,
+   "hadiahBounty": 0,
+   "misi": "sprint"
+  },
+  {
+   "id": "beacon_cikampek2_01",
+   "jenis": "beacon",
+   "distrik": "distrik_cikampek",
+   "splineS": -1,
+   "targetKmh": 0,
+   "hadiahKoin": 0,
+   "hadiahBounty": 0,
+   "misi": "timetrial"
+  }
+ ],
+ "aktivitasLanjutan": [
+  {
+   "id": "drift_cikampek_01",
+   "jenis": "drift",
+   "distrik": "distrik_cikampek",
+   "nama": "DRIFT TARGET",
+   "targetSkor": 900,
+   "batasDetik": 60,
+   "jarakMeter": 0,
+   "hadiahKoin": 600
+  },
+  {
+   "id": "kru_cikampek_01",
+   "jenis": "kru",
+   "distrik": "distrik_cikampek",
+   "nama": "ESTAFET KRU",
+   "targetSkor": 0,
+   "batasDetik": 75,
+   "jarakMeter": 1500,
+   "hadiahKoin": 700
+  },
+  {
+   "id": "drag_cikampek_01",
+   "jenis": "drag",
+   "distrik": "distrik_cikampek",
+   "nama": "DUEL DRAG",
+   "targetSkor": 0,
+   "batasDetik": 14,
+   "jarakMeter": 600,
+   "hadiahKoin": 500
+  },
+  {
+   "id": "bersih_cikampek_01",
+   "jenis": "bersih",
+   "distrik": "distrik_cikampek",
+   "nama": "TANTANGAN BERSIH",
+   "targetSkor": 3,
+   "batasDetik": 75,
+   "jarakMeter": 1800,
+   "hadiahKoin": 500
+  },
+  {
+   "id": "kurir_cikampek2_01",
+   "jenis": "kurir",
+   "distrik": "distrik_cikampek",
+   "nama": "KURIR BERISIKO",
+   "targetSkor": 0,
+   "batasDetik": 80,
+   "jarakMeter": 1200,
+   "hadiahKoin": 800
+  }
+ ]
 }

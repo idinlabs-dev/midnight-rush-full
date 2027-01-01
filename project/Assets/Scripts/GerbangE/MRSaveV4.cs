@@ -54,9 +54,10 @@ namespace MidnightRush
                 if (e.checksum != Checksum(e.data)) { pesan = "Berkas rusak atau sudah diubah."; return false; }
                 if (e.data == null || !e.data.Contains("\"coins\"")) { pesan = "Isi save tidak lengkap."; return false; }
                 var d = GameSave.DariJson(e.data);
-                if (d == null || d.coins < 0 || d.bounty < 0) { pesan = "Isi save tidak wajar."; return false; }
+                if (d == null || d.coins < 0) { pesan = "Isi save tidak wajar."; return false; }
+                d.bounty = 0;   // bounty dibuang, field lama diabaikan
                 hasil = d;
-                pesan = $"Save v{e.versi}: {d.coins:N0} koin, bounty {d.bounty:N0}.";
+                pesan = $"Save v{e.versi}: {d.coins:N0} koin.";
                 return true;
             }
             catch (Exception) { pesan = "Berkas tidak bisa dibaca."; return false; }

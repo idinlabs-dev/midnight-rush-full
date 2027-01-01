@@ -17,15 +17,14 @@ namespace MidnightRush
             var s = p.syarat;
             if (s.terbuka) return true;
             var d = GameSave.Data;
-            return d.wins >= s.menangBalapan && d.bounty >= s.bounty && MisiSelesai(s.misiId);
+            return d.wins >= s.menangBalapan && MisiSelesai(s.misiId);   // syarat bounty dibuang
         }
 
         static bool MisiSelesai(string id)
         {
             if (string.IsNullOrEmpty(id)) return true;
             var d = GameSave.Data;
-            return (d.kontrakSulitSelesai != null && Array.IndexOf(d.kontrakSulitSelesai, id) >= 0)
-                || (d.aktivitasSelesai != null && Array.IndexOf(d.aktivitasSelesai, id) >= 0);
+            return d.aktivitasSelesai != null && Array.IndexOf(d.aktivitasSelesai, id) >= 0;
         }
 
         public static string TeksSyarat(MRPartModif p)
@@ -36,7 +35,6 @@ namespace MidnightRush
             var d = GameSave.Data;
             string t = "";
             if (s.menangBalapan > 0) t += $"Menang {s.menangBalapan} balapan ({Math.Min(d.wins, s.menangBalapan)}/{s.menangBalapan}). ";
-            if (s.bounty > 0) t += $"Bounty {s.bounty:N0} ({Math.Min(d.bounty, s.bounty):N0}). ";
             if (!string.IsNullOrEmpty(s.misiId)) t += $"Selesaikan {s.misiId}{(MisiSelesai(s.misiId) ? " (sudah)" : "")}. ";
             return t.Length > 0 ? t.Trim() : "Belum terbuka";
         }

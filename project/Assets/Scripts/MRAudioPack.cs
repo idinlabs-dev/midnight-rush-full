@@ -17,7 +17,7 @@ namespace MidnightRush
         static MRAudioPack instance;
         readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
         AudioSource sfx, voice;
-        AudioSource engIdle, engMid, engHigh, nitroLoop, screech, scrape, siren;
+        AudioSource engIdle, engMid, engHigh, nitroLoop, screech, scrape;   // sirine polisi dibuang
         readonly Queue<AudioClip> voiceQueue = new Queue<AudioClip>();
         bool racing;
         int lastArenaVoice = -1;
@@ -57,6 +57,10 @@ namespace MidnightRush
             foreach (var clip in Resources.LoadAll<AudioClip>("Audio"))
             {
                 if (clip == null) continue;
+                // audio polisi/bounty/heat dibuang: tidak di-preload, tidak dipanggil
+                string n = clip.name.ToLowerInvariant();
+                if (n.Contains("police") || n.Contains("siren") || n.Contains("bounty") || n.Contains("heat_up")
+                    || n.Contains("busted") || n.Contains("evaded") || n.Contains("dikepung")) continue;
                 clip.LoadAudioData();
                 clips[clip.name] = clip;
             }
@@ -70,13 +74,7 @@ namespace MidnightRush
             nitroLoop = MakeLoop("nitro_loop");
             screech = MakeLoop("tire_screech_loop");
             scrape = MakeLoop("wall_scrape_loop");
-            siren = MakeLoop("police_siren_loop");
-
-            // Gerbang C: sambungkan hook kejaran user ke sound pack.
-            MRAudioKejaran.Sirine = SirenSet;
-            MRAudioKejaran.Terdeteksi = PoliceDetected;
-            MRAudioKejaran.Lolos = Evaded;
-            MRAudioKejaran.Tertangkap = Busted;
+            // hook kejaran polisi dibuang: MRAudioKejaran tidak disambungkan
 
             Invoke(nameof(PlayIntro), 0.8f);
         }
@@ -159,21 +157,12 @@ namespace MidnightRush
             I.Voice("Selamat_datang_di_ruang_modifikasi_mobil_6_pk9r");
         }
 
-        // Narator arena: 0 Kota Neon, 1 Jalan Tol (tidak ada file narator),
-        // 2 Pegunungan, 3 Ngarai Gurun, 4 Cikampek-Purwakarta.
+        // Narator arena tunggal Cikampek-Purwakarta.
         public static void ArenaVoice(int arenaIdx)
         {
             var i = I;
             if (i.lastArenaVoice == arenaIdx && Time.time - i.lastArenaVoiceAt < 15f) return;
-            string name = arenaIdx switch
-            {
-                0 => "Bersiaplah_untuk_balap_di_arena_kota_neon_3_a5o2",
-                2 => "Bersiaplah_untuk_balap_di_arena_pegunungan_5_a832",
-                3 => "Bersiaplah_untuk_balap_di_arena_ngarai_gurun_1_4h9s",
-                4 => "Bersiaplah_untuk_balap_di_arena_cikampek-purwakarta_4_tpt2",
-                _ => null,
-            };
-            if (name == null) return;
+            string name = "Bersiaplah_untuk_balap_di_arena_cikampek-purwakarta_4_tpt2";
             i.lastArenaVoice = arenaIdx;
             i.lastArenaVoiceAt = Time.time;
             i.Voice(name);
@@ -200,14 +189,14 @@ namespace MidnightRush
         {
             var i = I;
             i.racing = false;
-            foreach (var s in new[] { i.engIdle, i.engMid, i.engHigh, i.nitroLoop, i.screech, i.scrape, i.siren })
+            foreach (var s in new[] { i.engIdle, i.engMid, i.engHigh, i.nitroLoop, i.screech, i.scrape })
                 if (s != null) { s.volume = 0f; s.Stop(); }
         }
 
         public static void SetRacePaused(bool paused)
         {
             var i = I;
-            foreach (var s in new[] { i.engIdle, i.engMid, i.engHigh, i.nitroLoop, i.screech, i.scrape, i.siren })
+            foreach (var s in new[] { i.engIdle, i.engMid, i.engHigh, i.nitroLoop, i.screech, i.scrape })
             {
                 if (s == null) continue;
                 if (paused) s.Pause();
@@ -261,39 +250,16 @@ namespace MidnightRush
                 I.Voice("selamatandajuarapertama_7_mkta");
             }
             else I.OneShot("race_finish_lose", 0.9f);
-            I.OneShot("bounty_gain", 0.8f); // hadiah koin finis
         }
 
-        // Polisi/heat Gerbang C: disambungkan ke MRAudioKejaran di Awake.
-        public static void SirenSet(bool nyala)
-        {
-            var i = I;
-            if (i.siren == null || i.siren.clip == null) return;
-            if (nyala) { if (!i.siren.isPlaying) i.siren.Play(); SetLoop(i.siren, 0.6f, 1f); }
-            else { i.siren.volume = 0f; i.siren.Stop(); }
-        }
-        public static void PoliceDetected()
-        {
-            HeatUp();
-            I.Voice("anda_dikepung_polisi_8_r5yt");
-        }
-        public static void PoliceChaseStart()
-        {
-            var i = I;
-            if (i.siren != null && i.siren.clip != null && !i.siren.isPlaying) i.siren.Play();
-            SetLoop(i.siren, 0.6f, 1f);
-            i.Voice("anda_dikepung_polisi_8_r5yt");
-        }
-        public static void HeatUp() => I.OneShot("heat_up_alert", 0.9f);
-        public static void Busted() { RaceStop(); I.OneShot("busted_sting", 1f); }
-        public static void Evaded()
-        {
-            var i = I;
-            if (i.siren != null) { i.siren.volume = 0f; i.siren.Stop(); }
-            i.OneShot("evaded_chime", 0.9f);
-            i.OneShot("bounty_gain", 0.8f);
-        }
-        public static void BountyGain() => I.OneShot("bounty_gain", 0.8f);
+        // Audio polisi/heat/bounty dibuang total: API lama jadi no-op.
+        public static void SirenSet(bool nyala) { }
+        public static void PoliceDetected() { }
+        public static void PoliceChaseStart() { }
+        public static void HeatUp() { }
+        public static void Busted() { }
+        public static void Evaded() { }
+        public static void BountyGain() { }
         public static void RivalSting() => I.OneShot("cutscene_rival_sting", 0.8f);
 
         // Kompatibilitas API lama: Play("UI/ui_click") / Play("suara/...").

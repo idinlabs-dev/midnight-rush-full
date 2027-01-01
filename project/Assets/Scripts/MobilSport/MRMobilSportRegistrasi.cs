@@ -52,7 +52,7 @@ namespace MidnightRush
                 if (!terlihat.Add(m.id)) masalah.Add("id ganda: " + m.id);
                 if (Array.IndexOf(Bootstrap.CarModelKeys, m.placeholderModelKey) < 0)
                     masalah.Add(m.id + ": placeholderModelKey tidak dikenal: " + m.placeholderModelKey);
-                if (!m.terbukaAwal)
+                if (!m.terbukaAwal && m.id != "dragon_march")
                     masalah.Add(m.id + ": terbukaAwal harus true tahap pengembangan (unlock)");
                 if (m.panjangM <= 0f || m.lebarM <= 0f || m.tinggiM <= 0f)
                     masalah.Add(m.id + ": dimensi target belum diisi");

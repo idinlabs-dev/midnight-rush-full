@@ -12,7 +12,7 @@ using UnityEngine.SceneManagement;
 
 namespace MidnightRush.Arenas
 {
-    public enum ArenaId { KotaSenja = 0, JalanTol = 1, Pegunungan = 2, NgaraiGurun = 3, CikampekPurwakarta = 4 }
+    public enum ArenaId { KotaSenja = 0, JalanTol = 1, Pegunungan = 2, NgaraiGurun = 3, CikampekPurwakarta = 4, BukitHalimun = 5 }
     public enum SideKind { CityKeep, TollGrass, MountainCliff, MountainDrop, CanyonWall }
 
     [Serializable]
@@ -64,106 +64,8 @@ namespace MidnightRush.Arenas
 
         static ArenaDef[] Build()
         {
-            var kota = new ArenaDef
-            {
-                id = ArenaId.KotaSenja, key = "kota_malam", displayName = "Kota Malam", subtitle = "Aspal basah • twilight",
-                useExistingScene = true, thumbTop = new Color(0.12f, 0.24f, 0.48f), thumbBottom = new Color(0.06f, 0.08f, 0.16f),
-                aiMaxSpeed = 48f,
-                light = new LightProfile
-                {
-                    sunEuler = new Vector3(16f, -145f, 0f), sunColor = new Color(0.62f, 0.74f, 1f), sunIntensity = 0.95f,
-                    skyTint = new Color(0.18f, 0.30f, 0.56f), skyGround = new Color(0.06f, 0.08f, 0.14f), skyExposure = 0.85f, sunSize = 0.025f, atmosphere = 1.2f,
-                    ambSky = new Color(0.24f, 0.34f, 0.56f), ambEquator = new Color(0.18f, 0.24f, 0.38f), ambGround = new Color(0.08f, 0.10f, 0.16f),
-                    fogColor = new Color(0.10f, 0.16f, 0.30f), fogDensity = 0.0028f, whiteBalance = -6f, shadowDistance = 70f, farClip = 750f
-                }
-            };
-            var tol = new ArenaDef
-            {
-                id = ArenaId.JalanTol, key = "jalan_tol", displayName = "Jalan Tol", subtitle = "Tol lebar • ±3,3 km",
-                halfWidth = 5.5f, shoulder = 3f, lanes = 3, centerYellow = false,
-                asphalt = new Color(0.42f, 0.42f, 0.44f), shoulderColor = new Color(0.31f, 0.31f, 0.31f), groundColor = new Color(0.33f, 0.42f, 0.22f),
-                innerSide = SideKind.TollGrass, outerSide = SideKind.TollGrass, guardrailInner = true, guardrailOuter = true,
-                aiMaxSpeed = 62f, aiLatAcc = 10f,
-                thumbTop = new Color(0.45f, 0.65f, 0.92f), thumbBottom = new Color(0.40f, 0.45f, 0.35f),
-                light = new LightProfile
-                {
-                    sunEuler = new Vector3(35f, -60f, 0f), sunColor = new Color(1f, 0.94f, 0.86f), sunIntensity = 1.7f,
-                    skyTint = new Color(0.45f, 0.62f, 0.85f), ambSky = new Color(0.60f, 0.70f, 0.88f), ambEquator = new Color(0.62f, 0.62f, 0.60f),
-                    ambGround = new Color(0.27f, 0.28f, 0.22f), fogColor = new Color(0.72f, 0.79f, 0.88f), fogDensity = 0.003f, whiteBalance = 3f
-                },
-                controlPoints = TollPoints
-            };
-            var gunung = new ArenaDef
-            {
-                id = ArenaId.Pegunungan, key = "pegunungan", displayName = "Pegunungan", subtitle = "Berkelok • pinus • ±2,6 km",
-                halfWidth = 4.5f, shoulder = 1f, lanes = 2, centerYellow = true,
-                asphalt = new Color(0.42f, 0.42f, 0.44f), shoulderColor = new Color(0.33f, 0.31f, 0.27f), groundColor = new Color(0.24f, 0.32f, 0.18f),
-                innerSide = SideKind.MountainCliff, outerSide = SideKind.MountainDrop, guardrailInner = false, guardrailOuter = true,
-                aiMaxSpeed = 40f, aiLatAcc = 8.5f,
-                thumbTop = new Color(0.95f, 0.70f, 0.45f), thumbBottom = new Color(0.20f, 0.30f, 0.18f),
-                light = new LightProfile
-                {
-                    sunEuler = new Vector3(11f, -108f, 0f), sunColor = new Color(1f, 0.72f, 0.38f), sunIntensity = 1.9f,
-                    skyTint = new Color(0.56f, 0.62f, 0.80f), skyGround = new Color(0.32f, 0.26f, 0.22f), skyExposure = 1.25f, sunSize = 0.055f, atmosphere = 1.35f,
-                    ambSky = new Color(0.58f, 0.62f, 0.78f), ambEquator = new Color(0.78f, 0.58f, 0.42f), ambGround = new Color(0.22f, 0.20f, 0.16f),
-                    fogColor = new Color(0.82f, 0.62f, 0.44f), fogDensity = 0.0038f, whiteBalance = 12f, shadowDistance = 85f, farClip = 800f
-                },
-                controlPoints = MountainPoints
-            };
-            var gurun = new ArenaDef
-            {
-                id = ArenaId.NgaraiGurun, key = "ngarai_gurun", displayName = "Ngarai Gurun", subtitle = "Ngarai batu merah • ±2,8 km",
-                halfWidth = 5f, shoulder = 1.5f, lanes = 2, centerYellow = true,
-                asphalt = new Color(0.36f, 0.32f, 0.28f), shoulderColor = new Color(0.70f, 0.56f, 0.40f), groundColor = new Color(0.74f, 0.58f, 0.40f),
-                innerSide = SideKind.CanyonWall, outerSide = SideKind.CanyonWall, guardrailInner = false, guardrailOuter = false,
-                aiMaxSpeed = 52f, aiLatAcc = 9f,
-                thumbTop = new Color(0.55f, 0.72f, 0.95f), thumbBottom = new Color(0.72f, 0.38f, 0.20f),
-                light = new LightProfile
-                {
-                    sunEuler = new Vector3(55f, -30f, 0f), sunColor = new Color(1f, 0.96f, 0.88f), sunIntensity = 1.9f,
-                    skyTint = new Color(0.50f, 0.66f, 0.88f), skyGround = new Color(0.55f, 0.45f, 0.36f),
-                    ambSky = new Color(0.62f, 0.72f, 0.88f), ambEquator = new Color(0.80f, 0.68f, 0.55f), ambGround = new Color(0.50f, 0.36f, 0.24f),
-                    fogColor = new Color(0.86f, 0.78f, 0.66f), fogDensity = 0.003f, whiteBalance = 8f
-                },
-                controlPoints = DesertPoints
-            };
-            return new[] { kota, tol, gunung, gurun, ArenaCikampekPurwakarta.Def() };
-        }
-
-        // ---- Bentuk trek (loop tertutup, berlawanan jarum jam dilihat dari atas)
-        static Vector3[] TollPoints()
-        {
-            int n = 48; var p = new Vector3[n]; float a = 650f, b = 230f, e = 3f;
-            for (int i = 0; i < n; i++)
-            {
-                float t = i / (float)n * Mathf.PI * 2f, c = Mathf.Cos(t), s = Mathf.Sin(t);
-                float x = a * Mathf.Sign(c) * Mathf.Pow(Mathf.Abs(c), 2f / e);
-                float z = b * Mathf.Sign(s) * Mathf.Pow(Mathf.Abs(s), 2f / e);
-                p[i] = new Vector3(x, 4f * Mathf.Sin(t * 2f), z);
-            }
-            return p;
-        }
-        static Vector3[] MountainPoints()
-        {
-            int n = 64; var p = new Vector3[n];
-            for (int i = 0; i < n; i++)
-            {
-                float t = i / (float)n * Mathf.PI * 2f;
-                float r = 330f * (1f + 0.26f * Mathf.Sin(5f * t) + 0.08f * Mathf.Sin(9f * t + 0.7f));
-                p[i] = new Vector3(r * Mathf.Cos(t), 15f + 13f * Mathf.Sin(2f * t + 0.4f), r * Mathf.Sin(t));
-            }
-            return p;
-        }
-        static Vector3[] DesertPoints()
-        {
-            int n = 48; var p = new Vector3[n];
-            for (int i = 0; i < n; i++)
-            {
-                float t = i / (float)n * Mathf.PI * 2f;
-                float r = 380f * (1f + 0.16f * Mathf.Sin(3f * t + 0.3f) + 0.07f * Mathf.Sin(7f * t));
-                p[i] = new Vector3(1.15f * r * Mathf.Cos(t), 2f * Mathf.Sin(3f * t), r * Mathf.Sin(t));
-            }
-            return p;
+            // Hanya dua arena resmi: Cikampek-Purwakarta + Bukit Halimun.
+            return new[] { ArenaCikampekPurwakarta.Def(), ArenaBukitHalimun.Def() };
         }
     }
 
@@ -174,9 +76,10 @@ namespace MidnightRush.Arenas
         public static event Action<ArenaId> Changed;
         public static ArenaId Selected
         {
-            get { int v = PlayerPrefs.GetInt(Key, 0); return Enum.IsDefined(typeof(ArenaId), v) ? (ArenaId)v : ArenaId.KotaSenja; }
+            get { return (ArenaId)MRArenaResmi.Petakan(PlayerPrefs.GetInt(Key, (int)ArenaId.CikampekPurwakarta)); }
             set
             {
+                value = (ArenaId)MRArenaResmi.Petakan((int)value);
                 PlayerPrefs.SetInt(Key, (int)value); PlayerPrefs.SetString(Key + "_KEY", ArenaDefs.Get(value).key); PlayerPrefs.Save();
                 Debug.Log($"[MR_ARENA] Arena dipilih & disimpan: {ArenaDefs.Get(value).displayName} ({(int)value})");
                 Changed?.Invoke(value);

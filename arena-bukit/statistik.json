@@ -1,0 +1,32 @@
+{
+ "panjang_km": 8.864,
+ "elevasi_start_m": 503,
+ "elevasi_finish_m": 987,
+ "elevasi_tertinggi_m": 1110,
+ "total_naik_m": 712,
+ "total_turun_m": 228,
+ "grade_rata_mutlak_persen": 10.6,
+ "grade_maks_persen": 28.4,
+ "hairpin": 3,
+ "tikungan_tajam": 18,
+ "definisi_tikungan": "perubahan arah dalam 40 m: hairpin >= 150 derajat, tajam 90-150 derajat",
+ "deviasi_maks_dari_osm_m": 0.77,
+ "jumlah_koordinat_osm": 752,
+ "segmen": 76,
+ "segitiga_total_lod0": 294258,
+ "segitiga_total_lod1": 61730,
+ "segitiga_segmen_lod0_maks": 4194,
+ "segitiga_terlihat_rata": 14713,
+ "segitiga_terlihat_maks": 24634,
+ "segitiga_lod0_per_material": {
+  "jalan": 10232,
+  "tanah": 37828,
+  "tebing": 12932,
+  "kayu": 10618,
+  "daun": 222602,
+  "plang": 46
+ },
+ "ukuran_segmen_total_byte": 10370840,
+ "start_s": 80.0,
+ "finish_s": 8892.1
+}

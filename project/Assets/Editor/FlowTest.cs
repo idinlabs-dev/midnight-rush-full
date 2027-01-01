@@ -272,7 +272,7 @@ public static class FlowTest
         if (arenaPanel != null) foreach (var tx in arenaPanel.GetComponentsInChildren<Text>(true))
             if (tx.text.Contains("TERKUNCI") || tx.text.Contains("SEGERA")) arenaLocked = true;
         Check(!arenaLocked, "Pilih Arena tanpa TERKUNCI/SEGERA");
-        for (int a = 0; a < 5; a++)
+        for (int a = 4; a < 6; a++)   // hanya Cikampek + Bukit Halimun
         {
             GameSave.Data.arenaIndex = a; GameSave.Store();
             boot.StartRace();
@@ -286,11 +286,9 @@ public static class FlowTest
             Check(banner, $"arena {a} banner_idin di start");
             Check(GameSave.Data.arenaIndex == a, $"arena {a} pilihan tersimpan");
         }
-        GameSave.Data.arenaIndex = 0; GameSave.Store(); boot.StartRace();
-        var bannerAfter = ((GameObject)Get(boot, "trackRoot")).transform.Find("BannerIdin")
-            .GetComponent<MeshRenderer>().sharedMaterial;
-        Check(bannerAfter.mainTexture != null && bannerAfter.mainTexture.name == "banner_idin",
-            "banner Kota Senja utuh");
+        GameSave.Data.arenaIndex = 0; GameSave.Store();   // save lama menunjuk arena yang dihapus
+        boot.StartRace();
+        Check(GameObject.Find("MR_Arena_cikampek_purwakarta") != null, "arena lama dipetakan ke Cikampek");
         playerRig.SetPaint(new Color(0.8f, 0.1f, 0.1f));
         Check(playerRig.Look.Paint.GetColor("_BaseColor").r > 0.5f, "SetPaint tetap live");
 

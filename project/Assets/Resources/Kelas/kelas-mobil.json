@@ -1,0 +1,21 @@
+{
+ "_catatan": "Balancing 16 mobil. Pasangan = [stok, upgrade maksimum]. kecepatan km/j = top speed nyata tanpa nitro, akselerasi m/s2. handling/grip/rem/nitro 0..100. kecepatan stok 0 = disamakan otomatis dengan maksimum tertinggi mobil lain (Dragon March). ANGKA AWAL, perlu dituning di HP.",
+ "mobil": [
+  {"id":"kencana_saga","kecepatan":[227,272],"akselerasi":[16,20.5],"handling":[76,92],"grip":[72,86],"rem":[74,88],"nitro":[66,86],"drift":68,"keahlian":"hematNitro","peran":"Nitro 25% lebih irit; lincah di Kota Neon"},
+  {"id":"banteng_v8","kecepatan":[258,306],"akselerasi":[18.5,23.5],"handling":[56,70],"grip":[58,76],"rem":[62,80],"nitro":[78,92],"drift":82,"keahlian":"ledakanNitro","peran":"Dorongan nitro +20%; raja lintasan lurus murah"},
+  {"id":"arjuna_hyper","kecepatan":[291,334],"akselerasi":[20,23.8],"handling":[74,86],"grip":[84,93],"rem":[88,95],"nitro":[92,97],"drift":55,"keahlian":"","peran":"Hypercar termurah; kecepatan tinggi serba bisa"},
+  {"id":"rimba_rally","kecepatan":[221,258],"akselerasi":[17,21],"handling":[74,90],"grip":[90,99],"rem":[80,92],"nitro":[60,78],"drift":64,"keahlian":"medanKasar","peran":"Grip +12% di Ngarai Gurun"},
+  {"id":"senja_drift","kecepatan":[228,274],"akselerasi":[15.5,20.5],"handling":[80,95],"grip":[52,68],"rem":[70,84],"nitro":[74,92],"drift":95,"keahlian":"driftNitro","peran":"Drift mengisi nitro 2x lebih cepat"},
+  {"id":"toro_revuelto","kecepatan":[288,324],"akselerasi":[21,24],"handling":[76,86],"grip":[90,95],"rem":[94,97],"nitro":[95,98],"drift":55,"keahlian":"","peran":"Akselerasi dan nitro kuat"},
+  {"id":"veloce_sf90","kecepatan":[283,318],"akselerasi":[21,24.2],"handling":[80,90],"grip":[90,96],"rem":[94,98],"nitro":[96,98],"drift":52,"keahlian":"","peran":"Akselerasi buas, keluar tikungan cepat"},
+  {"id":"alsace_chiron","kecepatan":[325,356],"akselerasi":[21.5,23.5],"handling":[66,76],"grip":[88,93],"rem":[92,96],"nitro":[98,99],"drift":45,"keahlian":"","peran":"Top speed besar, berat di tikungan"},
+  {"id":"albion_senna","kecepatan":[275,308],"akselerasi":[20,23],"handling":[90,98],"grip":[94,99],"rem":[96,100],"nitro":[90,94],"drift":50,"keahlian":"","peran":"Spesialis tikungan dan rem"},
+  {"id":"stuttgart_gt3rs","kecepatan":[250,286],"akselerasi":[19,22.5],"handling":[92,99],"grip":[95,100],"rem":[96,99],"nitro":[84,90],"drift":58,"keahlian":"","peran":"Handling terbaik untuk trek teknis"},
+  {"id":"toro_sto","kecepatan":[260,298],"akselerasi":[19.5,23],"handling":[87,96],"grip":[92,97],"rem":[94,98],"nitro":[88,93],"drift":55,"keahlian":"","peran":"Track GT seimbang"},
+  {"id":"stuttgart_amg_one","kecepatan":[290,328],"akselerasi":[21,24.5],"handling":[86,95],"grip":[94,98],"rem":[96,99],"nitro":[97,99],"drift":50,"keahlian":"","peran":"Teknologi formula: seimbang di semua stat"},
+  {"id":"albion_valkyrie","kecepatan":[291,332],"akselerasi":[21,24.6],"handling":[90,98],"grip":[96,100],"rem":[97,100],"nitro":[97,99],"drift":48,"keahlian":"","peran":"Aero ekstrem: tikungan cepat"},
+  {"id":"arjuna_jesko","kecepatan":[349,378],"akselerasi":[21.5,24.4],"handling":[72,82],"grip":[90,94],"rem":[94,97],"nitro":[99,100],"drift":50,"keahlian":"","peran":"Raja top speed di luar Dragon March"},
+  {"id":"veloce_huayra","kecepatan":[304,340],"akselerasi":[20.5,23.6],"handling":[78,88],"grip":[88,94],"rem":[92,96],"nitro":[96,98],"drift":54,"keahlian":"","peran":"Grand tourer cepat"},
+  {"id":"dragon_march","kecepatan":[0,420],"akselerasi":[25,27],"handling":[88,98],"grip":[96,100],"rem":[97,100],"nitro":[100,100],"drift":60,"keahlian":"","peran":"Hadiah Mr. Idin The Dragon; mobil terhebat"}
+ ]
+}

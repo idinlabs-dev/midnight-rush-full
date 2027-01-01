@@ -1,7 +1,7 @@
 // =============================================================================
-//  Pengembangan 9 (F9): part swap per area + EKSPERIMEN deformasi satu mobil.
-//  Fondasi E10 (MRDamageBodi 4 area, repair) tidak diganti. Penalti performa
-//  hanya bila opsi dinyalakan pemain, dibatasi MRDamageBodi.PenaltiMaks.
+//  Pengembangan 9 (F9): part swap + deformasi DIMATIKAN TOTAL atas perintah
+//  Idin (1 Jan 2027), sejalan MRDamageBodi.Aktif = false. Semua fungsi
+//  mengembalikan nilai netral; API dipertahankan supaya pemanggil aman.
 // =============================================================================
 using System;
 using UnityEngine;
@@ -11,7 +11,7 @@ namespace MidnightRush
     [Serializable]
     public class MRDamageLanjutData
     {
-        public bool deformasiAktif = true;
+        public bool deformasiAktif = false;
         public int eksperimenDeformasiMobilIndeks = 6;
         public float dalamPerTingkat = 0.035f;     // meter
         public int maksVertex = 80000;
@@ -19,18 +19,11 @@ namespace MidnightRush
 
     public static class MRDamageLanjut
     {
-        public static bool PerluPartSwap(MRTingkatDamage t) => t >= MRTingkatDamage.Sedang;
+        public static bool PerluPartSwap(MRTingkatDamage t) => false;
 
-        public static float Penalti(bool opsiPerformaAktif, int[] damageArea, int carIndex)
-        {
-            if (!opsiPerformaAktif || damageArea == null) return 1f;
-            int n = 0;
-            for (int i = 0; i < 4; i++) n += damageArea[carIndex * 4 + i];
-            return 1f - Mathf.Min(MRDamageBodi.PenaltiMaks, n * 0.01f);
-        }
+        public static float Penalti(bool opsiPerformaAktif, int[] damageArea, int carIndex) => 1f;
 
-        public static bool BolehDeformasi(MRDamageLanjutData d, int car, int jumlahVertex) =>
-            d != null && d.deformasiAktif && car == d.eksperimenDeformasiMobilIndeks && jumlahVertex <= d.maksVertex;
+        public static bool BolehDeformasi(MRDamageLanjutData d, int car, int jumlahVertex) => false;
 
         static float Bobot(float u)   // 0 di 55% setengah-ukuran, 1 di tepi
         {
@@ -43,12 +36,15 @@ namespace MidnightRush
                                  MRTingkatDamage[] area, float dalam, out float dx, out float dz)
         {
             dx = 0f; dz = 0f;
+            return;   // deformasi mati: vertex tidak pernah digeser
+#pragma warning disable CS0162
             if (setengahLebar <= 0f || setengahPanjang <= 0f || area == null) return;
             float ux = x / setengahLebar, uz = z / setengahPanjang;
             dz -= Bobot(uz) * (int)area[(int)MRAreaDamage.Depan] * dalam;
             dz += Bobot(-uz) * (int)area[(int)MRAreaDamage.Belakang] * dalam;
             dx -= Bobot(ux) * (int)area[(int)MRAreaDamage.Kanan] * dalam;
             dx += Bobot(-ux) * (int)area[(int)MRAreaDamage.Kiri] * dalam;
+#pragma warning restore CS0162
         }
     }
 }

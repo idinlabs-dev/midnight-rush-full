@@ -4,17 +4,23 @@
 // =============================================================================
 using UnityEngine;
 using UnityEngine.UI;
+using MidnightRush.Arenas;
 
 namespace MidnightRush
 {
     public partial class Bootstrap
     {
-        // arena yang benar-benar dipakai; Jelajah tidak menimpa pilihan arena di save
-        int ArenaAktif => MRGerbangB.SedangJelajah ? MRDistrik.ArenaBasis(MRDistrik.Aktif)
-            : duelAktif && rajaDuel != null ? rajaDuel.arena
-            : kelasAktif != null ? kelasAktif.arena
-            : tantangan != MRJenisTantangan.Tidak ? ArenaTantangan
-            : Mathf.Clamp(GameSave.Data.arenaIndex, 0, 4);
+        // Dua arena resmi. Jelajah Cikampek (bengkel/traffic) tetap Cikampek;
+        // Jelajah Halimun bebas di Bukit; duel/kelas/tantangan mengikuti datanya
+        // (dipetakan, arena lama -> Cikampek); balap biasa mengikuti pilihan.
+        int ArenaAktif => jelajahHalimun ? MRArenaResmi.Bukit
+            : MRGerbangB.SedangJelajah ? ArenaCikampek
+            : MRArenaResmi.Petakan(duelAktif && rajaDuel != null ? rajaDuel.arena
+                : kelasAktif != null ? kelasAktif.arena
+                : tantangan != MRJenisTantangan.Tidak ? ArenaTantangan
+                : GameSave.Data.arenaIndex);
+        static readonly int[] KartuArena = { MRArenaResmi.Cikampek, MRArenaResmi.Bukit };
+        int ArenaDipilih => MRArenaResmi.Petakan(GameSave.Data.arenaIndex);
 
         MRCutscene cutscene;
         MRTraffic traffic;
@@ -45,7 +51,7 @@ namespace MidnightRush
             AICar raja = null;
             foreach (var a in aiCars) if (raja == null || a.Skill > raja.Skill) raja = a;
             var data = MRCutscene.Data;
-            var info = data != null && data.arena != null && arena < data.arena.Length ? data.arena[arena] : null;
+            var info = data != null && data.arena != null && data.arena.Length > 0 ? data.arena[0] : null;
             string judul = info != null ? info.misi : ArenaNames[arena].ToUpper();
             string sub = info != null && raja != null ? info.raja + "  •  " + CarNames[raja.CarIndex] : "";
 
@@ -84,9 +90,10 @@ namespace MidnightRush
         readonly GameObject[] gembok = new GameObject[CarNames.Length];
         readonly Text[] gembokTeks = new Text[CarNames.Length];
 
-        int MobilDilihat => pratinjau >= 0 ? pratinjau : Mathf.Clamp(GameSave.Data.carIndex, 0, CarNames.Length - 1);
-        int CatDilihat => pratinjau >= 0 ? CarPaintDef[pratinjau] : GameSave.Data.paintIndex;
-        int LiveryDilihat => pratinjau >= 0 ? 0 : GameSave.Data.liveryIndex;
+        bool DiPameran => screen == Screen.Pameran && pameranIdx >= 0;
+        int MobilDilihat => DiPameran ? pameranIdx : pratinjau >= 0 ? pratinjau : Mathf.Clamp(GameSave.Data.carIndex, 0, CarNames.Length - 1);
+        int CatDilihat => DiPameran ? GameSave.Data.paintPerCar[pameranIdx] : pratinjau >= 0 ? CarPaintDef[pratinjau] : GameSave.Data.paintIndex;
+        int LiveryDilihat => DiPameran ? GameSave.Data.liveryPerCar[pameranIdx] : pratinjau >= 0 ? 0 : GameSave.Data.liveryIndex;
 
         void SetPratinjau(int idx)
         {
@@ -104,8 +111,9 @@ namespace MidnightRush
             BuildShowroom();
             bool layarGarasi = screen == Screen.Mobil || screen == Screen.Garasi || screen == Screen.Modif
                 || screen == Screen.Stiker || screen == Screen.Toko || screen == Screen.Pribadi;
-            stage.SetFraming(garage: layarGarasi);
-            stage.gameObject.SetActive(screen == Screen.Menu || layarGarasi);
+            stage.SetPameran(screen == Screen.Pameran);
+            stage.SetFraming(garage: layarGarasi, tengah: screen == Screen.Garasi || screen == Screen.Pameran);
+            stage.gameObject.SetActive(screen == Screen.Menu || screen == Screen.Pameran || screen == Screen.Blacklist || layarGarasi);
             if (stage.gameObject.activeSelf) stage.ApplyRoomSettings();
         }
 
@@ -136,10 +144,17 @@ namespace MidnightRush
         void TombolPakaiMobil()
         {
             int i = MobilDilihat;
+            if (MRMobilRaja.RankUntukMobil(i) > 0 && !MREkonomi.SudahTerbuka(i))
+            {
+                // mobil raja tidak dijual: terbuka sesudah rajanya kalah
+                if (!DiBengkel) { SetPratinjau(-1); Show(Screen.Blacklist); }
+                else mobilArenaText.text = MRMobilRaja.PesanKunci(i);
+                return;
+            }
             if (!MREkonomi.SudahTerbuka(i))
             {
                 int harga = MREkonomi.Harga(i);
-                if (GameSave.Data.coins >= harga && konfirmasiBeli != i)
+                if (i != MRDragonMarch.Indeks && GameSave.Data.coins >= harga && konfirmasiBeli != i)
                 {
                     konfirmasiBeli = i;
                     tombolPakaiText.text = $"YAKIN? {harga:N0}";
@@ -172,12 +187,14 @@ namespace MidnightRush
                 if (gembok[i] == null) continue;
                 bool terkunci = !MREkonomi.SudahTerbuka(i);
                 gembok[i].SetActive(terkunci);
-                if (terkunci) gembokTeks[i].text = $"TERKUNCI\n● {MREkonomi.Harga(i):N0}";
+                if (terkunci) gembokTeks[i].text = MRMobilRaja.RankUntukMobil(i) > 0
+                    ? $"TERKUNCI\nKALAHKAN RAJA #{MRMobilRaja.RankUntukMobil(i)}"
+                    : $"TERKUNCI\n● {MREkonomi.Harga(i):N0}";
             }
             if (tombolPakaiText == null) return;
             int car = MobilDilihat;
-            tombolPakaiText.text = !MREkonomi.SudahTerbuka(car) ? $"BELI — {MREkonomi.Harga(car):N0}"
-                : MRHeatPerMobil.Ditahan(car) ? "DITAHAN — TEBUS  ▶"
+            tombolPakaiText.text = !MREkonomi.SudahTerbuka(car) ? (MRMobilRaja.RankUntukMobil(car) > 0
+                    ? $"TANTANG RAJA #{MRMobilRaja.RankUntukMobil(car)}  ▶" : $"BELI — {MREkonomi.Harga(car):N0}")
                 : DiBengkel ? "PAKAI DI BENGKEL  ▶" : "GUNAKAN MOBIL  ▶";
         }
 
@@ -187,10 +204,9 @@ namespace MidnightRush
             player.MaxSpeed = CarStats[ci, 0];
             player.Accel = CarStats[ci, 1];
             // Pengembangan 11: satu pintu (upgrade + turbo/tuning + part + stance)
-            MRUpgradePerforma.PermukaanKasar = ArenaAktif == 3;   // Ngarai Gurun
+            MRUpgradePerforma.PermukaanKasar = false;
             MRUpgradePerforma.Terapkan(player, ci);
-            // penalti damage hanya bila opsi pemain aktif (atau data E10 memaksa)
-            player.MaxSpeed *= MRDamageLanjut.Penalti(GameSave.Data.opsiPenaltiDamage || !damageData.modeVisualSaja, GameSave.Data.damageArea, ci);
+            // fitur kerusakan mati: tidak ada penalti performa karena tabrakan
         }
 
         // ================= Garasi: tab cat / upgrade =================
@@ -200,44 +216,21 @@ namespace MidnightRush
         readonly Text[] upgradeTombol = new Text[4];
         int konfirmasiUpgrade = -1;
 
-        void BuildGarasiGerbangB(Transform p)
+
+
+        string PratinjauUpgrade(int car, MRKategoriUpgrade k, int level)
         {
-            var back = p.Find("Btn_‹ KEMBALI");
-            if (back != null) garasiKembaliText = back.GetComponentInChildren<Text>();
-
-            Btn(p, "CAT & LIVERY", new Vector2(0.63f, 0.835f), new Vector2(0.795f, 0.835f),
-                new Vector2(0, -28), new Vector2(0, 28), () => TabGarasi(false), false, 26);
-            Btn(p, "UPGRADE", new Vector2(0.805f, 0.835f), new Vector2(0.97f, 0.835f),
-                new Vector2(0, -28), new Vector2(0, 28), () => TabGarasi(true), true, 26);
-            Btn(p, "PILIH MOBIL", new Vector2(0.64f, 0.165f), new Vector2(0.945f, 0.165f),
-                new Vector2(0, -36), new Vector2(0, 36), () => Show(Screen.Mobil), true, 34);
-            garasiMobilText = Txt(p, "", 40, Color.white, TextAnchor.MiddleCenter,
-                new Vector2(0.05f, 0.1f), new Vector2(0.55f, 0.1f), new Vector2(0, -30), new Vector2(0, 30));
-
-            var rt = Rect(p, "IsiUpgrade", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            isiUpgrade = rt.gameObject;
-            for (int i = 0; i < 4; i++)
-            {
-                int idx = i;
-                float y = 0.725f - i * 0.138f;
-                upgradeInfo[i] = Txt(rt, "", 26, Color.white, TextAnchor.MiddleLeft,
-                    new Vector2(0.635f, y), new Vector2(0.83f, y), new Vector2(0, -52), new Vector2(0, 52), italic: false);
-                var b = Btn(rt, "Upgrade" + i, new Vector2(0.835f, y), new Vector2(0.965f, y),
-                    new Vector2(0, -38), new Vector2(0, 38), () => TombolUpgrade((MRKategoriUpgrade)idx), true, 24);
-                upgradeTombol[i] = b.GetComponentInChildren<Text>();
-            }
-            garasiPesan = Txt(rt, "", 26, Palette.Gold, TextAnchor.MiddleCenter,
-                new Vector2(0.63f, 0.228f), new Vector2(0.97f, 0.228f), new Vector2(0, -30), new Vector2(0, 30), italic: false);
-            isiUpgrade.SetActive(false);
-        }
-
-        void TabGarasi(bool upgrade)
-        {
-            isiCat.SetActive(!upgrade);
-            isiUpgrade.SetActive(upgrade);
-            konfirmasiUpgrade = -1;
-            garasiPesan.text = "";
-            RefreshGarasiGerbangB();
+            var def = MRKelasMobil.Cari(CarModelKeys[car]);
+            if (def == null) return MRUpgrade.Pratinjau(CarStats[car, 0], CarStats[car, 1], k, level);
+            var pasang = MRUpgradePerforma.PasangKelas(car, MRGarasiPribadi.Konfig(car));
+            if (k == MRKategoriUpgrade.Mesin) pasang.mesin = level;
+            else if (k == MRKategoriUpgrade.Ban) pasang.ban = level;
+            else if (k == MRKategoriUpgrade.Rem) pasang.rem = level;
+            else pasang.nitro = level;
+            var s = MRKelasMobil.Hitung(def, pasang);
+            return k == MRKategoriUpgrade.Mesin ? $"{s.kecepatan:0} km/j"
+                : k == MRKategoriUpgrade.Ban ? $"grip {s.grip:0}"
+                : k == MRKategoriUpgrade.Rem ? $"rem {s.rem:0}" : $"nitro {s.nitro:0}";
         }
 
         void TombolUpgrade(MRKategoriUpgrade k)
@@ -262,32 +255,5 @@ namespace MidnightRush
             garasiPesan.text = pesan;
         }
 
-        void RefreshGarasiGerbangB()
-        {
-            if (garasiMobilText == null) return;
-            int car = Mathf.Clamp(GameSave.Data.carIndex, 0, CarNames.Length - 1);
-            garasiMobilText.text = CarNames[car];
-            // di dalam bengkel tidak ada jalan pintas ke balapan: keluar dulu
-            if (tombolBalapGarasi != null) tombolBalapGarasi.SetActive(!DiBengkel);
-            if (garasiKembaliText != null) garasiKembaliText.text = DiBengkel ? "‹ KELUAR" : "‹ KEMBALI";
-            for (int i = 0; i < 4; i++)
-            {
-                var k = (MRKategoriUpgrade)i;
-                int lv = MRUpgrade.Level(car, k);
-                string kini = MRUpgrade.Pratinjau(CarStats[car, 0], CarStats[car, 1], k, lv);
-                string lanjut = lv < MRUpgrade.TingkatMaks
-                    ? " → " + MRUpgrade.Pratinjau(CarStats[car, 0], CarStats[car, 1], k, lv + 1) : "";
-                upgradeInfo[i].text = $"{k.ToString().ToUpper()}  {new string('■', lv)}{new string('□', MRUpgrade.TingkatMaks - lv)}\n"
-                    + $"{MRUpgrade.NamaTingkat[lv]}\n{kini}{lanjut}";
-                int harga = MRUpgrade.HargaBerikutnya(car, k);
-                upgradeTombol[i].text = harga < 0 ? "MAKS" : konfirmasiUpgrade == i ? "YAKIN?" : $"● {harga:N0}";
-            }
-        }
-
-        void KembaliDariGarasi()
-        {
-            if (DiBengkel) { if (!TolakMobilDitahan()) KeluarBengkel(); }
-            else Show(Screen.Menu);
-        }
     }
 }

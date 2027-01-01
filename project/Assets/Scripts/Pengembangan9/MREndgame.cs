@@ -1,5 +1,5 @@
 // =============================================================================
-//  Pengembangan 9 (F1+F3): endgame setelah Raja #1 — rematch dan kontrak sulit.
+//  Pengembangan 9 (F1+F3): endgame setelah semua Raja #1..#15 tumbang — rematch.
 //  Satu sesi = satu klaim (token). Gagal menyimpan = perubahan dibatalkan.
 //  Data: Resources/Pengembangan9/endgame.json (angka sementara, tuning HP).
 // =============================================================================
@@ -24,8 +24,8 @@ namespace MidnightRush
         public float pengaliSkillRematchMaks = 1.10f;
         public float rasioHadiahRematchAwal = 0.5f;
         public float rasioHadiahRematchLantai = 0.15f;
-        public int hadiahKontrakSulitKoin = 4000;
-        public int hadiahKontrakSulitBounty = 2500;
+        public int hadiahKontrakSulitKoin = 0;    // kontrak kejaran dibuang
+        public int hadiahKontrakSulitBounty = 0;
         public float rasioUlangKontrakSulit = 0.3f;
         public MRKontrakSulitData[] kontrakSulit;
     }
@@ -44,13 +44,14 @@ namespace MidnightRush
         public static MREndgameData Muat()
         {
             data = MRP9Data.Muat<MREndgameData>("endgame");
-            data.kontrakSulit = data.kontrakSulit ?? new MRKontrakSulitData[0];
+            data.kontrakSulit = new MRKontrakSulitData[0];   // kontrak sulit/kejaran dibuang
+            data.hadiahKontrakSulitKoin = 0; data.hadiahKontrakSulitBounty = 0;
             return data;
         }
 
         public static bool RematchTerbuka(int rank) =>
             rank >= 1 && rank <= MRRajaPenuh.Jumlah && MRProgresKarier.Terkalahkan(rank);
-        public static bool EndgameTerbuka() => MRProgresKarier.Terkalahkan(1);
+        public static bool EndgameTerbuka() => MRKarierLanjut.RankBerikutnya() == 0;
         public static int Menang(int rank) =>
             rank >= 1 && rank <= MRRajaPenuh.Jumlah ? GameSave.Data.rematchMenang[rank - 1] : 0;
 
@@ -96,43 +97,13 @@ namespace MidnightRush
             return true;
         }
 
-        // ---------------- kontrak sulit ----------------
-        static int sesiSulit, sulitSelesai;
-        static MRKontrakSulitData sulit;
-
-        public static int MulaiKontrakSulit(MRKontrakSulitData k)
-        {
-            if (k == null || !EndgameTerbuka()) return 0;
-            sulit = k;
-            return ++sesiSulit;
-        }
-
-        public static string Syarat(MRKontrakSulitData k) =>
-            $"Heat {k.HeatMulai} • dikejar {k.Target:0} dtk lalu lolos" +
-            (k.roadblock > 0 ? $" • lewati {k.roadblock} roadblock" : "");
-
-        // false = token basi/terpakai atau gagal menyimpan (boleh diulang bila gagal simpan)
+        // ---------------- kontrak sulit: dibuang total ----------------
+        public static int MulaiKontrakSulit(MRKontrakSulitData k) => 0;
+        public static string Syarat(MRKontrakSulitData k) => "";
         public static bool SelesaikanKontrakSulit(int token, bool lolos, float durasi, int roadblockLewat, out MRHasilKontrakSulit h)
         {
             h = new MRHasilKontrakSulit();
-            if (token == 0 || token != sesiSulit || token == sulitSelesai) return false;
-            if (!lolos) h.alasan = "Tertangkap";
-            else if (durasi < sulit.Target) h.alasan = $"Durasi kurang {sulit.Target - durasi:0} dtk";
-            else if (roadblockLewat < sulit.roadblock) h.alasan = $"Roadblock kurang {sulit.roadblock - roadblockLewat}";
-            if (h.alasan.Length > 0) { sulitSelesai = token; return true; }
-
-            var s = GameSave.Data;
-            bool pertama = Array.IndexOf(s.kontrakSulitSelesai, sulit.id) < 0;
-            float rasio = pertama ? 1f : Mathf.Clamp01(Data.rasioUlangKontrakSulit);
-            int koin = Mathf.RoundToInt(Data.hadiahKontrakSulitKoin * rasio);
-            int bounty = Mathf.RoundToInt(Data.hadiahKontrakSulitBounty * rasio);
-            var lama = s.kontrakSulitSelesai;
-            s.coins += koin; s.bounty += bounty;
-            if (pertama) s.kontrakSulitSelesai = MRSaveV4.Tambah(lama, sulit.id);
-            if (!GameSave.Store()) { s.coins -= koin; s.bounty -= bounty; s.kontrakSulitSelesai = lama; return false; }
-            sulitSelesai = token;
-            h.berhasil = true; h.pertama = pertama; h.koin = koin; h.bounty = bounty;
-            return true;
+            return false;   // tidak memberi/mengambil koin maupun bounty
         }
     }
 }

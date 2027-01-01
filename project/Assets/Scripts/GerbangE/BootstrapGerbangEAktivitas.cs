@@ -98,11 +98,11 @@ namespace MidnightRush
             foreach (var a in MRAktivitasJelajah.Katalog.aktivitas)
             {
                 if (a.distrik != id) continue;
-                if (a.jenis == "beacon")
+                if (a.jenis == "beacon" && (a.misi == "sprint" || a.misi == "timetrial"))   // beacon kontrak kejaran dibuang
                 {
                     var t = TambahTitik(JenisTitik.Beacon, MRAktivitasJelajah.PosisiS(a.splineS, 0.13f + 0.5f * beacon++, spline.Length), Palette.Cyan);
                     t.aktivitas = a;
-                    Pilar(t.s, Palette.Cyan, a.misi == "sprint" ? "SPRINT A-B" : a.misi == "timetrial" ? "TIME TRIAL" : "KONTRAK KEJARAN");
+                    Pilar(t.s, Palette.Cyan, a.misi == "sprint" ? "SPRINT A-B" : "TIME TRIAL");
                 }
                 else if (a.jenis == "speedtrap")
                 {
@@ -124,7 +124,7 @@ namespace MidnightRush
             {
                 var t = TambahTitik(JenisTitik.Bergilir, PanjangS(spline.Length * 0.94f), Color.white);
                 t.lanjut = MRAktivitasLanjut.Bergilir(daftar.ToArray(), MRAktivitasLanjut.Hari(), GameSave.Data.kontrakGiliranKe);
-                Pilar(t.s, Color.white, "KONTRAK HARIAN");
+                Pilar(t.s, Color.white, "MISI HARIAN");
             }
         }
 
@@ -236,7 +236,7 @@ namespace MidnightRush
                     float kmh = player.SpeedKmh;
                     if (MRAktivitasJelajah.KlaimSpeedtrap(t.aktivitas, kmh, out int koin, out int bounty))
                     {
-                        Pesan($"RADAR {kmh:0} km/j • +{koin:N0} koin • +{bounty:N0} bounty");
+                        Pesan($"RADAR {kmh:0} km/j • +{koin:N0} koin");
                         RefreshCoins(); PlayBeep(1320f);
                     }
                     else Pesan($"RADAR {kmh:0} km/j" + (kmh < t.aktivitas.targetKmh ? $" • target {t.aktivitas.targetKmh:0}" : " • sudah diklaim sesi ini"));
@@ -245,10 +245,10 @@ namespace MidnightRush
                 {
                     if (jarak > 18f) t.siap = true;
                     if (jarak > 7f) { t.tahan = 0f; continue; }
-                    if (sesiAktivitas != null || kontrak.Aktif || !t.siap) continue;
+                    if (sesiAktivitas != null || !t.siap) continue;
                     string nama = t.jenis == JenisTitik.Beacon ? "misi" : t.lanjut.nama;
                     if (t.jenis == JenisTitik.Bergilir && MRAktivitasLanjut.BergilirSudahHariIni(MRAktivitasLanjut.Hari()))
-                    { ajakan = "Kontrak harian sudah selesai. Datang lagi besok."; continue; }
+                    { ajakan = "Misi harian sudah selesai. Datang lagi besok."; continue; }
                     if (laju > 4f) { ajakan = "Pelankan untuk memulai " + nama; t.tahan = 0f; continue; }
                     ajakan = "Tahan sebentar…";
                     t.tahan += dt;
@@ -270,7 +270,7 @@ namespace MidnightRush
             {
                 if (t.aktivitas.misi == "sprint") MulaiTantangan(MRJenisTantangan.Sprint);
                 else if (t.aktivitas.misi == "timetrial") MulaiTantangan(MRJenisTantangan.TimeTrial);
-                else MulaiKontrak();
+                // misi kontrak kejaran dibuang total
                 return;
             }
             var data = t.jenis == JenisTitik.Bergilir

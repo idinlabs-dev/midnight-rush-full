@@ -93,8 +93,6 @@ namespace MidnightRush
         {
             hudCuaca = Txt(hudRoot.transform, "", 26, new Color(0.75f, 0.9f, 1f), TextAnchor.MiddleCenter,
                 new Vector2(0.35f, 0.945f), new Vector2(0.65f, 0.945f), new Vector2(0, -22), new Vector2(0, 22));
-            hudSulit = Txt(hudRoot.transform, "", 28, Palette.Gold, TextAnchor.MiddleCenter,
-                new Vector2(0.35f, 0.60f), new Vector2(0.65f, 0.60f), new Vector2(0, -24), new Vector2(0, 24));
             pausePanel.transform.SetAsLastSibling();
         }
 
@@ -177,6 +175,8 @@ namespace MidnightRush
 
         void TerapkanDamageLanjut(CarRig rig, MRTingkatDamage[] area, int car)
         {
+            return;   // part swap + deformasi mati (fitur kerusakan dimatikan)
+#pragma warning disable CS0162
             if (rig == null || area == null) return;
             var akar = MRPartRig.Akar(rig.transform, "DamageP9").transform;
             PartSwap(akar, rig, area, car);
@@ -257,5 +257,6 @@ namespace MidnightRush
                 meshDeform[f] = md;
             }
         }
+#pragma warning restore CS0162
     }
 }

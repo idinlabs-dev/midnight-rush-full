@@ -1,16 +1,29 @@
 {
- "_catatan": "Skema + isi Raja #15 persis contoh roadmap Fase 2. Gerbang C hanya Raja #15; 15 Raja lengkap = Gerbang D. carModel harus kunci Bootstrap.CarModelKeys, arena index Bootstrap.ArenaNames (0=Kota Neon). Nama/alias orisinal Midnight Rush, bukan tokoh Most Wanted (roadmap §6, §8).",
+ "_catatan": "Salinan Raja #1 Mr. Idin THE DRAGON dari GerbangD/rivals-penuh.json. Terkuat level dewa, rasio menang pemain 1%, pertama diduel; kalahkan dia DRAGON MARCH terbuka permanen. Arena 4 = Cikampek-Purwakarta.",
  "rivals": [
   {
-   "rank": 15,
-   "name": "Raka",
-   "alias": "ASPAL BASAH",
-   "carModel": "stuttgart_s",
-   "colorHex": "#00E5FF",
-   "arena": 0,
+   "rank": 1,
+   "name": "Mr. Idin",
+   "alias": "THE DRAGON",
+   "carModel": "dragon_march",
+   "colorHex": "#8E0B12",
+   "arena": 4,
    "reqWins": 0,
    "reqBounty": 0,
-   "rewardCoins": 15000
+   "rewardCoins": 200000,
+   "gaya": "dewa",
+   "dialog": "Naga tidak menunggu. Menangkan, dan March jadi milikmu.",
+   "keahlian": "Raja #1 terkuat level dewa: pertama diduel, kalahkan dia DRAGON MARCH terbuka permanen",
+   "lvMesin": 3,
+   "lvBan": 3,
+   "lvRem": 3,
+   "lvNitro": 3,
+   "lvTurbo": 3,
+   "karetKejar": 0.28,
+   "karetTunggu": 0.02,
+   "tempo": 1.35,
+   "kmhSaran": 420,
+   "rasioMenang": 1
   }
  ]
 }

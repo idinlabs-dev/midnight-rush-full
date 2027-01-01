@@ -88,7 +88,6 @@ namespace MidnightRush
         public static string Skenario(int arena, bool jelajah, string distrik, int heat, int traffic, bool hujan, bool ghost)
         {
             string s = jelajah ? "jelajah:" + distrik : NamaArena(arena);
-            if (heat > 0) s += "+heat" + heat;
             if (traffic > 0) s += "+traffic";
             if (hujan) s += "+hujan";
             if (ghost) s += "+ghost";
@@ -97,7 +96,7 @@ namespace MidnightRush
 
         // skenario wajib terberat §15
         public static bool SkenarioTerberat(int heat, int traffic, bool hujan, bool ghost) =>
-            heat >= 3 && traffic > 0 && hujan && ghost;
+            traffic > 0 && hujan && ghost;   // heat dibuang
 
         public static bool Lulus(float fpsRata) => fpsRata >= TargetFps - ToleransiFps;
 

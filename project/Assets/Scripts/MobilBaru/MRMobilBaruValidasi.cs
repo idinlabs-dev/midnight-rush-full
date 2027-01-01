@@ -39,9 +39,9 @@ namespace MidnightRush
             bool adaCat = false;
             foreach (var r in prefab.GetComponentsInChildren<MeshRenderer>(true))
                 foreach (var m in r.sharedMaterials)
-                    if (m != null && m.name.StartsWith("cat_bodi")) adaCat = true;
+                    if (m != null && (m.name.StartsWith("cat_bodi") || m.name == "paint" || m.name == "livery")) adaCat = true;
             if (!adaCat)
-                masalah.Add(def.id + ": material 'cat_bodi' tidak ada (cat garasi tidak berubah)");
+                masalah.Add(def.id + ": material 'paint'/'livery' tidak ada (cat garasi tidak berubah)");
 
             // Bounds gabungan: skala meter dan dimensi mendekati target.
             bool pertama = true;

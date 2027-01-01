@@ -83,17 +83,17 @@ namespace MidnightRush
             yield return Click("TORO");
             Check(MREkonomi.SudahTerbuka(4) == (GameSave.Data.carIndex == 4), "TORO WEDGE hanya terpakai bila sudah dibeli");
             yield return Shot("05-mobil-hypercar");
-            string[] names = { "kota", "tol", "gunung", "gurun", "cikampek" };
-            for (int a = 0; a < 5; a++)
+            string[] names = { "cikampek", "bukit" };
+            for (int a = 4; a < 6; a++)
             {
                 GameSave.Data.arenaIndex = a; GameSave.Store();
                 MRGerbangB.Mode = MRGameMode.Balap;
                 boot.StartRace();
                 if (!boot.AutoplayOn) yield return Click("AUTOPLAY");
-                Check(boot.AutoplayOn, $"arena {names[a]} autoplay HIDUP");
+                Check(boot.AutoplayOn, $"arena {names[a - 4]} autoplay HIDUP");
                 Time.timeScale = 3f;
                 yield return new WaitForSecondsRealtime(2.5f); // countdown (3.6/3) + render siap
-                yield return Shot($"arena{a}-{names[a]}-start");
+                yield return Shot($"arena{a}-{names[a - 4]}-start");
                 float start = Time.realtimeSinceStartup, lastProg = boot.QcProgress, lastMove = start;
                 bool cockpitShot = false, pauseShot = false;
                 while (!boot.QcFinished && Time.realtimeSinceStartup - start < 420f)

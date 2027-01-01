@@ -8,7 +8,7 @@
    "mobilIndeks": [
     6
    ],
-   "arena": 0,
+   "arena": 4,
    "targetDetik": 150,
    "hadiahKoin": 6000,
    "targetKmh": 135
@@ -20,7 +20,7 @@
    "mobilIndeks": [
     5
    ],
-   "arena": 1,
+   "arena": 4,
    "targetDetik": 140,
    "hadiahKoin": 7000,
    "targetKmh": 190
@@ -33,7 +33,7 @@
     0,
     4
    ],
-   "arena": 1,
+   "arena": 4,
    "targetDetik": 120,
    "hadiahKoin": 10000,
    "targetKmh": 210
@@ -45,7 +45,7 @@
    "mobilIndeks": [
     7
    ],
-   "arena": 2,
+   "arena": 4,
    "targetDetik": 160,
    "hadiahKoin": 7000,
    "targetKmh": 120
@@ -59,7 +59,7 @@
     2,
     3
    ],
-   "arena": 3,
+   "arena": 4,
    "targetDetik": 145,
    "hadiahKoin": 9000,
    "targetKmh": 165
@@ -71,7 +71,7 @@
    "mobilIndeks": [
     8
    ],
-   "arena": 0,
+   "arena": 4,
    "targetDetik": 155,
    "hadiahKoin": 8000,
    "targetKmh": 125

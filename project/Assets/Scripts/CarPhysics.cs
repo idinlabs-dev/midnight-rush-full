@@ -32,6 +32,14 @@ namespace MidnightRush
         public float NitroDorong = 1f;
         public float SteerMul = 1f;         // Pengembangan 11: handling part/tuning
         public float CuacaGrip = 1f;      // Pengembangan 9 (F10): 1 = cerah
+        public float DriftIsiNitro = 1f;  // Kelas mobil: pengali isi nitro dari drift
+        // Permukaan tanah & tanjakan (Bukit Halimun). Bawaan = aspal datar.
+        public float PermukaanGrip = 1f;
+        public float TraksiMul = 1f;
+        public float RemMul = 1f;
+        public float LajuMul = 1f;
+        public float Hambatan = 0f;
+        public float Kemiringan = 0f;
 
         public Vector3 Forward => Quaternion.Euler(0, HeadingDeg, 0) * Vector3.forward;
         public Vector3 Right => Quaternion.Euler(0, HeadingDeg, 0) * Vector3.right;
@@ -62,40 +70,43 @@ namespace MidnightRush
 
             // --- nitro ---
             NitroActive = input.Nitro && NitroMeter > 0.01f && vf > 4f;
-            float topSpeed = MaxSpeed + (NitroActive ? 11f : 0f);
+            float topSpeed = MaxSpeed * LajuMul + (NitroActive ? 11f : 0f);
             if (NitroActive) NitroMeter = Mathf.Max(0f, NitroMeter - 0.30f / NitroKapasitas * dt);
 
             // --- longitudinal ---
             if (input.Throttle > 0.01f)
             {
                 float curve = Mathf.Clamp01(1f - vf / topSpeed);
-                vf += input.Throttle * Accel * (0.25f + 0.75f * curve) * dt;
+                vf += input.Throttle * Accel * TraksiMul * (0.25f + 0.75f * curve) * dt;
             }
             if (NitroActive) vf += 11f * NitroDorong * dt;
             if (input.Brake > 0.01f)
             {
-                if (vf > 0.6f) vf -= BrakeDecel * (Drifting ? 0.32f : 1f) * input.Brake * dt;
+                if (vf > 0.6f) vf -= BrakeDecel * RemMul * (Drifting ? 0.32f : 1f) * input.Brake * dt;
                 else vf = Mathf.Max(-9f, vf - 9f * input.Brake * dt); // mundur
             }
-            vf -= vf * 0.10f * dt;                       // drag + rolling
+            vf -= vf * (0.10f + Hambatan) * dt;          // drag + rolling + lumpur
+            if (Kemiringan != 0f)
+                vf -= 9.81f * 0.6f * Kemiringan / Mathf.Sqrt(1f + Kemiringan * Kemiringan) * dt;
             if (Drifting) vf -= vf * 0.16f * dt;         // scrub saat drift
             vf = Mathf.Min(vf, topSpeed + 4f);
 
             // --- lateral grip ---
-            float grip = (Drifting ? 2.1f * DriftGripMul : 9.5f * GripMul) * CuacaGrip;
+            float grip = (Drifting ? 2.1f * DriftGripMul : 9.5f * GripMul) * CuacaGrip * PermukaanGrip;
             vr *= Mathf.Exp(-grip * dt);
             if (Drifting && vf > 12f)
             {
                 float pts = Mathf.Abs(vr) * dt * 20f + dt * 34f;
                 DriftScore += pts;
                 DriftChain += pts;
-                NitroMeter = Mathf.Min(1f, NitroMeter + 0.055f / NitroKapasitas * dt); // drift isi nitro
+                NitroMeter = Mathf.Min(1f, NitroMeter + 0.055f * DriftIsiNitro / NitroKapasitas * dt); // drift isi nitro
             }
             else DriftChain = 0f;
 
             Vel = fwd * vf + right * vr;
+            float tinggi = Pos.y;          // ketinggian diatur pemilik lintasan (spline)
             Pos += Vel * dt;
-            Pos.y = 0f;
+            Pos.y = tinggi;
         }
     }
 }

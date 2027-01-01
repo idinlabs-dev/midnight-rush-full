@@ -21,7 +21,7 @@ namespace MidnightRush
 
         void SiapkanPengembangan9()
         {
-            MREndgame.Muat(); MRTantanganKelas.Muat(); MRHeatPerMobil.Muat(); MRCuacaDinamis.Muat();
+            MREndgame.Muat(); MRTantanganKelas.Muat(); MRCuacaDinamis.Muat();   // heat/polisi dibuang
             ghostData = MRP9Data.Muat<MRGhostData>("rekor-ghost");
             ghostData.arenaGhost = ghostData.arenaGhost ?? new int[0];
             BangunMenuP9();
@@ -74,15 +74,7 @@ namespace MidnightRush
             if (screen != Screen.Balap) kelasAktif = null;
         }
 
-        void MulaiSulit(MRKontrakSulitData k)
-        {
-            if (!MREndgame.EndgameTerbuka()) return;
-            StartJelajah();
-            if (screen != Screen.Balap) return;
-            sulitAktif = k;
-            MulaiKontrak();
-            if (!kontrak.Aktif) sulitAktif = null;
-        }
+        void MulaiSulit(MRKontrakSulitData k) { }   // kontrak kejaran dibuang
 
         void PilihMobilDiam(int car)
         {
@@ -100,7 +92,7 @@ namespace MidnightRush
             mobilSesi = Mathf.Clamp(GameSave.Data.carIndex, 0, CarNames.Length - 1);
             arenaSesi = arenaIdx;
             sesiPakaiBot = autoplay;
-            sesiP9Balap = !MRGerbangB.SedangJelajah;
+            sesiP9Balap = !MRGerbangB.SedangJelajah && !jelajahHalimun;
             SiapkanCuacaP9();
             BersihkanGhost();
             tokenRematch = tokenKelas = 0;
@@ -112,6 +104,7 @@ namespace MidnightRush
                 tokenKelas = MRTantanganKelas.MulaiSesi();
                 float jarak = pointToPoint ? finishS - startOffset : spline.Length * 2f;
                 targetKelas = MRTantanganKelas.TargetDetik(kelasAktif, jarak);
+                if (DiBukit) targetKelas *= 1.7f;   // tanah menanjak jauh lebih lambat dari aspal
                 hudTantangan.color = Palette.Gold;
                 hudTantangan.text = $"{kelasAktif.nama}  •  target {FormatTime(targetKelas)}";
             }
@@ -141,7 +134,6 @@ namespace MidnightRush
         {
             if (!sesiP9Balap) return;
             sesiP9Balap = false;
-            MRHeatPerMobil.SesiSelesai(mobilSesi);
             bool gagalTrial = tantangan == MRJenisTantangan.TimeTrial && (timeTrial == null || !timeTrial.Berhasil);
             if (sesiPakaiBot) { hasilBody.text += "\nAutoplay dipakai: rekor & ghost tidak dicatat."; perekam.Batal(); }
             else if (!gagalTrial && waktuFinisPemain > 0f)

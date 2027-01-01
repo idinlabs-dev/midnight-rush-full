@@ -133,7 +133,7 @@ namespace MidnightRush
             var a = daftar[(h + Mathf.Max(0, ke)) % daftar.Length];
             return new MRAktivitasLanjutData
             {
-                id = "bergilir_" + a.id, jenis = a.jenis, distrik = a.distrik, nama = "KONTRAK HARIAN: " + a.nama,
+                id = "bergilir_" + a.id, jenis = a.jenis, distrik = a.distrik, nama = "MISI HARIAN: " + a.nama,
                 targetSkor = a.jenis == "drift" ? a.targetSkor * 1.1f : a.targetSkor,
                 batasDetik = a.jenis == "drift" ? a.batasDetik : a.batasDetik * 0.92f,
                 jarakMeter = a.jarakMeter,

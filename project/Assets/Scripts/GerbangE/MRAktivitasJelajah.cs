@@ -87,24 +87,24 @@ namespace MidnightRush
             var d = GameSave.Data;
             bool ulang = Array.IndexOf(d.aktivitasSelesai, a.id) >= 0;
             float p = ulang ? PengaliUlang : 1f;
-            int k = Mathf.RoundToInt(a.hadiahKoin * p), b = Mathf.RoundToInt(a.hadiahBounty * p);
+            int k = Mathf.RoundToInt(a.hadiahKoin * p);   // bounty dibuang: hadiah hanya koin
             var lama = d.aktivitasSelesai;
-            d.coins += k; d.bounty += b;
+            d.coins += k;
             if (!ulang) d.aktivitasSelesai = MRSaveV4.Tambah(lama, a.id);
-            if (!GameSave.Store()) { d.coins -= k; d.bounty -= b; d.aktivitasSelesai = lama; return false; }
+            if (!GameSave.Store()) { d.coins -= k; d.aktivitasSelesai = lama; return false; }
             sudahSesi.Add(a.id);
-            koin = k; bounty = b;
+            koin = k; bounty = 0;
             return true;
         }
     }
 
-    // safe house terbuka hanya setelah tidak dikejar DAN cooldown habis
+    // Safe house/cooldown kejaran dibuang: bengkel selalu boleh dimasuki.
     public class MRSafeHouse
     {
-        public const float DetikCooldown = 6f;
-        public float Sisa { get; private set; }
-        public void Tick(float dt, bool dikejar) => Sisa = dikejar ? DetikCooldown : Mathf.Max(0f, Sisa - dt);
-        public bool Boleh(bool dikejar) => !dikejar && Sisa <= 0f;
-        public void Reset() => Sisa = 0f;
+        public const float DetikCooldown = 0f;
+        public float Sisa => 0f;
+        public void Tick(float dt, bool dikejar) { }
+        public bool Boleh(bool dikejar) => true;
+        public void Reset() { }
     }
 }

@@ -70,6 +70,16 @@ namespace MidnightRush
             return t;
         }
 
+        // jenis cat hanya mengubah kilap; warna & tekstur bodi tidak disentuh
+        public static void TerapkanJenisCat(CarRig rig, MRKonfigVisualMobil k)
+        {
+            var cat = rig != null && rig.Look != null ? rig.Look.Paint : null;
+            if (cat == null || k == null) return;
+            if (k.jenisCat == (int)MRJenisCat.Solid) { cat.SetFloat("_Metallic", 0.02f); cat.SetFloat("_Smoothness", 0.72f); }
+            else if (k.jenisCat == (int)MRJenisCat.Matte) { cat.SetFloat("_Metallic", 0.18f); cat.SetFloat("_Smoothness", 0.22f); cat.SetFloat("_ClearCoatMask", 0f); }
+            else cat.SetFloat("_Smoothness", 0.90f);
+        }
+
         public static void Terapkan(CarRig rig, MRKonfigVisualMobil k)
         {
             if (rig == null || k == null) return;
@@ -80,9 +90,7 @@ namespace MidnightRush
             var mGelap = Bahan("PartGelap", new Color(0.025f, 0.028f, 0.035f), 0.4f, 0.45f);
 
             // cat: 0 solid, 1 bawaan metallic, 2 matte
-            var cat = rig.Look != null ? rig.Look.Paint : null;
-            if (cat != null && k.jenisCat == (int)MRJenisCat.Solid) { cat.SetFloat("_Metallic", 0.02f); cat.SetFloat("_Smoothness", 0.72f); }
-            if (cat != null && k.jenisCat == (int)MRJenisCat.Matte) { cat.SetFloat("_Metallic", 0.18f); cat.SetFloat("_Smoothness", 0.22f); cat.SetFloat("_ClearCoatMask", 0f); }
+            TerapkanJenisCat(rig, k);
 
             bool velg = !string.IsNullOrEmpty(k.velg), tint = !string.IsNullOrEmpty(k.tint);
             if (velg || tint)
@@ -96,7 +104,7 @@ namespace MidnightRush
                             m.SetColor("_BaseColor", new Color(0.01f, 0.012f, 0.016f, 0.94f));
                     }
 
-            if (!string.IsNullOrEmpty(k.spoiler))
+            if (MRBodi.Aktif && !string.IsNullOrEmpty(k.spoiler))
             {
                 bool tinggi = k.spoiler == "spoiler_02";
                 float y = h * (tinggi ? 1.02f : 0.82f), z = -l * 0.44f, tiang = tinggi ? 0.34f : 0.16f;
@@ -104,7 +112,7 @@ namespace MidnightRush
                 Balok(akar, new Vector3(w * 0.28f, y - tiang * 0.5f, z), new Vector3(0.07f, tiang, 0.12f), mGelap);
                 Balok(akar, new Vector3(0f, y, z), new Vector3(w * 0.86f, 0.055f, tinggi ? 0.36f : 0.28f), mAksen, new Vector3(-7f, 0f, 0f));
             }
-            if (!string.IsNullOrEmpty(k.bodyKit))
+            if (MRBodi.Aktif && !string.IsNullOrEmpty(k.bodyKit))
             {
                 for (int s = -1; s <= 1; s += 2)
                     Balok(akar, new Vector3(s * w * 0.47f, h * 0.17f, 0f), new Vector3(0.1f, 0.12f, l * 0.5f), mAksen);
@@ -131,6 +139,8 @@ namespace MidnightRush
         // ringan = goresan; sedang = + penyok & retak; berat = + part miring & asap (depan)
         public static void Kerusakan(CarRig rig, MRTingkatDamage[] area)
         {
+            return;   // fitur kerusakan dimatikan total (perintah Idin 1 Jan 2027)
+#pragma warning disable CS0162
             if (rig == null || area == null) return;
             var akar = Akar(rig.transform, "DamageE").transform;
             float w = rig.Bounds.size.x, h = rig.Bounds.size.y, l = rig.Bounds.size.z;
@@ -169,6 +179,7 @@ namespace MidnightRush
             }
         }
 
+#pragma warning restore CS0162
         static void Asap(Transform induk, Vector3 pos)
         {
             var go = new GameObject("AsapMesin");

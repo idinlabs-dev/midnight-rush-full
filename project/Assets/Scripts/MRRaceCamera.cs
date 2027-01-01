@@ -17,6 +17,7 @@ namespace MidnightRush
         public float Distance = 5.9f;
         public float Height = 2.15f;
         public float BaseFov = 56f;
+        public static System.Func<Vector3, float> Lantai;   // tinggi minimum kamera (arena berbukit)
         public static float PengaliGerak = 1f;   // P10 G4: <1 = guncangan & FOV nitro dikurangi
 
         Camera cam;
@@ -91,6 +92,8 @@ namespace MidnightRush
             }
 
             if (shake > 0.01f && dt > 0f) pos += Random.insideUnitSphere * (shake * 0.3f);
+
+            if (Lantai != null) pos.y = Mathf.Max(pos.y, Lantai(pos));
 
             cam.transform.position = pos;
             cam.transform.rotation = Quaternion.LookRotation(look - pos, Vector3.up);

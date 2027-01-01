@@ -76,11 +76,9 @@ namespace MidnightRush
             // pembuka karier: balap cepat selesai (finis posisi berapa pun)
             if (jenisHasil == JenisHasil.Balap) MRPembukaKarier.Tandai(MRPembukaKarier.BitBalap);
 
-            bool kejaran = jenisHasil == JenisHasil.Kejaran;
-            bool menang = kejaran ? p10Lolos
-                : jenisHasil == JenisHasil.Duel ? duelMenang
+            bool menang = jenisHasil == JenisHasil.Duel ? duelMenang
                 : GameSave.Data.wins > winsAwalP10;
-            float detik = kejaran ? kontrak.DurasiDikejar : raceTime;
+            float detik = raceTime;
             int posisi = jenisHasil == JenisHasil.Balap ? PlayerPosition() : 0;
             MRTelemetriBalancing.SelesaiEvent(menang, detik, posisi, GameSave.Data.coins);
         }
@@ -136,8 +134,8 @@ namespace MidnightRush
         string SkenarioPerforma()
         {
             if (screen != Screen.Balap || paused || phase != RacePhase.Racing) return null;
-            return MRUkurPerforma.Skenario(Mathf.Clamp(builtArena, 0, 4), MRGerbangB.SedangJelajah,
-                GameSave.Data.distrikTerakhir, MRGerbangC.Heat, traffic != null ? traffic.JumlahAktif : 0,
+            return MRUkurPerforma.Skenario(Mathf.Clamp(builtArena, 0, ArenaNames.Length - 1), MRGerbangB.SedangJelajah,
+                GameSave.Data.distrikTerakhir, 0, traffic != null ? traffic.JumlahAktif : 0,
                 hujan != null && hujan.gameObject.activeSelf,
                 ghostRig != null && ghostRig.gameObject.activeSelf);
         }

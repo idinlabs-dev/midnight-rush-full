@@ -43,10 +43,14 @@ Material:
     m_Ints: []
     m_Floats:
     - _DstBlend: 0
+    - _HueGeser: 0
+    - _Lumpur: 0
     - _Metallic: 0
+    - _SatKali: 1
     - _Smoothness: 0.35
     - _SrcBlend: 1
     - _StripeMode: 0
+    - _ValKali: 1
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 0.06, g: 0.06, b: 0.065, a: 1}

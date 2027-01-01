@@ -259,6 +259,12 @@
    "key": "albion_valkyrie",
    "nama": "ALBION VALKYRIE",
    "terbukaAwal": true
+  },
+  {
+   "hargaKoin": 150000,
+   "key": "dragon_march",
+   "nama": "DRAGON MARCH",
+   "terbukaAwal": false
   }
  ],
  "pengaliBonusDrift": 0.6,

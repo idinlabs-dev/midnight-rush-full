@@ -1,5 +1,5 @@
 // =============================================================================
-//  Midnight Rush - Gerbang B (B3): bangunan bengkel drive-in Kota Neon.
+//  Midnight Rush - Gerbang B (B3): bangunan bengkel drive-in Cikampek-Purwakarta.
 //  Bangunan PBR prosedural + rolling door + zona cyan + beacon + papan nama.
 //  Aturan masuk ada di MRBengkelLogika; penyambungan UI di BootstrapGerbangB.
 // =============================================================================
@@ -55,6 +55,23 @@ namespace MidnightRush
             return b;
         }
 
+        // Jelajah Karawang: bengkel di titik mana pun tanpa spline
+        public static MRBengkel BangunDi(Transform induk, Vector3 pusat, Vector3 maju, Vector3 samping, Font font)
+        {
+            var root = new GameObject("MR_Bengkel");
+            root.transform.SetParent(induk, false);
+            var b = root.AddComponent<MRBengkel>();
+            var ta = Resources.Load<TextAsset>("GerbangB/bengkel-kota-neon");
+            b.Data = ta != null ? JsonUtility.FromJson<MRBengkelData>(ta.text) : new MRBengkelData();
+            b.Logika.KecepatanMaksMasuk = b.Data.kecepatanMaksMasuk;
+            b.Logika.TahanDetik = b.Data.tahanDetikUntukMasuk;
+            b.Pusat = pusat;
+            b.Maju = maju.normalized;
+            b.Samping = samping.normalized;
+            b.BangunVisual(font);
+            return b;
+        }
+
         public Vector3 Titik(float ds, float lat) => Pusat + Maju * ds + Samping * lat;
 
         public void Lokal(Vector3 pos, out float ds, out float lat)
@@ -64,8 +81,8 @@ namespace MidnightRush
             lat = Vector3.Dot(d, Samping);
         }
 
-        // Gerbang C: bengkel tertutup selama kontrak kejaran (bukan tombol lolos instan).
-        public bool BolehMasuk() => MRGerbangC.BolehMasukBengkel();
+        // Bengkel selalu boleh dimasuki (kejaran polisi dibuang).
+        public bool BolehMasuk() => true;
 
         public void BukaPintu(bool ya) => targetBuka = ya ? 1f : 0f;
 
