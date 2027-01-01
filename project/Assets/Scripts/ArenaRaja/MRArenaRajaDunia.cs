@@ -80,6 +80,11 @@ namespace MidnightRush.World
             foreach (var m in matObjek) m.SetVector("_Glow", nyala);
             matJalan = Bahan(pbr, "raja_jalan", jalan, info.kilapJalan, false);
             matTanah = Bahan(pbr, "raja_tanah", tanah, 0.95f, false);
+            // detail permukaan timbul (normal map foto) + genangan mengkilap (peta kekasaran)
+            PasangNormal(matJalan, "jalan_n");
+            PasangNormal(matTanah, "tanah_n");
+            var arm = Resources.Load<Texture2D>(info.folder + "jalan_arm");   // hanya arena basah
+            if (arm != null) { arm.wrapMode = TextureWrapMode.Repeat; matJalan.SetTexture("_ArmMap", arm); }
             sky = new Material(pano);
 
             BacaLayout(BacaPrefab(Teks("prefabs").bytes), Teks("layout").text);
@@ -88,6 +93,13 @@ namespace MidnightRush.World
             sp.SampleAt(MRArenaRajaRute.Muat(info).startS, out var p0, out var maju, out _);
             Stream(p0, p0 + maju * Maju, int.MaxValue);
             Debug.Log($"[MR_RAJA] {info.key} siap dalam {Time.realtimeSinceStartup - t0:0.00} s, sektor {sektor.Count}");
+        }
+
+        void PasangNormal(Material m, string nama)
+        {
+            var n = Tex(nama); n.wrapMode = TextureWrapMode.Repeat;
+            m.SetTexture("_BumpMap", n);
+            var p = m.GetVector("_Params"); p.z = 1f; m.SetVector("_Params", p);
         }
 
         static Material Bahan(Shader s, string nama, Texture t, float kasar, bool cut)

@@ -129,7 +129,7 @@ def prefab_hairpin(A):
     P = {}
 
     def baru(nama, jari):
-        P[nama] = (Mesh(A), Mesh(A), jari)
+        P[nama] = (Mesh(A, 3), Mesh(A), jari)
         return P[nama][0], P[nama][1]
 
     for nama, atas, toko, atap in (("ruko_batik", "atas_krem", "toko_batik", "genteng"),
@@ -319,7 +319,7 @@ def prefab_topspeed(A):
     P = {}
 
     def baru(nama, jari):
-        P[nama] = (Mesh(A), Mesh(A), jari)
+        P[nama] = (Mesh(A, 3), Mesh(A), jari)
         return P[nama][0], P[nama][1]
 
     a, b = baru("hutan", 4.0)
@@ -329,9 +329,22 @@ def prefab_topspeed(A):
     a.silang("emergen", 0, 0, 0, 8, 17, 2)
     b.silang("emergen", 0, 0, 0, 8, 17, 1)
     a, b = baru("tebing", 5.0)
-    for m in (a, b):
-        m.poly("tanah_merah", [(-7, 0, -2.5), (-5, 3.2, 1.5), (5, 2.4, 1.5), (7, 0, -2.5)], (0, 0.75, -0.66))
-        m.poly("hijau", [(-5, 3.2, 1.5), (-4, 3.4, 4), (4, 2.6, 4), (5, 2.4, 1.5)], (0, 1, 0))
+    for m, nx in ((a, 10), (b, 4)):     # gundukan tanah berbatu yang tidak rata
+        rng = random.Random(77)
+        baris = ((-2.5, 0.0), (-1.2, 1.5), (0.2, 2.6), (1.6, 3.1), (4.2, 2.4), (5.4, 0.0))
+        titik = []
+        for i in range(nx + 1):
+            t = i / nx
+            ujung = math.sin(math.pi * (0.06 + 0.88 * t)) ** 0.5
+            titik.append([(-7.5 + 15 * t + (rng.uniform(-.5, .5) if 0 < i < nx else 0),
+                           y * ujung * rng.uniform(0.75, 1.2),
+                           z + (rng.uniform(-.45, .45) if y else 0)) for z, y in baris])
+        for i in range(nx):
+            for k in range(len(baris) - 1):
+                q = [titik[i][k], titik[i][k + 1], titik[i + 1][k + 1], titik[i + 1][k]]
+                u = np.subtract(q[1], q[0]); v = np.subtract(q[3], q[0])
+                n = np.cross(u, v); n = n / (np.linalg.norm(n) + 1e-9)
+                m.poly("hijau" if k >= 3 else "tanah_merah", q, tuple(float(c) for c in n))
     for nama, kaca, t in (("menara_biru", "kaca_biru", 32), ("menara_tosca", "kaca_tosca", 22)):
         a, b = baru(nama, 10.0)
         for m in (a, b):

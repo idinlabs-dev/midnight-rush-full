@@ -292,7 +292,17 @@ def atlas_grip():
             d.line([x, y + 7, x + rng.randrange(-4, 5), y - 4], fill=(122, 170, 62, 255), width=3)
     d.rectangle([0, 0, 255, 255], outline=(104, 84, 52, 255), width=10)
     A.pasang("sawah", derau(im, 5, 6))
+    for nama in ("dinding_hijau_polos", "dinding_biru_polos", "dinding_krem_polos", "dinding_merah_polos"):
+        A.pasang(nama, A.kotak(nama, 128, 128)[0])
+    A.pasang("palem", A.kotak("palem", 192, 320, (60, 120, 50, 0))[0])
     return A
+
+
+def atlas_tema(tema):
+    import tema_13_12 as X
+    if tema in X.TEMA:
+        return X.TEMA[tema][0]()
+    return atlas_grip() if tema == "grip" else atlas_agresif()
 
 
 def atlas_agresif():
@@ -338,6 +348,9 @@ def atlas_agresif():
         d.rectangle([x, 100, x + 28, 118], fill=(255, 220, 130, 255))
     teks(d, (40, 82, 152, 116), "B 9914 DMS", (255, 255, 255, 255), 18)
     A.pasang("kabin", im)
+    A.pasang("kabin_samping", A.kotak("kabin_samping", 192, 192)[0])
+    u0, v0, u1, v1 = A.uv["kabin_samping"]
+    A.uv["kabin_samping_balik"] = (u1, v0, u0, v1)
     im, d = A.kotak("roda", 96, 96, (0, 0, 0, 0))
     d.ellipse([2, 2, 93, 93], fill=(20, 20, 22, 255))
     d.ellipse([28, 28, 68, 68], fill=(150, 154, 160, 255))
@@ -467,8 +480,9 @@ def tek_langit(tema):
 
 # ------------------------------------------------------------------ mesh prefab (segitiga untuk bentuk)
 class Mesh:
-    def __init__(self, A):
+    def __init__(self, A, halus=1):
         self.A = A
+        self.halus = halus      # LOD0 = 3: bentuk bundar tidak lagi bersegi
         self.sub = [([], []), ([], [])]  # 0 = solid, 1 = cut (alpha)
 
     def tri(self, cut, pts, uvs, n):
@@ -516,15 +530,21 @@ class Mesh:
                 self.poly(gable, [(x, y0, -d / 2), (x, y1 - 0.1, 0), (x, y0, d / 2)], (s, 0, 0))
 
     def tabung(self, nama, cx, y0, cz, r0, r1, h, seg, tutup=False, atas=None):
+        seg *= self.halus
+        u0, v0, u1, v1 = self.A.uv[nama]
         for i in range(seg):
             a, b = 2 * math.pi * i / seg, 2 * math.pi * (i + 1) / seg
             m = (a + b) / 2
             p = lambda ang, r, y: (cx + math.cos(ang) * r, y, cz + math.sin(ang) * r)
-            self.poly(nama, [p(a, r0, y0), p(a, r1, y0 + h), p(b, r1, y0 + h), p(b, r0, y0)], (math.cos(m), 0, math.sin(m)))
+            ua, ub = u0 + (u1 - u0) * i / seg, u0 + (u1 - u0) * (i + 1) / seg   # satu gambar membungkus keliling
+            self.tri(0, [p(a, r0, y0), p(a, r1, y0 + h), p(b, r1, y0 + h), p(b, r0, y0)],
+                     [(ua, v0), (ua, v1), (ub, v1), (ub, v0)], (math.cos(m), 0, math.sin(m)))
             if tutup:
                 self.poly(atas or nama, [p(a, r1, y0 + h), (cx, y0 + h, cz), p(b, r1, y0 + h)], (0, 1, 0))
 
     def silang(self, nama, cx, y0, cz, w, h, kali=2):
+        if self.halus > 1:
+            kali += 1           # tajuk pohon lebih berisi dari semua arah
         for i in range(kali):
             a = math.pi * i / kali
             self.sisi(nama, (cx, y0 + h / 2, cz), w, h, (math.sin(a), 0, -math.cos(a)), cut=1)
@@ -537,15 +557,15 @@ def prefab_grip(A):
     P = {}
 
     def baru(nama, jari):
-        P[nama] = (Mesh(A), Mesh(A), jari)
+        P[nama] = (Mesh(A, 3), Mesh(A), jari)
         return P[nama][0], P[nama][1]
 
     for nama, cat, atap in (("rumah_hijau", "dinding_hijau", "genteng"), ("rumah_biru", "dinding_biru", "genteng_tua"),
                             ("rumah_krem", "dinding_krem", "genteng"), ("rumah_merah", "dinding_merah", "genteng_tua")):
         a, b = baru(nama, 5.0)
         for m, penuh in ((a, True), (b, False)):
-            m.kotak(cat, 0, 0, 0, 7, 3, 5.4, tutup=False)
-            m.pelana(atap, cat, 7, 5.4, 3, 1.7, segitiga=penuh)
+            m.kotak(cat, 0, 0, 0, 7, 3, 5.4, samping=cat + "_polos", tutup=False)
+            m.pelana(atap, cat + "_polos", 7, 5.4, 3, 1.7, segitiga=penuh)
         a.datar("beton", 0, 0.12, -3.5, 7, 1.6)
         for x in (-3.1, 3.1):
             a.kotak("kayu", x, 0, -4.1, 0.14, 2.7, 0.14, tutup=False)
@@ -562,20 +582,13 @@ def prefab_grip(A):
         m.pelana("genteng", "dinding_krem", 9, 8, 3.6, 1.8, segitiga=m is a)
         m.tabung("kubah", 0, 4.9, 0, 1.5, 1.2, 0.8, 6 if m is a else 4)
         m.tabung("kubah", 0, 5.7, 0, 1.2, 0.05, 1.1, 6 if m is a else 4)
-    a.kotak("kubah", 4.9, 0, -2.5, 1.2, 7.5, 1.2)
-    a.tabung("kubah", 4.9, 7.5, -2.5, 0.8, 0.02, 1.0, 4)
+    a.tabung("dinding_krem_polos", 4.9, 0, -2.5, 0.75, 0.6, 7.2, 5)      # menara bundar berplester
+    a.tabung("beton", 4.9, 5.6, -2.5, 0.92, 0.92, 0.28, 5, tutup=True)    # balkon muazin
+    a.tabung("kubah", 4.9, 7.2, -2.5, 0.78, 0.66, 0.5, 5)
+    a.tabung("kubah", 4.9, 7.7, -2.5, 0.66, 0.02, 0.9, 5)
     a, b = baru("kelapa", 1.0)
-    a.tabung("batang", 0, 0, 0, 0.24, 0.13, 7.4, 5)
-    for i in range(6):
-        s = math.pi * 2 * i / 6 + 0.3
-        c, sn = math.cos(s), math.sin(s)
-        sx, sz = -sn * 0.9, c * 0.9
-        u0, v0, u1, v1 = A.uv["daun_kelapa"]
-        a.tri(1, [(-sx * .3, 7.4, -sz * .3), (c * 3.4 - sx, 5.7, sn * 3.4 - sz), (c * 3.4 + sx, 5.7, sn * 3.4 + sz),
-                  (sx * .3, 7.4, sz * .3)], [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], (0, 1, 0))
-    b.silang("batang", 0, 0, 0, 0.35, 7.0, 1)
-    for s in (0, math.pi / 2):
-        b.sisi("daun_kelapa", (0, 7.3, 0), 6.4, 2.6, (math.sin(s), 0, -math.cos(s)), cut=1)
+    a.silang("palem", 0, 0, 0, 5.6, 9.6, 2)
+    b.silang("palem", 0, 0, 0, 5.6, 9.6, 1)
     a, b = baru("pisang", 1.6)
     a.silang("pisang", 0, 0, 0, 3.2, 3.2, 2)
     b.silang("pisang", 0, 0, 0, 3.2, 3.2, 1)
@@ -628,7 +641,7 @@ def prefab_agresif(A):
     P = {}
 
     def baru(nama, jari):
-        P[nama] = (Mesh(A), Mesh(A), jari)
+        P[nama] = (Mesh(A, 3), Mesh(A), jari)
         return P[nama][0], P[nama][1]
 
     for nama, cat, w in (("pabrik_putih", "pabrik_putih", 30), ("pabrik_biru", "pabrik_biru", 26),
@@ -640,6 +653,8 @@ def prefab_agresif(A):
             x0 = -w / 2 + i * w / 3
             a.poly("atap", [(x0, 9, -8), (x0 + w / 3, 11, -8), (x0 + w / 3, 11, 8), (x0, 9, 8)], (-0.2, 0.98, 0))
             a.poly("kaca_kuning", [(x0 + w / 3, 9, -8), (x0 + w / 3, 11, -8), (x0 + w / 3, 11, 8), (x0 + w / 3, 9, 8)], (1, 0, 0))
+            for z in (-8, 8):   # tutup sisi atap gergaji
+                a.poly("atap", [(x0, 9, z), (x0 + w / 3, 11, z), (x0 + w / 3, 9, z)], (0, 0, 1 if z > 0 else -1))
     for nama in ("kont_merah", "kont_biru", "kont_hijau", "kont_oranye"):
         a, b = baru(nama, 3.4)
         for m in (a, b):
@@ -648,7 +663,8 @@ def prefab_agresif(A):
         a, b = baru(nama, 5.2)
         for m in (a, b):  # muka truk menghadap -X
             m.kotak(cat, 1.1, 1.25, 0, 7.0, 2.6, 2.5)
-            m.kotak("merah", -3.7, 0.7, 0, 2.2, 2.6, 2.45, samping="kabin")
+            m.kotak("merah", -3.7, 0.7, 0, 2.2, 2.6, 2.45, samping="kabin",
+                    depan="kabin_samping", belakang="kabin_samping_balik", atas="merah")
         a.kotak("hitam", 0.2, 0.75, 0, 8.6, 0.4, 1.5)
         for x in (-3.8, 2.4, 3.7):
             for z in (-1.27, 1.27):
@@ -915,10 +931,8 @@ def bangun(repo, rank):
     with open(os.path.join(out, "layout.txt"), "w") as f:
         for n, x, y, z, yaw, sk in T.isi:
             f.write("%s %.2f %.2f %.2f %.1f %.3f\n" % (n, x, y, z, yaw, sk))
-    A.img.save(os.path.join(out, "atlas.png"), optimize=True)
-    (X.tek_jalan if baru else tek_jalan)(cfg["tema"], cfg["setengah"], cfg["bahu"]).save(os.path.join(out, "jalan.png"), optimize=True)
-    (X.tek_tanah if baru else tek_tanah)(cfg["tema"]).save(os.path.join(out, "tanah.png"), optimize=True)
-    (X.tek_langit if baru else tek_langit)(cfg["tema"]).save(os.path.join(out, "langit.png"), optimize=True)
+    import foto_tekstur   # tekstur foto (atlas, jalan, tanah, langit, normal map)
+    foto_tekstur.kerjakan(repo, rank)
     return cfg, T, P, A, out
 
 

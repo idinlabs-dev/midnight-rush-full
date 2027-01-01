@@ -146,6 +146,11 @@ class Layar:
 
 
 def render(out, cfg, T, P, s, W=960, H=540):
+    # supersampling 2x supaya tekstur foto tidak bergerigi di pratinjau
+    return _render(out, cfg, T, P, s, W * 2, H * 2).resize((W, H), Image.LANCZOS)
+
+
+def _render(out, cfg, T, P, s, W, H):
     tex = {n: np.array(Image.open(os.path.join(out, n + ".png")).convert("RGBA")) for n in ("atlas", "jalan", "tanah")}
     langit = Image.open(os.path.join(out, "langit.png"))
     (x, z), (dx, dz) = sampel(T.p, T.cum, s)
@@ -176,7 +181,7 @@ def render(out, cfg, T, P, s, W=960, H=540):
             if tx is not tex["atlas"]:
                 cahaya, ao = 1.06, 1.0
             nyala = tx is tex["atlas"] and float(uv[tri, 1].mean()) < batas_nyala
-            L.tri(p, uv[tri], tx, np.array((1.18, 1.1, 1.0)) if nyala else warna_cahaya * cahaya * ao, kab, cut)
+            L.tri(p, uv[tri], tx, np.array((1.05, 0.98, 0.9)) if nyala else warna_cahaya * cahaya * ao, kab, cut)
 
     e = T.tepi
     up = np.array((0, 1, 0.0))

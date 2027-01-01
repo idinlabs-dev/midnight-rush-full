@@ -41,7 +41,7 @@ namespace MidnightRush.Arenas
                 rank = 15, arenaId = 6, key = "raja15_cipondoh", folder = "ArenaRaja/raja15/",
                 nama = "Sawah Cipondoh", subjudul = "Desa Cipondoh, Tirtamulya • aspal basah, banyak tikungan • 5,1 km",
                 teksFinis = "FINIS CIPONDOH!", teksRute = "Desa Cipondoh",
-                setengahLebar = 4.5f, bahu = 1.2f, lajur = 2, aiMaxSpeed = 64f, aiLatAcc = 10f, kilapJalan = 0.34f,
+                setengahLebar = 4.5f, bahu = 1.2f, lajur = 2, aiMaxSpeed = 64f, aiLatAcc = 10f, kilapJalan = 0.6f,
                 arahMatahari = new[] { 0.40f, 0.75f, -0.50f }, matahari = new[] { 1.20f, 1.20f, 1.18f },
                 ambLangit = new[] { 0.62f, 0.72f, 0.86f }, ambTanah = new[] { 0.30f, 0.30f, 0.22f },
                 kabut = new[] { 0.34f, 0.40f, 0.44f }, kabutRapat = 0.0040f,
@@ -68,7 +68,7 @@ namespace MidnightRush.Arenas
                 ambLangit = new[] { 0.44f, 0.36f, 0.54f }, ambTanah = new[] { 0.46f, 0.30f, 0.18f },
                 kabut = new[] { 0.085f, 0.050f, 0.125f }, kabutRapat = 0.0050f,
                 langitAtas = new[] { 0.04f, 0.055f, 0.17f }, cakrawala = new[] { 0.28f, 0.19f, 0.36f },
-                malam = true, batasNyala = 0.4375f, kuatNyala = 1.25f, jarakPandang = 0.82f,
+                malam = true, batasNyala = 0.4375f, kuatNyala = 0.8f, jarakPandang = 0.82f,
             },
             new MRArenaRajaInfo
             {
