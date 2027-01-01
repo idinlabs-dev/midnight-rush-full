@@ -1,7 +1,7 @@
 // =============================================================================
 //  Midnight Rush - Daftar arena Raja (satu-satunya sumber: rank -> arena).
-//  Sekarang: Raja #15 Raka dan #14 Dimas. Raja 13..1 tinggal ditambah:
-//    1) tambah satu entri di Semua (arenaId berikutnya: 8, 9, 10, ...),
+//  Sekarang: Raja #15 Raka, #14 Dimas, #13 Sinta, #12 Bimo. Raja 11..1 tinggal ditambah:
+//    1) tambah satu entri di Semua (arenaId berikutnya: 10, 11, 12, ...),
 //    2) tambah entri rank yang sama di tools/buat_arena_raja.py lalu jalankan,
 //    3) selesai. Duel, nama arena, dunia, banner, finis otomatis ikut.
 //  Raja tanpa entri tetap duel di Cikampek-Purwakarta seperti sebelumnya.
@@ -22,6 +22,10 @@ namespace MidnightRush.Arenas
         // cahaya (RGB)
         public float[] arahMatahari, matahari, ambLangit, ambTanah, kabut, langitAtas, cakrawala;
         public float kabutRapat;
+        // arena malam (#13): bagian atlas dengan uv.y < batasNyala memancar sendiri sekuat kuatNyala
+        public bool malam;
+        public float batasNyala, kuatNyala;
+        public float jarakPandang = 1f;   // pengali radius streaming (kabut tebal = boleh lebih dekat)
     }
 
     public static class MRArenaRajaDaftar
@@ -53,6 +57,29 @@ namespace MidnightRush.Arenas
                 ambLangit = new[] { 0.62f, 0.44f, 0.50f }, ambTanah = new[] { 0.34f, 0.22f, 0.16f },
                 kabut = new[] { 0.52f, 0.18f, 0.08f }, kabutRapat = 0.0036f,
                 langitAtas = new[] { 0.23f, 0.16f, 0.31f }, cakrawala = new[] { 0.96f, 0.42f, 0.20f },
+            },
+            new MRArenaRajaInfo
+            {
+                rank = 13, arenaId = 8, key = "raja13_malioboro", folder = "ArenaRaja/raja13/",
+                nama = "Malam Malioboro", subjudul = "Jalan Malioboro, Yogyakarta • tikungan patah di antara ruko • 4,5 km",
+                teksFinis = "FINIS MALIOBORO!", teksRute = "Jalan Malioboro",
+                setengahLebar = 5.0f, bahu = 1.2f, lajur = 2, aiMaxSpeed = 64f, aiLatAcc = 10f, kilapJalan = 0.62f,
+                arahMatahari = new[] { -0.30f, 0.80f, 0.52f }, matahari = new[] { 0.42f, 0.42f, 0.62f },
+                ambLangit = new[] { 0.44f, 0.36f, 0.54f }, ambTanah = new[] { 0.46f, 0.30f, 0.18f },
+                kabut = new[] { 0.085f, 0.050f, 0.125f }, kabutRapat = 0.0050f,
+                langitAtas = new[] { 0.04f, 0.055f, 0.17f }, cakrawala = new[] { 0.28f, 0.19f, 0.36f },
+                malam = true, batasNyala = 0.4375f, kuatNyala = 1.25f, jarakPandang = 0.82f,
+            },
+            new MRArenaRajaInfo
+            {
+                rank = 12, arenaId = 9, key = "raja12_ikn", folder = "ArenaRaja/raja12/",
+                nama = "Sumbu Nusantara", subjudul = "IKN Nusantara, Kalimantan Timur • poros lebar, lurus panjang • 7,3 km",
+                teksFinis = "FINIS NUSANTARA!", teksRute = "IKN Nusantara",
+                setengahLebar = 8.0f, bahu = 2.0f, lajur = 4, aiMaxSpeed = 78f, aiLatAcc = 10f, kilapJalan = 0.72f,
+                arahMatahari = new[] { 0.35f, 0.86f, 0.36f }, matahari = new[] { 1.75f, 1.62f, 1.42f },
+                ambLangit = new[] { 0.60f, 0.74f, 0.96f }, ambTanah = new[] { 0.28f, 0.34f, 0.22f },
+                kabut = new[] { 0.36f, 0.53f, 0.74f }, kabutRapat = 0.0022f,
+                langitAtas = new[] { 0.17f, 0.44f, 0.84f }, cakrawala = new[] { 0.74f, 0.87f, 0.96f },
             },
         };
 

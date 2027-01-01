@@ -10,6 +10,7 @@ Shader "MidnightRush/Cikampek/Pbr"
         _ArmMap("AO Rough Metal", 2D) = "white" {}
         _Col("Color (linear)", Vector) = (1,1,1,1)
         _Params("rough metal normal cut", Vector) = (0.8,0,0,0)
+        _Glow("glow: batas uv.y, kekuatan (0 = mati)", Vector) = (0,0,0,0)
     }
     SubShader
     {
@@ -28,7 +29,7 @@ Shader "MidnightRush/Cikampek/Pbr"
             TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);
             TEXTURE2D(_ArmMap); SAMPLER(sampler_ArmMap);
             CBUFFER_START(UnityPerMaterial)
-                float4 _Col, _Params;
+                float4 _Col, _Params, _Glow;
             CBUFFER_END
             float4 _MRW_SunDir, _MRW_Sun, _MRW_AmbSky, _MRW_AmbGround, _MRW_Fog;
 
@@ -121,6 +122,9 @@ Shader "MidnightRush/Cikampek/Pbr"
                     float3 Fe = F0 + (max(1 - rough, F0.r) - F0) * pow(1 - NoV, 5);
                     c += env * Fe * ao;
                 }
+
+                // lampu/etalase arena malam: bagian atlas di bawah batas memancar sendiri (tanpa draw call tambahan)
+                c += base * (_Glow.y * step(i.uv.y, _Glow.x));
 
                 float fd = distance(i.wp, _WorldSpaceCameraPos) * _MRW_Fog.w;
                 float glow = pow(saturate(dot(-V, L)), 6);   // kabut hangat ke arah matahari

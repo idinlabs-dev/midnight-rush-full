@@ -1,0 +1,180 @@
+{
+ "raja13": {
+  "panjang_balap_m": 4485,
+  "instans": 2585,
+  "sektor": 83,
+  "segitiga_total_lod0": 51640,
+  "terburuk_segitiga_drawcall": {
+   "rendah": [
+    6398,
+    36
+   ],
+   "sedang": [
+    9116,
+    46
+   ],
+   "tinggi": [
+    12378,
+    61
+   ]
+  },
+  "prefab": {
+   "ruko_batik": [
+    18,
+    12
+   ],
+   "ruko_bakpia": [
+    18,
+    12
+   ],
+   "ruko_hotel": [
+    18,
+    12
+   ],
+   "ruko_angkringan": [
+    18,
+    12
+   ],
+   "lampu_malio": [
+    26,
+    12
+   ],
+   "andong": [
+    4,
+    2
+   ],
+   "becak": [
+    4,
+    2
+   ],
+   "lesehan": [
+    48,
+    6
+   ],
+   "pohon": [
+    4,
+    2
+   ],
+   "tugu": [
+    26,
+    26
+   ],
+   "chevron": [
+    20,
+    2
+   ],
+   "chevron_kiri": [
+    20,
+    2
+   ],
+   "cermin": [
+    10,
+    2
+   ],
+   "lampion": [
+    2,
+    2
+   ],
+   "gapura": [
+    24,
+    24
+   ]
+  },
+  "banner": {
+   "menghadap_grid": 0.98,
+   "jarak_ke_as_jalan_m": 6.5,
+   "tepi_jalan_m": 6.2
+  }
+ },
+ "raja12": {
+  "panjang_balap_m": 8357,
+  "instans": 5417,
+  "sektor": 258,
+  "segitiga_total_lod0": 66316,
+  "terburuk_segitiga_drawcall": {
+   "rendah": [
+    2608,
+    36
+   ],
+   "sedang": [
+    3584,
+    46
+   ],
+   "tinggi": [
+    4796,
+    65
+   ]
+  },
+  "prefab": {
+   "hutan": [
+    4,
+    2
+   ],
+   "emergen": [
+    4,
+    2
+   ],
+   "tebing": [
+    4,
+    4
+   ],
+   "menara_biru": [
+    20,
+    10
+   ],
+   "menara_tosca": [
+    20,
+    10
+   ],
+   "rel": [
+    18,
+    2
+   ],
+   "lampu_surya": [
+    20,
+    2
+   ],
+   "bendera": [
+    4,
+    4
+   ],
+   "crane": [
+    24,
+    22
+   ],
+   "garuda": [
+    80,
+    22
+   ],
+   "titik_nol": [
+    34,
+    25
+   ],
+   "gantry": [
+    24,
+    24
+   ],
+   "jarak500": [
+    10,
+    2
+   ],
+   "jarak1": [
+    10,
+    2
+   ],
+   "chevron": [
+    20,
+    2
+   ],
+   "chevron_kiri": [
+    20,
+    2
+   ]
+  },
+  "banner": {
+   "menghadap_grid": 0.97,
+   "jarak_ke_as_jalan_m": 11.1,
+   "tepi_jalan_m": 10.0
+  }
+ }
+}

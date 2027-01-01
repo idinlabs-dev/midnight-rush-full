@@ -26,15 +26,19 @@ class Uji
     {
         string res = arg[0];
         Cek(MRArenaRajaDaftar.ArenaUntukRank(15) == 6 && MRArenaRajaDaftar.ArenaUntukRank(14) == 7, "Raka -> arena 6, Dimas -> arena 7");
-        bool lain = true; for (int r = 1; r <= 13; r++) lain &= MRArenaRajaDaftar.ArenaUntukRank(r) == 4;
-        Cek(lain, "Raja #1..#13 tetap Cikampek (4)");
+        bool lain = true; for (int r = 1; r <= 11; r++) lain &= MRArenaRajaDaftar.ArenaUntukRank(r) == 4;
+        Cek(lain, "Raja #1..#11 tetap Cikampek (4)");
         Cek(MRArenaResmi.Petakan(6) == 6 && MRArenaResmi.Petakan(7) == 7, "duel tidak dipetakan balik ke Cikampek");
         bool lama = true; foreach (var x in new[] { -1, 0, 1, 2, 3, 4, 99 }) lama &= MRArenaResmi.Petakan(x) == 4;
         Cek(lama && MRArenaResmi.Petakan(5) == 5, "indeks arena save lama tetap dipetakan seperti dulu");
         Cek(MRArenaResmi.PetakanPilihan(6) == 4 && MRArenaResmi.PetakanPilihan(7) == 4 && MRArenaResmi.PetakanPilihan(5) == 5, "arena Raja tidak bisa jadi pilihan bebas di save");
         Cek(MRArenaResmi.SekaliJalan(6) && MRArenaResmi.SekaliJalan(7), "arena Raja point-to-point");
+        Cek(MRArenaRajaDaftar.ArenaUntukRank(13) == 8 && MRArenaRajaDaftar.ArenaUntukRank(12) == 9, "Sinta -> arena 8, Bimo -> arena 9");
+        Cek(MRArenaResmi.Petakan(8) == 8 && MRArenaResmi.Petakan(9) == 9, "duel Sinta/Bimo tidak dipetakan balik ke Cikampek");
+        Cek(MRArenaResmi.PetakanPilihan(8) == 4 && MRArenaResmi.PetakanPilihan(9) == 4, "arena 8/9 tidak bisa jadi pilihan bebas di save");
+        Cek(MRArenaResmi.SekaliJalan(8) && MRArenaResmi.SekaliJalan(9), "arena 8/9 point-to-point");
         var nama = MRArenaRajaDaftar.NamaArena("a", "a", "a", "a", "a", "b");
-        Cek(nama.Length == 8 && nama[6] == "Sawah Cipondoh" && nama[7] == "Industri Suryacipta" && nama[5] == "b", "nama arena indeks 0..7");
+        Cek(nama.Length == 10 && nama[6] == "Sawah Cipondoh" && nama[7] == "Industri Suryacipta" && nama[8] == "Malam Malioboro" && nama[9] == "Sumbu Nusantara" && nama[5] == "b", "nama arena indeks 0..9");
 
         foreach (var info in MRArenaRajaDaftar.Semua)
         {
@@ -46,6 +50,19 @@ class Uji
             Cek(start > 40f, $"{info.key}: ada ruang di belakang grid (start {start:0} m)");
             Cek(sp.Length - finish > 170f, $"{info.key}: sisa jalan sesudah finis {sp.Length - finish:0} m (AI berhenti +160 m)");
             Cek(1f / kmax > info.setengahLebar + info.bahu, $"{info.key}: radius tikungan terkecil {1f / kmax:0.0} m > setengah jalan+bahu");
+            // dua lapis aspal yang berimpit akan berkedip (z-fighting): tidak boleh ada
+            int impit = 0;
+            for (float u = 0f; u < sp.Length; u += 4f)
+            {
+                sp.SampleAt(u, out var pu, out _, out _);
+                for (float w = u + 80f; w < sp.Length; w += 4f)
+                {
+                    sp.SampleAt(w, out var pw, out _, out _);
+                    float dx = pu.x - pw.x, dz = pu.z - pw.z, batas = info.setengahLebar + info.bahu;
+                    if (dx * dx + dz * dz < batas * batas) { impit++; break; }
+                }
+            }
+            Cek(impit == 0, $"{info.key}: jalan tidak berimpit dengan dirinya sendiri");
             float t = Balap(sp, start, finish, out float s);
             Cek(s >= finish, $"{info.key}: AI selesai {finish - start:0} m dalam {t:0.0} s (rata-rata {(finish - start) / t * 3.6f:0} km/j)");
         }

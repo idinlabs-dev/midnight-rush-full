@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Pratinjau + statistik arena Raja TANPA Unity (render perangkat lunak, bukan tangkapan layar game).
-Pakai: python3 tools/pratinjau_arena.py <folder_repo> <folder_keluar>
+Pakai: python3 tools/pratinjau_arena.py <folder_repo> <folder_keluar> [rank ...]
 Meniru aturan MRArenaRajaDunia.cs: jalan 4 m per ruas, sektor 80 m, LOD0 dekat / LOD1 jauh."""
 import json, math, os, struct, sys
 import numpy as np
@@ -44,7 +44,7 @@ def instansi(v, x, y, z, yaw, sk):
     return w, v[:, 3:6] @ R.T, v[:, 6:8]
 
 
-def statistik(T, P):
+def statistik(T, P, pandang=1.0):
     sektor = {}
     for it in T.isi:
         sektor.setdefault((math.floor(it[1] / SEKTOR), math.floor(it[3] / SEKTOR)), []).append(it)
@@ -61,12 +61,12 @@ def statistik(T, P):
             t = d = 0
             for k, v in tri.items():
                 px, pz = (k[0] + .5) * SEKTOR, (k[1] + .5) * SEKTOR
-                if math.hypot(px - mx, pz - mz) < RADIUS[q]:
+                if math.hypot(px - mx, pz - mz) < RADIUS[q] * pandang:
                     l = 0 if math.hypot(px - cx, pz - cz) < DEKAT[q] else 1
                     t += v[l]; d += draw[k][l]
             for a, b in ruas:
                 p = sampel(T.p, T.cum, (a + b) / 2)[0]
-                if math.hypot(p[0] - mx, p[1] - mz) < RADIUS[q] + 60:
+                if math.hypot(p[0] - mx, p[1] - mz) < RADIUS[q] * pandang + 60:
                     t += 2 * math.ceil((b - a) / 4); d += 1
             t += 2; d += 1  # tanah dasar
             terburuk = (max(terburuk[0], t), max(terburuk[1], d), 0)
@@ -157,6 +157,11 @@ def render(out, cfg, T, P, s, W=960, H=540):
     grip = cfg["tema"] == "grip"
     kab = ((150, 164, 170), 0.0040) if grip else ((190, 104, 74), 0.0036)
     warna_cahaya = np.array((0.93, 0.98, 1.04)) if grip else np.array((1.08, 0.90, 0.78))
+    batas_nyala = 0.0
+    if cfg["tema"] == "hairpin":
+        kab, warna_cahaya, batas_nyala = ((72, 48, 90), 0.0050), np.array((0.80, 0.68, 0.66)), 1 - 576 / 1024
+    elif cfg["tema"] == "topspeed":
+        kab, warna_cahaya = ((186, 214, 236), 0.0022), np.array((1.08, 1.06, 1.0))
     matahari = np.array((0.4, 0.75, -0.5)); matahari /= np.linalg.norm(matahari)
 
     def gambar(w, n, uv, t, tx, cut=False):
@@ -170,7 +175,8 @@ def render(out, cfg, T, P, s, W=960, H=540):
             ao = 1.0 if cut else 0.72 + 0.28 * min(1.0, max(0.0, float(w[tri, 1].mean()) / 1.8))
             if tx is not tex["atlas"]:
                 cahaya, ao = 1.06, 1.0
-            L.tri(p, uv[tri], tx, warna_cahaya * cahaya * ao, kab, cut)
+            nyala = tx is tex["atlas"] and float(uv[tri, 1].mean()) < batas_nyala
+            L.tri(p, uv[tri], tx, np.array((1.18, 1.1, 1.0)) if nyala else warna_cahaya * cahaya * ao, kab, cut)
 
     e = T.tepi
     up = np.array((0, 1, 0.0))
@@ -252,10 +258,10 @@ if __name__ == "__main__":
     repo, keluar = sys.argv[1], sys.argv[2]
     os.makedirs(keluar, exist_ok=True)
     laporan = {}
-    for rank in sorted(ARENA, reverse=True):
+    for rank in ([int(a) for a in sys.argv[3:]] or sorted(ARENA, reverse=True)):
         cfg, T, _, _, out = bangun(repo, rank)
         P = muat(out)
-        hasil, total, nsek = statistik(T, P)
+        hasil, total, nsek = statistik(T, P, 0.82 if rank == 13 else 1.0)
         laporan["raja%d" % rank] = dict(
             panjang_balap_m=round(float(T.finish - T.start)), instans=len(T.isi), sektor=nsek,
             segitiga_total_lod0=int(total),

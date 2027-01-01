@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generator arena Raja Midnight Rush (butuh Pillow + numpy).
 
-Pakai:  python3 tools/buat_arena_raja.py <folder_repo>
+Pakai:  python3 tools/buat_arena_raja.py <folder_repo> [rank ...]
 Baca    <repo>/arena-raja/osm-raw-*.json   (OpenStreetMap, ODbL)
 Tulis   <repo>/project/Assets/Resources/ArenaRaja/raja<NN>/
           route.txt layout.txt prefabs.bytes atlas.png jalan.png tanah.png langit.png
@@ -29,6 +29,19 @@ ARENA = {
         waypoint=[(1550, -1500), (900, -700), (100, 120), (-100, 130), (-620, 270), (-900, -620), (-450, -780),
                   (150, -880), (350, -840), (780, -490), (330, -90)],
     ),
+    13: dict(   # Jalan Malioboro (way 357658484): turun-naik gang nyata -> tikungan patah beruntun
+        tema="hairpin", osm="malioboro", asal=(-7.7932485, 110.3657751), komponen=True,
+        setengah=5.0, bahu=1.2, potong=(20.0, 4980.0), mulai=95.0, sisa=230.0, halus=15.0,
+        waypoint=[(43, 346), (-43, -346), (365, -380), (205, 250), (-200, 372), (-420, 188), (-495, -29),
+                  (-95, -75), (-200, -330), (-43, -346), (-60, -465), (-400, -395), (-405, -660), (-90, -690),
+                  (-113, -897), (385, -900)],
+    ),
+    12: dict(   # IKN Nusantara (node 9442672492): start dekat titik, lalu poros panjang ke barat daya
+        tema="topspeed", osm="ikn", asal=(-0.9730669, 116.7087104), komponen=True,
+        setengah=8.0, bahu=2.0, potong=(300.0, 9500.0), mulai=95.0, sisa=260.0, halus=70.0,
+        waypoint=[(230, 150), (0, -60), (-150, -420), (-750, -620), (-1550, -420), (-1850, -1000),
+                  (-3000, -1500), (-4700, -1850), (-5400, -2600), (-5200, -3600)],
+    ),
 }
 
 
@@ -50,6 +63,24 @@ def muat_osm(repo, nama, asal):
             adj.setdefault(a, {})[b] = L
             adj.setdefault(b, {})[a] = L
     return pos, adj
+
+
+def komponen_utama(adj):
+    """Jaringan jalan tersambung terbesar (data IKN punya potongan jalan terpisah)."""
+    lihat, terbaik = set(), set()
+    for n in adj:
+        if n in lihat:
+            continue
+        tumpuk, k = [n], {n}
+        while tumpuk:
+            for v in adj[tumpuk.pop()]:
+                if v not in k:
+                    k.add(v)
+                    tumpuk.append(v)
+        lihat |= k
+        if len(k) > len(terbaik):
+            terbaik = k
+    return {n: adj[n] for n in adj if n in terbaik}
 
 
 def rute_osm(pos, adj, waypoint):
@@ -860,13 +891,19 @@ def tulis_prefab(path, P):
 def bangun(repo, rank):
     cfg = ARENA[rank]
     pos, adj = muat_osm(repo, cfg["osm"], cfg["asal"])
+    if cfg.get("komponen"):
+        adj = komponen_utama(adj)
     mentah = rute_osm(pos, adj, cfg["waypoint"])
     pts = haluskan(mentah, cfg["potong"][0], cfg["potong"][1], cfg["halus"])
-    grip = cfg["tema"] == "grip"
-    A = atlas_grip() if grip else atlas_agresif()
-    P = prefab_grip(A) if grip else prefab_agresif(A)
+    import tema_13_12 as X
+    tema = cfg["tema"]
+    baru = tema in X.TEMA
+    buat_atlas, buat_prefab, buat_tata = X.TEMA[tema] if baru else \
+        (atlas_grip, prefab_grip, tata_grip) if tema == "grip" else (atlas_agresif, prefab_agresif, tata_agresif)
+    A = buat_atlas()
+    P = buat_prefab(A)
     T = Tata(cfg, pts, P)
-    (tata_grip if grip else tata_agresif)(T, random.Random(1000 + rank))
+    buat_tata(T, random.Random(1000 + rank))
 
     out = os.path.join(repo, "project", "Assets", "Resources", "ArenaRaja", "raja%02d" % rank)
     os.makedirs(out, exist_ok=True)
@@ -879,15 +916,15 @@ def bangun(repo, rank):
         for n, x, y, z, yaw, sk in T.isi:
             f.write("%s %.2f %.2f %.2f %.1f %.3f\n" % (n, x, y, z, yaw, sk))
     A.img.save(os.path.join(out, "atlas.png"), optimize=True)
-    tek_jalan(cfg["tema"], cfg["setengah"], cfg["bahu"]).save(os.path.join(out, "jalan.png"), optimize=True)
-    tek_tanah(cfg["tema"]).save(os.path.join(out, "tanah.png"), optimize=True)
-    tek_langit(cfg["tema"]).save(os.path.join(out, "langit.png"), optimize=True)
+    (X.tek_jalan if baru else tek_jalan)(cfg["tema"], cfg["setengah"], cfg["bahu"]).save(os.path.join(out, "jalan.png"), optimize=True)
+    (X.tek_tanah if baru else tek_tanah)(cfg["tema"]).save(os.path.join(out, "tanah.png"), optimize=True)
+    (X.tek_langit if baru else tek_langit)(cfg["tema"]).save(os.path.join(out, "langit.png"), optimize=True)
     return cfg, T, P, A, out
 
 
 if __name__ == "__main__":
     repo = sys.argv[1] if len(sys.argv) > 1 else "."
-    for rank in sorted(ARENA, reverse=True):
+    for rank in ([int(a) for a in sys.argv[2:]] or sorted(ARENA, reverse=True)):
         cfg, T, P, A, out = bangun(repo, rank)
         print("raja", rank, "panjang %.0f m balap %.0f m" % (T.cum[-1], T.finish - T.start),
               "instans", len(T.isi), "tikungan", len(T.tikungan()))

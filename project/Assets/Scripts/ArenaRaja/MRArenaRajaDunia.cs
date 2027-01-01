@@ -36,7 +36,7 @@ namespace MidnightRush.World
         MRArenaRajaInfo info;
 
         int Kualitas => Mathf.Clamp(GameSave.Data.quality, 0, 2);
-        float RadiusPandang => Kualitas == 0 ? 190f : Kualitas == 1 ? 240f : 300f;
+        float RadiusPandang => (Kualitas == 0 ? 190f : Kualitas == 1 ? 240f : 300f) * info.jarakPandang;
         float RadiusDekat => Kualitas == 0 ? 90f : Kualitas == 1 ? 120f : 150f;
 
         public static void Build(GameObject track, Spline spline, MRArenaRajaInfo info)
@@ -76,6 +76,8 @@ namespace MidnightRush.World
 
             matObjek[0] = Bahan(pbr, "raja_solid", atlas, 0.85f, false);
             matObjek[1] = Bahan(pbr, "raja_cut", atlas, 0.9f, true);
+            var nyala = new Vector4(info.batasNyala, info.kuatNyala, 0f, 0f);
+            foreach (var m in matObjek) m.SetVector("_Glow", nyala);
             matJalan = Bahan(pbr, "raja_jalan", jalan, info.kilapJalan, false);
             matTanah = Bahan(pbr, "raja_tanah", tanah, 0.95f, false);
             sky = new Material(pano);

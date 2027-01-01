@@ -78,7 +78,7 @@ namespace MidnightRush.Graphics
                     sunDir = new Vector3(raja.arahMatahari[0], raja.arahMatahari[1], raja.arahMatahari[2]),
                     amb = C3(raja.ambLangit), ambGround = C3(raja.ambTanah), fog = C3(raja.cakrawala), fogDensity = 0.003f,
                     cloud = C3(raja.cakrawala), ridge = C3(raja.ambTanah), road = C(0.18f, 0.18f, 0.20f),
-                    night = 0f, wet = basah ? 0.4f : 0f, city = 0f, ridgeOn = 0f, mesa = 0f, stars = 0f, clouds = 0.6f };
+                    night = raja.malam ? 1f : 0f, wet = basah ? 0.4f : 0f, city = 0f, ridgeOn = 0f, mesa = 0f, stars = raja.malam ? 0.5f : 0f, clouds = 0.6f };
             }
             switch (arena)
             {
