@@ -1,0 +1,48 @@
+name: tmp-arena1110-extract
+
+on:
+  push:
+    paths:
+      - ".github/workflows/tmp-arena1110-extract.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Ekstrak patch ke root, timpa, lalu bersihkan
+        shell: bash
+        run: |
+          set -euxo pipefail
+          ZIP="_incoming-arena1110patch/sinkron-arena-raja-1110-bagian01.zip"
+          test -f "$ZIP"
+          python3 - "$ZIP" <<'PY'
+          import sys, zipfile, collections
+          z=zipfile.ZipFile(sys.argv[1])
+          names=[n for n in z.namelist() if n and not n.endswith('/')]
+          print('files:', len(names))
+          for n in names[:200]:
+              print(n)
+          bad=[n for n in names if n.startswith('/') or '..' in n.split('/')]
+          assert not bad, bad
+          print('top:', collections.Counter(n.split('/')[0] for n in names))
+          PY
+          unzip -o "$ZIP" -x '__MACOSX/*' '*/.DS_Store' '.DS_Store' '.git/*' '_incoming-arena1110patch/*'
+          rm -rf _incoming-arena1110patch
+          rm -f .github/workflows/tmp-arena1110-extract.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan"
+            exit 0
+          fi
+          git commit -m "Sinkron arena raja 1110 bagian01: ekstrak patch ke root, hapus incoming dan workflow sementara [skip ci]"
+          git push
