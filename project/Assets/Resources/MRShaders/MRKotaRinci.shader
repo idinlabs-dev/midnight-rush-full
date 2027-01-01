@@ -18,6 +18,7 @@ Shader "MidnightRush/KotaRinci"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma target 3.0
             #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
@@ -29,12 +30,13 @@ Shader "MidnightRush/KotaRinci"
             float _MRKwMalam;
 
             struct A { float4 pos : POSITION; float2 uv : TEXCOORD0; float2 teduh : TEXCOORD1; half4 warna : COLOR; };
-            struct V { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; float2 teduh : TEXCOORD1; float kabut : TEXCOORD2; half3 warna : COLOR; };
+            struct V { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; float2 teduh : TEXCOORD1; float kabut : TEXCOORD2; float3 dunia : TEXCOORD3; half3 warna : COLOR; };
 
             V vert(A i)
             {
                 V o;
-                o.pos = TransformObjectToHClip(i.pos.xyz);
+                o.dunia = TransformObjectToWorld(i.pos.xyz);
+                o.pos = TransformWorldToHClip(o.dunia);
                 o.uv = i.uv;
                 o.teduh = i.teduh;
                 o.warna = i.warna.rgb;
@@ -47,8 +49,15 @@ Shader "MidnightRush/KotaRinci"
                 half4 t = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv);
                 clip(t.a - _Cutoff);
                 half lampu = saturate(t.a * _Emis + i.teduh.y);
-                half3 ambien = lerp(half3(0.85h, 0.85h, 0.85h), half3(0.34h, 0.38h, 0.56h), _MRKwMalam);
-                half3 gelap = t.rgb * i.warna * i.teduh.x * ambien;
+                half3 ambien = lerp(half3(0.95h, 0.95h, 0.95h), half3(0.82h, 0.84h, 1.00h), _MRKwMalam);
+                // normal bidang dari turunan posisi: cahaya bulan + pantulan lampu jalan dari bawah
+                float3 n = normalize(cross(ddy(i.dunia), ddx(i.dunia)));
+                if (dot(n, _WorldSpaceCameraPos - i.dunia) < 0) n = -n;
+                half bulan = saturate(dot(n, normalize(float3(0.35, 0.75, -0.55))));
+                half3 cahaya = ambien * (0.82h + 0.38h * bulan);
+                half bawah = saturate(1.0 - i.dunia.y / 5.5) * (1.0h - abs(n.y)) * _MRKwMalam;
+                cahaya += half3(0.22h, 0.13h, 0.05h) * bawah;
+                half3 gelap = t.rgb * i.warna * i.teduh.x * cahaya;
                 half3 terang = t.rgb * lerp(half3(1, 1, 1), i.warna, 0.35h) * 1.12h;
                 half3 c = lerp(gelap, terang, lampu);
                 return half4(MixFog(c, i.kabut), 1);

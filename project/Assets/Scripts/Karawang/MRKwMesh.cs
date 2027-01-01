@@ -1,7 +1,7 @@
 // =============================================================================
-//  Midnight Rush - susun mesh low-poly per sel 250 m dari tata kota.
+//  Midnight Rush - susun mesh per sel 250 m dari tata kota (tekstur foto).
 //  Lapis 0 "bangun" (jarak sedang), lapis 1 "prop" + 2 "kilau" (dekat saja).
-//  Detail ada di atlas; bentuk hanya bidang datar. uv2 = (teduh, pancar).
+//  Detail foto ada di atlas; bentuk bervolume (silinder, profil mobil, lis). uv2 = (teduh, pancar).
 // =============================================================================
 using System.Collections.Generic;
 using UnityEngine;
@@ -93,17 +93,58 @@ namespace MidnightRush.Karawang
 
         void Kubah(Bingkai b, float y, float r)
         {
-            const int N = 8;
-            for (int i = 0; i < N; i++)
+            const int N = 24, L = 7;
+            for (int j = 0; j < L; j++)
             {
-                float a0 = i * Mathf.PI * 2f / N, a1 = (i + 1) * Mathf.PI * 2f / N;
-                Vector3 p0 = b.P(Mathf.Cos(a0) * r, y, Mathf.Sin(a0) * r), p1 = b.P(Mathf.Cos(a1) * r, y, Mathf.Sin(a1) * r);
-                Vector3 q0 = b.P(Mathf.Cos(a0) * r * 0.75f, y + r * 0.75f, Mathf.Sin(a0) * r * 0.75f), q1 = b.P(Mathf.Cos(a1) * r * 0.75f, y + r * 0.75f, Mathf.Sin(a1) * r * 0.75f);
-                Vector3 top = b.P(0, y + r * 1.35f, 0);
-                float s = 0.75f + 0.25f * Mathf.Abs(Mathf.Cos(a0));
-                Quad(p1, q1, q0, p0, MRAtlasB.KUBAH, Putih, s);
-                Tri(q1, top, q0, MRAtlasB.KUBAH, Putih, s);
+                float f0 = j * Mathf.PI * 0.5f / L, f1 = (j + 1) * Mathf.PI * 0.5f / L;
+                float r0 = Mathf.Cos(f0) * r, r1 = Mathf.Cos(f1) * r, y0 = y + Mathf.Sin(f0) * r * 1.15f, y1 = y + Mathf.Sin(f1) * r * 1.15f;
+                for (int i = 0; i < N; i++)
+                {
+                    float a0 = i * Mathf.PI * 2f / N, a1 = (i + 1) * Mathf.PI * 2f / N;
+                    float s = 0.75f + 0.25f * Mathf.Abs(Mathf.Cos(a0));
+                    Quad(b.P(Mathf.Cos(a1) * r0, y0, Mathf.Sin(a1) * r0), b.P(Mathf.Cos(a1) * r1, y1, Mathf.Sin(a1) * r1),
+                         b.P(Mathf.Cos(a0) * r1, y1, Mathf.Sin(a0) * r1), b.P(Mathf.Cos(a0) * r0, y0, Mathf.Sin(a0) * r0), MRAtlasB.KUBAH, Putih, s);
+                }
             }
+            Silinder(b.P(0, 0, 0), y + r * 1.15f, y + r * 1.6f, r * 0.04f, MRAtlasB.KUBAH, 6);
+        }
+
+        // tiang bulat (bukan lagi dua bidang silang)
+        void Silinder(Vector3 p, float y0, float y1, float jari, MRUv r, int sisi = 8, float pancar = 0f)
+        {
+            for (int i = 0; i < sisi; i++)
+            {
+                float a0 = i * Mathf.PI * 2f / sisi, a1 = (i + 1) * Mathf.PI * 2f / sisi;
+                float x0 = p.x + Mathf.Cos(a0) * jari, z0 = p.z + Mathf.Sin(a0) * jari;
+                float x1 = p.x + Mathf.Cos(a1) * jari, z1 = p.z + Mathf.Sin(a1) * jari;
+                float teduh = 0.75f + 0.3f * Mathf.Max(0f, Mathf.Cos((a0 + a1) * 0.5f - 0.8f));
+                Quad(new Vector3(x1, y0, z1), new Vector3(x1, y1, z1), new Vector3(x0, y1, z0), new Vector3(x0, y0, z0), r, Putih, teduh, pancar);
+            }
+        }
+
+        // lis lantai menonjol: memberi bayangan dan kedalaman pada fasad foto
+        void Lis(Bingkai b, float w, float e, float y)
+        {
+            float a = w / 2f + 0.08f, m = e + 0.2f;
+            Muka(b, -a, a, y - 0.09f, y + 0.07f, m, MRAtlasB.POLOS, Putih, 0.85f);
+            Datar(b, -a, a, e, m, y + 0.07f, MRAtlasB.POLOS, Putih, 1.05f);
+            Datar(b, -a, a, e, m, y - 0.09f, MRAtlasB.POLOS, Putih, 0.45f);
+        }
+
+        // pinggiran atap datar (parapet)
+        void Parapet(Bingkai b, float w, float d, float y)
+        {
+            float a = w / 2f, e = d / 2f;
+            Kotak2(b, -a, a, e - 0.18f, e + 0.06f, y, y + 0.45f);
+            Kotak2(b, -a, a, -e, -e + 0.18f, y, y + 0.45f);
+            Kotak2(b, -a, -a + 0.18f, -e, e, y, y + 0.45f);
+            Kotak2(b, a - 0.18f, a, -e, e, y, y + 0.45f);
+        }
+        void Kotak2(Bingkai b, float u0, float u1, float m0, float m1, float y0, float y1)
+        {
+            var c = b.P((u0 + u1) * 0.5f, 0, (m0 + m1) * 0.5f);
+            Kotak(new Bingkai { x = c.x, z = c.z, fx = b.fx, fz = b.fz }, u1 - u0, m1 - m0, y0, y1, MRAtlasB.POLOS, MRAtlasB.POLOS, Putih);
+            Datar(b, u0, u1, m0, m1, y1, MRAtlasB.POLOS, Putih);
         }
 
         // ================= bangunan =================
@@ -127,7 +168,15 @@ namespace MidnightRush.Karawang
                     Quad(b.P(-a, yp - 0.35f, e + 1.1f), b.P(-a, yp, e), b.P(a, yp, e), b.P(a, yp - 0.35f, e + 1.1f), MRAtlasB.KANOPI[o.warna % 4], Putih, 1f);
                     if (o.papan != 255) Papan(b, w - 0.3f, yp + 0.05f, e + 0.09f, MRAtlasB.PAPAN[o.papan], 4f);
                     Datar(b, -a, a, -e, e, h, o.varian < 5 ? MRAtlasB.DAK : Atap(o.atap), Putih);
-                    if (o.varian % 3 == 0) Kotak(b, 1.2f, 1.2f, h, h + 1.4f, MRAtlasB.TOREN, MRAtlasB.TOREN, Putih);
+                    for (float y = 3.4f; y <= h - 1f; y += 3.4f) Lis(b, w, e, y + 0.18f);
+                    if (o.varian < 5) Parapet(b, w, d, h);
+                    if (o.varian % 3 == 0)
+                    {
+                        var tp = b.P(0, 0, 0);
+                        Silinder(tp, h + 0.5f, h + 1.7f, 0.62f, MRAtlasB.TOREN, 12);
+                        Datar(b, -0.45f, 0.45f, -0.45f, 0.45f, h + 1.71f, MRAtlasB.TOREN, Putih);
+                        Silinder(tp, h, h + 0.5f, 0.3f, MRAtlasB.DAK);
+                    }
                     break;
                 }
                 case MRJenisB.Warung:
@@ -288,6 +337,62 @@ namespace MidnightRush.Karawang
             }
         }
 
+        void QuadUv(Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3, Vector2 a, Vector2 b, Vector2 c, Vector2 d, float teduh)
+        {
+            int n = v.Count;
+            v.Add(p0 - asal); v.Add(p1 - asal); v.Add(p2 - asal); v.Add(p3 - asal);
+            uv.Add(a); uv.Add(b); uv.Add(c); uv.Add(d);
+            for (int i = 0; i < 4; i++) { uv2.Add(new Vector2(teduh, 0f)); warna.Add(Putih); }
+            t.Add(n); t.Add(n + 1); t.Add(n + 2); t.Add(n); t.Add(n + 2); t.Add(n + 3);
+        }
+
+        // mobil parkir bervolume: sisi = foto samping, atap/kap mengikuti siluet, depan-belakang = foto asli
+        void MobilParkir(Bingkai b, int jenis)
+        {
+            const float L = 4.1f, T = 1.5f, W = 0.84f;
+            var r = MRAtlasP.MOBIL[jenis];
+            var prof = MRKwFoto.Profil[jenis];
+            int n = prof.Length - 1;
+            foreach (float u in new[] { -W, W })
+                QuadUv(b.P(u, 0, L / 2f), b.P(u, T, L / 2f), b.P(u, T, -L / 2f), b.P(u, 0, -L / 2f),
+                    new Vector2(r.u0, r.v0), new Vector2(r.u0, r.v1), new Vector2(r.u1, r.v1), new Vector2(r.u1, r.v0), u > 0 ? 1.1f : 0.9f);
+            float du = r.u1 - r.u0, dv = r.v1 - r.v0;
+            for (int i = 1; i < n - 1; i++)
+            {
+                float t0 = i / (float)n, t1 = (i + 1) / (float)n, y0 = prof[i], y1 = prof[i + 1];
+                float m0 = L / 2f - t0 * L, m1 = L / 2f - t1 * L;
+                // warna cat/kaca diambil dari pita tipis tepat di bawah garis atap foto samping
+                var a0 = new Vector2(r.u0 + du * t0, r.v0 + dv * Mathf.Max(0.05f, y0 - 0.10f));
+                var a1 = new Vector2(r.u0 + du * t1, r.v0 + dv * Mathf.Max(0.05f, y1 - 0.10f));
+                var c0 = new Vector2(a0.x, r.v0 + dv * Mathf.Max(0.08f, y0 - 0.045f));
+                var c1 = new Vector2(a1.x, r.v0 + dv * Mathf.Max(0.08f, y1 - 0.045f));
+                float teduh = y1 - y0 > 0.04f ? 0.8f : 1.2f;
+                QuadUv(b.P(W, y0 * T - 0.02f, m0), b.P(W, y1 * T - 0.02f, m1), b.P(-W, y1 * T - 0.02f, m1), b.P(-W, y0 * T - 0.02f, m0), a0, a1, c1, c0, teduh);
+            }
+            Ujung(b, MRKwFoto.Depan[jenis], L / 2f - L / n, prof[1] * T, prof[1], W, 1f);
+            Ujung(b, MRAtlasP.MUKA[jenis], -L / 2f + L / n, prof[n - 1] * T, prof[n - 1], W, 0.85f);
+        }
+        void Ujung(Bingkai b, MRUv r, float m, float tinggi, float porsi, float w, float teduh)
+        {
+            // 12% bawah foto (ban) dilewati: roda sudah ada di bidang samping
+            float v0 = r.v0 + (r.v1 - r.v0) * 0.12f, v1 = r.v0 + (r.v1 - r.v0) * porsi, dasar = tinggi * 0.12f / porsi;
+            QuadUv(b.P(-w, dasar, m), b.P(-w, tinggi, m), b.P(w, tinggi, m), b.P(w, dasar, m),
+                new Vector2(r.u0, v0), new Vector2(r.u0, v1), new Vector2(r.u1, v1), new Vector2(r.u1, v0), teduh);
+        }
+
+        // tanaman: beberapa bidang berputar agar rimbun dari semua arah
+        void Rimbun(float x, float z, float y0, float y1, float lebar, MRUv r, int bidang, float putar)
+        {
+            float a = lebar / 2f;
+            for (int i = 0; i < bidang; i++)
+            {
+                float s = putar + i * Mathf.PI / bidang;
+                float dx = Mathf.Cos(s) * a, dz = Mathf.Sin(s) * a;
+                Quad(new Vector3(x - dx, y0, z - dz), new Vector3(x - dx, y1, z - dz), new Vector3(x + dx, y1, z + dz), new Vector3(x + dx, y0, z + dz),
+                    r, Putih, 0.9f + 0.22f * (i % 2));
+            }
+        }
+
         public void Prop(in MRKwProp p, MRKwMesh kilau)
         {
             var b = new Bingkai { x = p.x, z = p.z, fx = p.fx, fz = p.fz };
@@ -296,7 +401,7 @@ namespace MidnightRush.Karawang
                 case MRJenisP.Lampu:
                 {
                     float h = p.a;
-                    Silang(p.x, p.z, -0.2f, h, 0.18f, MRAtlasP.ABU);
+                    Silinder(new Vector3(p.x, 0, p.z), -0.2f, h, 0.09f, MRAtlasP.ABU);
                     var ujung = b.P(0, h, p.v == 0 ? 1.6f : 0.3f);
                     Quad(b.P(-0.05f, h - 0.12f, 0), b.P(-0.05f, h, 0), ujung + Vector3.up * 0.05f, ujung - Vector3.up * 0.07f, MRAtlasP.ABU, Putih);
                     Silang(ujung.x, ujung.z, h - 0.25f, h, 0.5f, MRAtlasP.LAMPU, 1f);
@@ -307,7 +412,7 @@ namespace MidnightRush.Karawang
                     break;
                 }
                 case MRJenisP.Tiang:
-                    Silang(p.x, p.z, -0.2f, p.a, 0.26f, MRAtlasP.BETON);
+                    Silinder(new Vector3(p.x, 0, p.z), -0.2f, p.a, 0.14f, MRAtlasP.BETON, 10);
                     Muka(b, -0.06f, 0.06f, p.a - 0.5f, p.a - 0.4f, 0f, MRAtlasP.GELAP, Putih);
                     Datar(b, -0.8f, 0.8f, -0.06f, 0.06f, p.a - 0.35f, MRAtlasP.GELAP, Putih);
                     break;
@@ -329,17 +434,17 @@ namespace MidnightRush.Karawang
                 {
                     var r = p.v == 3 ? MRAtlasP.PISANG : MRAtlasP.POHON[p.v % 3];
                     float h = p.v == 3 ? p.a * 0.55f : p.a;
-                    Silang(p.x, p.z, -0.25f, h, h * 0.8f, r);
+                    Rimbun(p.x, p.z, -0.25f, h, h * 0.9f, r, 4, p.x * 0.37f + p.z * 0.61f);
                     break;
                 }
-                case MRJenisP.Semak: Silang(p.x, p.z, -0.25f, p.a, p.a * 1.4f, MRAtlasP.SEMAK); break;
-                case MRJenisP.Rumput: Silang(p.x, p.z, -0.2f, p.a * 0.45f, p.a * 1.5f, MRAtlasP.RUMPUT_TUFT); break;
+                case MRJenisP.Semak: Rimbun(p.x, p.z, -0.25f, p.a, p.a * 1.4f, MRAtlasP.SEMAK, 4, p.x); break;
+                case MRJenisP.Rumput: Rimbun(p.x, p.z, -0.2f, p.a * 0.6f, p.a * 1.3f, MRAtlasP.RUMPUT_TUFT, 3, p.z); break;
                 case MRJenisP.Rambu:
-                    Silang(p.x, p.z, -0.2f, p.a, 0.09f, MRAtlasP.ABU);
+                    Silinder(new Vector3(p.x, 0, p.z), -0.2f, p.a, 0.045f, MRAtlasP.ABU, 6);
                     Muka(b, -0.4f, 0.4f, p.a - 0.1f, p.a + 0.7f, 0.06f, MRAtlasP.RAMBU[p.v % 4], Putih, 1f, 0.35f);
                     break;
                 case MRJenisP.LampuMerah:
-                    Silang(p.x, p.z, -0.2f, p.a, 0.16f, MRAtlasP.GELAP);
+                    Silinder(new Vector3(p.x, 0, p.z), -0.2f, p.a, 0.08f, MRAtlasP.GELAP);
                     Muka(b, -0.25f, 0.25f, p.a, p.a + 1.25f, 0.1f, MRAtlasP.LAMPU_MERAH, Putih, 1f, 1f);
                     kilau.Halo(b.P(0, p.a + 1f, 0.15f), 0.6f, new Color32(255, 50, 30, 170));
                     break;
@@ -359,7 +464,7 @@ namespace MidnightRush.Karawang
                     float a = p.a / 2f;
                     Muka(b, -a, a, 5f, 5f + p.a * 0.62f, 0.12f, MRAtlasP.BALIHO[p.v % 4], Putih, 1f, 0.7f);
                     Muka(b, -a, a, 5f, 5f + p.a * 0.62f, 0.08f, MRAtlasP.GELAP, Putih);
-                    Silang(p.x, p.z, -0.2f, 5f, 0.45f, MRAtlasP.ABU);
+                    Silinder(new Vector3(p.x, 0, p.z), -0.2f, 5f, 0.22f, MRAtlasP.ABU, 12);
                     break;
                 }
                 case MRJenisP.Halte:
@@ -371,8 +476,8 @@ namespace MidnightRush.Karawang
                 case MRJenisP.Gerobak:
                 {
                     float a = p.a / 2f;
-                    Muka(b, -a, a, -0.1f, 1.8f, 0.4f, MRAtlasP.GEROBAK[p.v & 1], Putih, 1f, 0.45f);
-                    Muka(b, -a, a, -0.1f, 1.8f, -0.4f, MRAtlasP.GEROBAK[p.v & 1], Putih, 0.7f);
+                    for (int i = -1; i <= 1; i++)   // tiga lapis rapat: gerobak tampak bertebal
+                        Muka(b, -a, a, -0.1f, 1.8f, i * 0.09f, MRAtlasP.GEROBAK[p.v & 1], Putih, i == 0 ? 0.6f : 1f, i == 0 ? 0f : 0.35f);
                     Datar(b, -a - 0.1f, a + 0.1f, -0.5f, 0.55f, 1.85f, MRAtlasP.TENDA, Putih, 1f, 0.15f);
                     kilau.Genang(p.x, p.z, p.fx, p.fz, 3.5f, 3f, MRKwKilauUv.Bulat, new Color32(255, 200, 110, 90));
                     break;
@@ -414,18 +519,11 @@ namespace MidnightRush.Karawang
                     break;
                 }
                 case MRJenisP.Motor:
-                    Muka(b, -0.95f, 0.95f, -0.2f, 1.15f, 0f, MRAtlasP.MOTOR[p.v % 3], Putih);
+                    for (int i = -1; i <= 1; i++) Muka(b, -0.95f, 0.95f, -0.02f, 1.28f, i * 0.07f, MRAtlasP.MOTOR[p.v % 3], Putih, i == 0 ? 0.6f : 1f);
                     break;
                 case MRJenisP.Mobil:
-                {
-                    // b.fx = arah hadap mobil: sisi samping di u = +-0.9
-                    var samping = MRAtlasP.MOBIL[p.v % 3];
-                    Quad(b.P(0.9f, -0.15f, 2f), b.P(0.9f, 1.45f, 2f), b.P(0.9f, 1.45f, -2f), b.P(0.9f, -0.15f, -2f), samping, Putih);
-                    Quad(b.P(-0.9f, -0.15f, -2f), b.P(-0.9f, 1.45f, -2f), b.P(-0.9f, 1.45f, 2f), b.P(-0.9f, -0.15f, 2f), samping, Putih, 0.8f);
-                    Muka(b, -0.9f, 0.9f, -0.15f, 1.4f, 1.7f, MRAtlasP.MUKA[p.v % 3], Putih);
-                    Quad(b.P(0.9f, -0.15f, -1.7f), b.P(0.9f, 1.4f, -1.7f), b.P(-0.9f, 1.4f, -1.7f), b.P(-0.9f, -0.15f, -1.7f), MRAtlasP.MUKA[p.v % 3], Putih, 0.7f);
+                    MobilParkir(b, p.v % 3);   // b.fx = arah hadap mobil
                     break;
-                }
                 case MRJenisP.Trotoar:
                 {
                     float a = p.a / 2f;

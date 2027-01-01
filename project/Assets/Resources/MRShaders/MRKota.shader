@@ -30,6 +30,18 @@ Shader "MidnightRush/Kota"
             CBUFFER_END
             float _MRKwMalam;
 
+            // variasi luas (tambalan, lembap, debu) agar ubin foto tidak terlihat berulang
+            float MRAcak(float2 p) { return frac(sin(dot(p, float2(127.1, 311.7))) * 43758.5453); }
+            // periodik: titik nol dunia digeser kelipatan 1000 m, pola tidak boleh ikut melompat
+            float MRSel(float2 i, float periode) { return MRAcak(i - periode * floor(i / periode)); }
+            float MRDesir(float2 meter, float perKm)
+            {
+                float2 p = meter * (perKm / 1000.0);
+                float2 i = floor(p), f = frac(p);
+                f = f * f * (3.0 - 2.0 * f);
+                return lerp(lerp(MRSel(i, perKm), MRSel(i + float2(1, 0), perKm), f.x), lerp(MRSel(i + float2(0, 1), perKm), MRSel(i + float2(1, 1), perKm), f.x), f.y);
+            }
+
             struct A { float4 pos : POSITION; float2 uv : TEXCOORD0; float2 teduh : TEXCOORD1; };
             struct V { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; float teduh : TEXCOORD1; float kabut : TEXCOORD2; float3 dunia : TEXCOORD3; };
 
@@ -49,8 +61,9 @@ Shader "MidnightRush/Kota"
                 half4 t = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv);
                 clip(t.a - _Cutoff);
                 half lampu = t.a * _Emis;
-                half3 ambien = lerp(half3(1, 1, 1), half3(0.40h, 0.45h, 0.64h), _MRKwMalam);
+                half3 ambien = lerp(half3(1.1h, 1.1h, 1.1h), half3(0.86h, 0.88h, 1.02h), _MRKwMalam);
                 half3 c = t.rgb * lerp(i.teduh * 0.8h * ambien, half3(1.15h, 1.15h, 1.15h), lampu);
+                c *= 0.80h + 0.28h * MRDesir(i.dunia.xz, 90) + 0.14h * MRDesir(i.dunia.xz, 710);
                 half basah = _Basah * _MRKwMalam;
                 if (basah > 0.001h)
                 {
@@ -64,7 +77,7 @@ Shader "MidnightRush/Kota"
                     half guratan = saturate(sin(lebar * 1.7) * sin(lebar * 0.61 + 1.3) * 2.5 - 0.6);
                     half3 langit = half3(0.16h, 0.17h, 0.30h);
                     half3 neon = lerp(half3(0.55h, 0.34h, 0.12h), half3(0.14h, 0.34h, 0.55h), saturate(sin(lebar * 0.13) * 2.0 + 0.5));
-                    c += basah * f * (langit * (0.5h + genang) + neon * guratan * (0.35h + genang * 0.65h));
+                    c += basah * f * (langit * (0.5h + genang) + neon * guratan * (0.2h + genang * 0.45h));
                 }
                 return half4(MixFog(c, i.kabut), 1);
             }

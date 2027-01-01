@@ -68,6 +68,7 @@ namespace MidnightRush
             b.Pusat = pusat;
             b.Maju = maju.normalized;
             b.Samping = samping.normalized;
+            b.teksturFoto = true;   // mode Jelajah: material foto nyata
             b.BangunVisual(font);
             return b;
         }
@@ -103,6 +104,20 @@ namespace MidnightRush
         // ruang lokal: x = sepanjang jalan, y = atas, z = menjauhi jalan (z = lat)
         Transform lokal;
 
+        bool teksturFoto;
+
+        // tempel foto (bata, plester, beton, seng) di atas material PBR bawaan
+        Material Foto(Material m, string nama)
+        {
+            if (!teksturFoto) return m;
+            var t = Resources.Load<Texture2D>("Karawang/tex/" + nama);
+            if (t == null) return m;
+            m.mainTexture = t;
+            if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", Color.white);
+            if (m.HasProperty("_BumpMap")) { m.SetTexture("_BumpMap", null); m.DisableKeyword("_NORMALMAP"); }
+            return m;
+        }
+
         void BangunVisual(Font font)
         {
             lokal = new GameObject("Lokal").transform;
@@ -111,10 +126,10 @@ namespace MidnightRush
             lokal.rotation = Quaternion.LookRotation(Samping, Vector3.up);
             // Tata letak bay simetris terhadap x; hanya tiang penunjuk yang digeser ke arah datang.
 
-            var bata = Pbr(SurfaceId.FacadeBrick, new Vector2(2f, 1.5f));
-            var plester = Pbr(SurfaceId.FacadePlaster, new Vector2(2f, 1f));
-            var atap = Pbr(SurfaceId.RoofTileMetal, new Vector2(4f, 2f));
-            var beton = Pbr(SurfaceId.ConcreteSidewalk, new Vector2(4f, 2f));
+            var bata = Foto(Pbr(SurfaceId.FacadeBrick, new Vector2(2f, 1.5f)), "bengkel_bata");
+            var plester = Foto(Pbr(SurfaceId.FacadePlaster, new Vector2(2f, 1f)), "bengkel_plester");
+            var atap = Foto(Pbr(SurfaceId.RoofTileMetal, new Vector2(4f, 2f)), "bengkel_seng");
+            var beton = Foto(Pbr(SurfaceId.ConcreteSidewalk, new Vector2(4f, 2f)), "bengkel_beton");
             var baja = Pbr(SurfaceId.GuardrailSteel, new Vector2(4f, 0.3f));
             var cyan = Res.LitMat("MR_BengkelCyan", new Color(0f, 0.6f, 0.7f), emissive: new Color(0f, 2.6f, 3f));
             var magenta = Res.LitMat("MR_BengkelMagenta", new Color(0.6f, 0.05f, 0.4f), emissive: new Color(2.6f, 0.2f, 1.7f));

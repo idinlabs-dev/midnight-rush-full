@@ -126,7 +126,7 @@ namespace MidnightRush.Graphics
             if (skyShader != null)
             {
                 if (_sky == null) _sky = new Material(skyShader) { name = "MR_Sky" };
-                _sky.SetFloat("_City", p.city); _sky.SetFloat("_Ridge", p.ridgeOn); _sky.SetFloat("_Mesa", p.mesa);
+                _sky.SetFloat("_PanoOn", 0f); _sky.SetFloat("_City", p.city); _sky.SetFloat("_Ridge", p.ridgeOn); _sky.SetFloat("_Mesa", p.mesa);
                 _sky.SetFloat("_Stars", p.stars); _sky.SetFloat("_Cloud", p.clouds);
                 _sky.SetColor("_CloudColor", p.cloud); _sky.SetColor("_RidgeColor", p.ridge);
                 RenderSettings.skybox = _sky;
@@ -180,6 +180,12 @@ namespace MidnightRush.Graphics
             p.fog = C(0.115f, 0.105f, 0.20f); p.fogDensity = 0.0021f;
             p.night = 1f; p.wet = 0.8f; p.stars = 0.6f; p.clouds = 0.35f; p.ridgeOn = 0f;
             look.ApplyGlobals(p);
+            var pano = Resources.Load<Texture2D>("Karawang/tex/langit");
+            if (pano != null && RenderSettings.skybox != null)
+            {
+                RenderSettings.skybox.SetTexture("_Pano", pano);
+                RenderSettings.skybox.SetFloat("_PanoOn", 1f);
+            }
             look.ApplySun(p, true);
             look.ApplyCamera(p, false);
         }

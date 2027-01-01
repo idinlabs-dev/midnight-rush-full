@@ -1,7 +1,8 @@
 Shader "MidnightRush/V4/Sky"
 {
     Properties { _City("City", Float) = 1 _Ridge("Ridge", Float) = 0 _Mesa("Mesa", Float) = 0 _Stars("Stars", Float) = 1 _Cloud("Cloud", Float) = 0.6
-        _CloudColor("CloudColor", Color) = (0.15,0.14,0.25,1) _RidgeColor("RidgeColor", Color) = (0.05,0.08,0.1,1) }
+        _CloudColor("CloudColor", Color) = (0.15,0.14,0.25,1) _RidgeColor("RidgeColor", Color) = (0.05,0.08,0.1,1)
+        _Pano("Panorama foto", 2D) = "black" {} _PanoOn("Pakai panorama", Float) = 0 }
     SubShader
     {
         Tags { "Queue"="Background" "RenderType"="Background" "PreviewType"="Skybox" }
@@ -14,6 +15,7 @@ Shader "MidnightRush/V4/Sky"
             #pragma target 3.0
             #include "MRCommon.cginc"
             float _City, _Ridge, _Mesa, _Stars, _Cloud; float4 _CloudColor, _RidgeColor;
+            sampler2D _Pano; float _PanoOn;
             struct v2f { float4 pos : SV_POSITION; float3 dir : TEXCOORD0; };
             v2f vert(float4 v : POSITION) { v2f o; o.pos = UnityObjectToClipPos(v); o.dir = v.xyz; return o; }
 
@@ -56,6 +58,17 @@ Shader "MidnightRush/V4/Sky"
                 float y = d.y;
                 float a = atan2(d.x, d.z) / 6.2831853 + 0.5;
                 float e = y / max(length(d.xz), 0.001);
+                if (_PanoOn > 0.5)
+                {
+                    // langit foto: diulang cermin 3x keliling agar tanpa sambungan; cakrawala di v = 0.22
+                    float pu = abs(frac(a * 1.5) * 2.0 - 1.0);
+                    float pv = 0.22 + asin(clamp(y, -1.0, 1.0)) / 0.95;
+                    float3 f = tex2Dlod(_Pano, float4(pu, clamp(pv, 0.004, 0.996), 0, 0)).rgb;
+                    float3 puncak = tex2Dlod(_Pano, float4(0.5, 0.99, 0, 5)).rgb;
+                    f = lerp(f, puncak, smoothstep(0.75, 1.0, pv));
+                    if (y < 0) f = lerp(f, _MR_Fog.rgb, saturate(-y * 10));
+                    return float4(f, 1);
+                }
                 float3 c = lerp(_MR_Horizon.rgb, _MR_Zenith.rgb, pow(saturate(y * 2.2), 0.6));
                 float sd = saturate(dot(d, normalize(_MR_SunDir.xyz)));
                 c += _MR_SunColor.rgb * (pow(sd, 6) * 0.35 + pow(sd, 60) * 0.5) * (1 - _MR_Night * 0.7);
