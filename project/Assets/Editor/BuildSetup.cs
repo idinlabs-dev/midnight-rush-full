@@ -10,8 +10,8 @@ public static class BuildSetup
 
     // Versi di satu tempat. VersionCode WAJIB naik setiap rilis agar APK baru
     // bisa menimpa versi lama tanpa uninstall (0.1.0=1, 0.1.1=2, 0.2.0=3, 0.2.1=4, 0.2.2=5).
-    const string AppVersion = "0.9.5";
-    const int AppVersionCode = 38;
+    const string AppVersion = "0.9.6";
+    const int AppVersionCode = 39;
     const string PackageId = "com.idin.midnightrush";
 
     public static void SetupProject()

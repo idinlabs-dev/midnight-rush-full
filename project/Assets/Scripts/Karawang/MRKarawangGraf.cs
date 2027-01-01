@@ -95,6 +95,9 @@ namespace MidnightRush.Karawang
             return new MRProyeksi { seg = s, t = t, titik = q, jarak = Datar(p, q) };
         }
 
+        // daftar segmen pada satu sel kisi 64 m (baca saja; aman dipakai thread latar)
+        public List<int> SegmenDiSel(int i, int j) => kisi.TryGetValue(Kunci(i, j), out var l) ? l : null;
+
         // segmen di sekitar p (radius <= 64 m); boleh terulang, pemanggil hanya mencari minimum
         IEnumerable<int> Sekitar(Vector3 p, int cincin)
         {

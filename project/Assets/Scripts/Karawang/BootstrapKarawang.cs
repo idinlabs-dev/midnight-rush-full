@@ -1,6 +1,7 @@
 // =============================================================================
 //  Midnight Rush - mode JELAJAH KARAWANG (tambahan; arena balap tidak diubah).
 //  Partial Bootstrap: memakai mobil, fisika, kamera, dan garasi yang sudah ada.
+//  Jelajah bebas: tidak ada dinding tepi jalan; yang menahan hanya benda terlihat.
 //  Tanpa polisi/bounty/Heat/safe house (dibuang total lokal, MRGerbangC.Aktif=false).
 //  Data peta: (c) OpenStreetMap contributors, ODbL.
 // =============================================================================
@@ -31,6 +32,12 @@ namespace MidnightRush
         int kwSegPemain = -1, kwBengkelIdx = -1;
         float kwHitung, kwPetunjukSisa;
         bool kwPetaBesar, kwSentuhDinding;
+        MRKarawangRinci kwRinci;
+        MRKwMedan kwMedan;
+        string kwJalanKecil;
+        MRPermukaan kwPermukaan;
+        bool kwFisikaDisimpan;
+        float kwGripAsli, kwTraksiAsli, kwRemAsli, kwLajuAsli, kwHambatAsli;
 
         readonly List<MRKarawangMobil> kwTraffic = new List<MRKarawangMobil>();
         readonly List<CarRig> kwTrafficRig = new List<CarRig>();
@@ -131,6 +138,8 @@ namespace MidnightRush
             SiapkanMobilPemain(0);
             AturStatMobil();
             autoplay = false;
+            try { KwSiapkanBebas(); }
+            catch (Exception e) { Debug.LogError("[MR_KARAWANG] " + e); AkhiriKarawang(); return; }
             KwTaruhPemain(new Vector3(s.x, 0f, s.z), Mathf.Atan2(s.tx, s.tz) * Mathf.Rad2Deg);
             player.NitroMeter = 0.65f; player.DriftScore = 0; player.DriftChain = 0;
             raceTime = 0; phase = RacePhase.Racing; paused = false; Time.timeScale = 1f;
@@ -165,6 +174,7 @@ namespace MidnightRush
             player.HeadingDeg = heading;
             kwDunia.Asal = kwAsal;
             kwDunia.Perbarui(global, 16);   // muat penuh sekali agar tidak jatuh ke ruang kosong
+            if (kwRinci != null) { kwRinci.Asal = kwAsal; kwRinci.Perbarui(global, true); }
             playerRig.transform.position = player.Pos;
             playerRig.transform.rotation = Quaternion.Euler(0, heading, 0);
             skidL.Clear(); skidR.Clear();
@@ -178,6 +188,7 @@ namespace MidnightRush
             foreach (var r in kwTrafficRig) if (r != null) Destroy(r.gameObject);
             kwTrafficRig.Clear(); kwTraffic.Clear();
             if (kwDunia != null) kwDunia.Bersihkan();
+            KwAkhiriBebas();
             if (kwRoot != null) Destroy(kwRoot.gameObject);
             kwRoot = null; kwDunia = null; bengkel = null; kwBeacon = null; kwBengkelIdx = -1;
             if (kwPetaMini != null) Destroy(kwPetaMini.gameObject);
@@ -209,8 +220,8 @@ namespace MidnightRush
         {
             if (!diKarawang) return;
             if (kwRoot != null) kwRoot.gameObject.SetActive(s == Screen.Balap);
-            // preset 4 lokal = siang cerah Cikampek (preset 1 lokal malam neon arena lama)
-            if (s == Screen.Balap) { MidnightRush.Graphics.DayLookFix.EnterTerbuka(4); cam.farClipPlane = 1100f; }
+            // suasana malam kota hidup (lampu toko, jendela, jalan basah)
+            if (s == Screen.Balap) { MidnightRush.Graphics.DayLookFix.EnterKarawangMalam(); cam.farClipPlane = 1100f; }
         }
 
         void KwPasangBanner()
@@ -237,7 +248,7 @@ namespace MidnightRush
                 float tinggi = player.Pos.y;
                 player.Step(input, langkah);
                 player.Pos.y = tinggi;   // CarPhysics memaksa y = 0; tinggi flyover ditentukan jalan
-                KwTabrakTepi(input, langkah);
+                KwGerakBebas(input, langkah);
             }
             if (player.NitroActive && !wasNitro) MRAudioPack.NitroIgnite();
             raceTime += dt;
@@ -245,6 +256,7 @@ namespace MidnightRush
             KwGeserAsal();
             Vector3 g = KwGlobal(player.Pos);
             kwDunia.Perbarui(g, 1);
+            kwRinci.Perbarui(g);
             KwTickTraffic(dt);
             if (!diKarawang) return;
             KwTickMisi(dt);               // pesan bengkel menimpa pesan misi
@@ -266,68 +278,98 @@ namespace MidnightRush
             var d = new Vector3(Mathf.Round(player.Pos.x / 1000f) * 1000f, 0f, Mathf.Round(player.Pos.z / 1000f) * 1000f);
             kwAsal += d;
             kwDunia.Asal = kwAsal;
+            if (kwRinci != null) kwRinci.Asal = kwAsal;
             player.Pos -= d;
             foreach (Transform t in kwRoot) t.position -= d;
-            if (bengkel != null) { Destroy(bengkel.gameObject); bengkel = null; kwBengkelIdx = -1; }
+            if (bengkel != null) { Destroy(bengkel.gameObject); bengkel = null; kwBengkelIdx = -1; kwMedan.tambahan.Clear(); }
             skidL.Clear(); skidR.Clear();
         }
 
-        void KwTabrakTepi(CarInput input, float dt)
+        // ================= Jelajah bebas =================
+        void KwSiapkanBebas()
         {
+            var s = kwTitik.start;
+            var lingkar = new List<Vector3>();   // (x, radius, z): area tanpa bangunan
+            foreach (var b in kwTitik.bengkel) lingkar.Add(new Vector3(b.x + b.sx * 13f, 17f, b.z + b.sz * 13f));
+            lingkar.Add(new Vector3(s.x - s.tz * (s.lebar / 2f + 7f), 8f, s.z + s.tx * (s.lebar / 2f + 7f)));
+            var khas = new MRKwLandmark[kwTitik.tempat.Length];
+            for (int i = 0; i < khas.Length; i++) khas[i] = new MRKwLandmark { label = kwTitik.tempat[i].label, x = kwTitik.tempat[i].x, z = kwTitik.tempat[i].z };
+
+            kwRinci = kwRoot.gameObject.AddComponent<MRKarawangRinci>();
+            kwRinci.Siapkan(kwGraf, new MRKwPengecualian { lingkar = lingkar.ToArray() }, khas);
+            kwRinci.Asal = kwAsal;
+            var bt = kwTitik.batas;   // satu-satunya batas: tepi peta kota
+            kwMedan = new MRKwMedan { graf = kwGraf, tata = kwRinci.Tata, minX = bt.minX - 200f, maxX = bt.maxX + 200f, minZ = bt.minZ - 200f, maxZ = bt.maxZ + 200f };
+
+            kwGripAsli = player.PermukaanGrip; kwTraksiAsli = player.TraksiMul; kwRemAsli = player.RemMul;
+            kwLajuAsli = player.LajuMul; kwHambatAsli = player.Hambatan;
+            kwFisikaDisimpan = true;
+            kwPermukaan = MRPermukaan.Aspal; kwJalanKecil = null; kwSegPemain = -1;
+            Shader.SetGlobalFloat("_MRKwMalam", 1f);
+        }
+
+        void KwAkhiriBebas()
+        {
+            if (kwRinci != null) kwRinci.Bersihkan();
+            kwRinci = null; kwMedan = null;
+            Shader.SetGlobalFloat("_MRKwMalam", 0f);
+            if (!kwFisikaDisimpan) return;
+            kwFisikaDisimpan = false;
+            player.PermukaanGrip = kwGripAsli; player.TraksiMul = kwTraksiAsli; player.RemMul = kwRemAsli;
+            player.LajuMul = kwLajuAsli; player.Hambatan = kwHambatAsli;
+        }
+
+        // dinding bengkel drive-in mengikuti bentuk visualnya (MRBengkel.BangunVisual), bukan garis tak terlihat
+        void KwDindingBengkel()
+        {
+            kwMedan.tambahan.Clear();
+            var t = kwTitik.bengkel[kwBengkelIdx];
+            void Dinding(float ds, float lat, float hw, float hd)
+            {
+                var p = KwGlobal(bengkel.Titik(ds, lat));
+                kwMedan.tambahan.Add(new MRKwKotak(p.x, p.z, t.sx, t.sz, hw, hd, 5f));
+            }
+            Dinding(0f, 15.5f, 3.6f, 0.2f);
+            foreach (float sisi in new[] { -1f, 1f }) { Dinding(sisi * 3.4f, 12.25f, 0.2f, 3.25f); Dinding(sisi * 5.6f, 10.6f, 2f, 1.6f); }
+        }
+
+        void KwGerakBebas(CarInput input, float dt)
+        {
+            Vector3 g = KwGlobal(player.Pos), v = player.Vel;
+            var h = kwMedan.Gerak(ref g, ref v, player.Forward, dt);
+            player.Pos = g - kwAsal;
+            player.Vel = v;
+            kwSegPemain = h.segUtama;
+            kwPermukaan = h.permukaan;
+            if (h.segUtama < 0) kwJalanKecil = h.jalanKecil;
+
+            // tanah / rumput / air lebih licin dari aspal; transisi dibuat halus
+            MRKwMedan.Koefisien(h.permukaan, out float grip, out float traksi, out float rem, out float laju, out float hambat);
+            float k = 1f - Mathf.Exp(-8f * dt);
+            player.PermukaanGrip = Mathf.Lerp(player.PermukaanGrip, kwGripAsli * grip, k);
+            player.TraksiMul = Mathf.Lerp(player.TraksiMul, kwTraksiAsli * traksi, k);
+            player.RemMul = Mathf.Lerp(player.RemMul, kwRemAsli * rem, k);
+            player.LajuMul = Mathf.Lerp(player.LajuMul, kwLajuAsli * laju, k);
+            player.Hambatan = Mathf.Lerp(player.Hambatan, kwHambatAsli + hambat, k);
+
             if (bengkel != null)
             {
                 bengkel.Lokal(player.Pos, out float ds, out float lat);
-                float ds0 = ds, lat0 = lat;
-                float batasJalan = kwTitik.bengkel[kwBengkelIdx].lebar * 0.5f - 1f;
-                if (lat < 20f && Mathf.Abs(ds) < 20f && bengkel.Logika.Batasi(ref ds, ref lat, batasJalan))
-                {
-                    if (ds != ds0 || lat != lat0)
-                    {
-                        var baru = bengkel.Titik(ds, lat); baru.y = player.Pos.y;
-                        var n = baru - player.Pos; n.y = 0f;
-                        if (n.sqrMagnitude > 1e-6f)
-                        {
-                            n.Normalize();
-                            float masuk = Vector3.Dot(player.Vel, -n);
-                            if (masuk > 0f) player.Vel += n * masuk;
-                        }
-                        player.Pos = baru;
-                    }
-                    if (bengkel.Logika.DiDalam && input.Throttle < 0.1f && input.Brake < 0.1f) player.Vel *= Mathf.Exp(-2.5f * dt);
-                    return;
-                }
+                if (Mathf.Abs(ds) < 3.2f && lat > 9f && lat < 15.5f && input.Throttle < 0.1f && input.Brake < 0.1f)
+                    player.Vel *= Mathf.Exp(-2.5f * dt);
             }
+            if (h.tepiPeta) KwPesan("Tepi peta kota Karawang", 1.5f);
 
-            Vector3 g = KwGlobal(player.Pos);
-            bool kena = kwGraf.Tahan(ref g, 1.05f, out var keluar, out var jalan);
-            player.Pos = g - kwAsal;
-            kwSegPemain = jalan.seg;
-            if (!kena) { kwSentuhDinding = false; return; }
-
-            float benturan = Vector3.Dot(player.Vel, keluar);
-            Vector3 tangen = kwGraf.V[kwGraf.B[jalan.seg]] - kwGraf.V[kwGraf.A[jalan.seg]];
-            tangen.y = 0f; tangen.Normalize();
-            if (Vector3.Dot(player.Forward, tangen) < 0f) tangen = -tangen;
-            if (Vector3.Dot(player.Forward, keluar) > -0.02f)
-            {
-                var mau = (tangen - keluar * 0.06f).normalized;
-                player.HeadingDeg = Mathf.MoveTowardsAngle(player.HeadingDeg, Mathf.Atan2(mau.x, mau.z) * Mathf.Rad2Deg, 220f * dt);
-            }
-            if (benturan > 0f)
-            {
-                player.Vel -= keluar * benturan;
-                if (player.SpeedForward > -0.5f && player.Vel.sqrMagnitude > 0.01f) player.Vel = player.Forward * player.Vel.magnitude;
-            }
-            if (!kwSentuhDinding && benturan > 2.2f)
+            if (h.benturan <= 0f) { kwSentuhDinding = false; return; }
+            if (!kwSentuhDinding && h.benturan > 2.2f)
             {
                 // tanpa kerusakan mobil: hanya suara, percikan, dan guncangan
-                if (playerRig.Fx != null) playerRig.Fx.Sparks(player.Pos + keluar + Vector3.up * 0.45f, -keluar, Mathf.Clamp01(benturan / 14f));
-                MRAudioPack.Crash(Mathf.Clamp01(benturan / 14f));
-                shake = Mathf.Min(0.5f, benturan * 0.03f);
-                player.Vel *= 1f - Mathf.Min(0.25f, benturan * 0.01f);
+                if (playerRig.Fx != null) playerRig.Fx.Sparks(player.Pos - h.normal + Vector3.up * 0.45f, h.normal, Mathf.Clamp01(h.benturan / 14f));
+                MRAudioPack.Crash(Mathf.Clamp01(h.benturan / 14f));
+                shake = Mathf.Min(0.5f, h.benturan * 0.03f);
+                player.Vel *= 1f - Mathf.Min(0.25f, h.benturan * 0.01f);
                 player.DriftChain = 0f;
             }
-            else player.Vel *= 1f - 0.08f * dt;
             kwSentuhDinding = true;
         }
 
@@ -335,7 +377,7 @@ namespace MidnightRush
         {
             playerRig.transform.position = player.Pos;
             playerRig.transform.rotation = Quaternion.Euler(0, player.HeadingDeg, 0);
-            playerRig.Dust01 = 0f;
+            playerRig.Dust01 = kwPermukaan == MRPermukaan.Aspal ? 0f : Mathf.Clamp01(player.Vel.magnitude / 20f);
             playerRig.Animate(player.SpeedForward, player.SteerVisual, player.Drifting, player.NitroActive, dt, Time.time, player.Vel);
             playerRig.SetBrake(lastBrake);
             if (player.Drifting && player.SpeedForward > 12f)
@@ -427,7 +469,7 @@ namespace MidnightRush
         {
             Vector3 g = KwGlobal(player.Pos);
             if (bengkel != null && Vector2.Distance(new Vector2(g.x, g.z), new Vector2(kwTitik.bengkel[kwBengkelIdx].x, kwTitik.bengkel[kwBengkelIdx].z)) > 450f)
-            { Destroy(bengkel.gameObject); bengkel = null; kwBengkelIdx = -1; }
+            { Destroy(bengkel.gameObject); bengkel = null; kwBengkelIdx = -1; kwMedan.tambahan.Clear(); }
             if (bengkel == null)
             {
                 for (int i = 0; i < kwTitik.bengkel.Length; i++)
@@ -436,6 +478,7 @@ namespace MidnightRush
                     if ((b.x - g.x) * (b.x - g.x) + (b.z - g.z) * (b.z - g.z) > 350f * 350f) continue;
                     bengkel = MRBengkel.BangunDi(kwRoot, KwLokal(b.x, b.z), new Vector3(b.tx, 0f, b.tz), new Vector3(b.sx, 0f, b.sz), font);
                     kwBengkelIdx = i;
+                    KwDindingBengkel();
                     break;
                 }
                 if (bengkel == null) return;
@@ -655,11 +698,14 @@ namespace MidnightRush
             if (kwPetunjukSisa > 0f) { kwPetunjukSisa -= dt; if (kwPetunjukSisa <= 0f) kwPetunjuk.text = ""; }
             Vector3 g = KwGlobal(player.Pos);
             kwHitung -= dt;
-            if (kwHitung <= 0f && kwSegPemain >= 0)
+            if (kwHitung <= 0f)
             {
                 kwHitung = 0.4f;
-                string jalan = kwGraf.Nama[kwGraf.NamaIdx[kwSegPemain]];
-                kwJudul.text = "JELAJAH KARAWANG • " + (jalan.Length > 0 ? jalan : "Jalan lingkungan");
+                string jalan = kwSegPemain >= 0 ? kwGraf.Nama[kwGraf.NamaIdx[kwSegPemain]] : kwJalanKecil;
+                if (string.IsNullOrEmpty(jalan))
+                    jalan = kwPermukaan == MRPermukaan.Aspal ? "Jalan lingkungan" : kwPermukaan == MRPermukaan.Tanah ? "Halaman / tanah"
+                        : kwPermukaan == MRPermukaan.Rumput ? "Lapangan / sawah" : "Air";
+                kwJudul.text = "JELAJAH KARAWANG • " + jalan;
             }
 
             // minimap bergeser: jendela KwJendelaPeta meter berpusat di pemain (utara di atas)

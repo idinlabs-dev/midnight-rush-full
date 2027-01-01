@@ -35,16 +35,15 @@ namespace MidnightRush.Karawang
             bahan = new Material[NamaTekstur.Length];
             for (int i = 0; i < bahan.Length; i++)
             {
+                if (i >= 4 && i <= 6) continue;   // kota/papan/pohon lama: diganti MRKarawangRinci
                 var m = new Material(shader) { name = "MRKw_" + NamaTekstur[i] };
                 m.mainTexture = Resources.Load<Texture2D>("Karawang/tex/" + NamaTekstur[i]);
-                if (NamaTekstur[i] == "pohon") { m.SetFloat("_Cutoff", 0.5f); m.SetFloat("_Cull", (float)CullMode.Off); }
-                if (NamaTekstur[i] == "kota" || NamaTekstur[i] == "papan") m.SetFloat("_Emis", 1f);
-                if (NamaTekstur[i] == "papan" || NamaTekstur[i] == "trotoar") m.SetFloat("_Cull", (float)CullMode.Off);
+                if (NamaTekstur[i] == "trotoar") m.SetFloat("_Cull", (float)CullMode.Off);
+                if (i <= 2) m.SetFloat("_Basah", 1f);            // aspal basah
+                if (i == 3) m.SetFloat("_Basah", 0.35f);
                 bahan[i] = m;
             }
-            var dinding = new Material(shader) { name = "MRKw_siluet" };
-            dinding.mainTexture = bahan[4].mainTexture;
-            bahanSiluet = new[] { bahan[2], dinding, dinding };
+            bahanSiluet = new[] { bahan[2], bahan[2], bahan[2] };   // siluet berisi pita jalan saja
 
             var ta = Resources.Load<TextAsset>("Karawang/siluet");
             dataSiluet = ta.bytes;
@@ -196,8 +195,7 @@ namespace MidnightRush.Karawang
             aktif.Clear(); siluet.Clear(); kosong.Clear();
             if (bahan == null) return;
             var tekstur = new List<Texture>();
-            foreach (var m in bahan) { tekstur.Add(m.mainTexture); Destroy(m); }
-            Destroy(bahanSiluet[1]);
+            foreach (var m in bahan) if (m != null) { tekstur.Add(m.mainTexture); Destroy(m); }
             foreach (var t in tekstur) if (t != null) Resources.UnloadAsset(t);
             bahan = null;
         }

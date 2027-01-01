@@ -155,6 +155,22 @@ namespace MidnightRush.Graphics
             look.ApplyCamera(p, false);
         }
 
+        // Jelajah Karawang: malam kota (langit gelap berpendar, jalan basah, kabut tipis)
+        public static void EnterKarawangMalam()
+        {
+            if (Disabled) return;
+            var look = Ensure();
+            _race = true; _arena = 1; _track = null;
+            var p = Preset(1);
+            p.zenith = C(0.015f, 0.022f, 0.07f); p.horizon = C(0.20f, 0.13f, 0.27f);
+            p.amb = C(0.40f, 0.44f, 0.66f); p.ambGround = C(0.20f, 0.15f, 0.20f);
+            p.fog = C(0.115f, 0.105f, 0.20f); p.fogDensity = 0.0021f;
+            p.night = 1f; p.wet = 0.8f; p.stars = 0.6f; p.clouds = 0.35f; p.ridgeOn = 0f;
+            look.ApplyGlobals(p);
+            look.ApplySun(p, true);
+            look.ApplyCamera(p, false);
+        }
+
         public static void EnterShowroom()
         {
             if (Disabled) return;
