@@ -1,0 +1,23 @@
+name: Ekstrak foto sementara
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  ekstrak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ekstrak dan bersihkan
+        run: |
+          set -euo pipefail
+          ls -lh _incoming-foto
+          for z in _incoming-foto/sinkron-jelajah-foto-bagian01.zip _incoming-foto/sinkron-jelajah-foto-bagian02.zip _incoming-foto/sinkron-jelajah-foto-bagian03.zip; do echo "== $z"; unzip -o -q "$z" -d .; done
+          rm -rf _incoming-foto
+          rm -f .github/workflows/ekstrak-foto-sementara.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then echo "Tidak ada perubahan"; exit 1; fi
+          git commit -m "Ekstrak 3 zip foto ke root, hapus _incoming-foto dan workflow sementara"
+          git push origin HEAD:main
