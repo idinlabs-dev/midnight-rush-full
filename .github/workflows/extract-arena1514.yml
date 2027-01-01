@@ -1,0 +1,24 @@
+name: extract-arena1514
+on:
+  push:
+    paths:
+      - '.github/workflows/extract-arena1514.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ekstrak zip ke root dan bersihkan
+        run: |
+          set -euo pipefail
+          test -f "_incoming-arena1514/sinkron-arena-raja-bagian01.zip"
+          unzip -o "_incoming-arena1514/sinkron-arena-raja-bagian01.zip" -d .
+          rm -rf "_incoming-arena1514"
+          rm -f ".github/workflows/extract-arena1514.yml"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Ekstrak sinkron-arena-raja-bagian01.zip ke root dan hapus _incoming-arena1514"
+          git push
