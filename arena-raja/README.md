@@ -14,3 +14,9 @@ Data jalan nyata OpenStreetMap (© OpenStreetMap contributors, ODbL).
 4. Raja #12 Bimo — IKN Nusantara, Kalimantan Timur
    - Titik: -0.9730669, 116.7087104, OSM node 9442672492
    - Data: `osm-raw-ikn.json`, 1.435 way jalan, bbox -1.02,116.65 sampai -0.92,116.77
+5. Raja #11 Rian — Jalan Braga sampai Alun-alun Kota Bandung
+   - Titik: -6.9168925, 107.6091723, OSM way 955508063
+   - Data: `osm-raw-braga.json`, bbox -6.93,107.595 sampai -6.905,107.62
+6. Raja #10 Putri — Pantai Losari, Makassar
+   - Titik: -5.1438827, 119.4069797, OSM way 174056508
+   - Data: `osm-raw-losari.json`, bbox -5.16,119.39 sampai -5.12,119.43
