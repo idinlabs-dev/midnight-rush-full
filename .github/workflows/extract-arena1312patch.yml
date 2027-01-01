@@ -1,0 +1,25 @@
+name: extract-arena1312patch-temp
+on:
+  push:
+    paths:
+      - ".github/workflows/extract-arena1312patch.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ekstrak zip ke root, hapus incoming dan workflow sementara
+        run: |
+          set -euo pipefail
+          ls -lh "_incoming-arena1312patch/sinkron-arena-raja-1312-bagian01.zip"
+          unzip -o "_incoming-arena1312patch/sinkron-arena-raja-1312-bagian01.zip" -d . -x ".git/*"
+          rm -rf "_incoming-arena1312patch" ".github/workflows/extract-arena1312patch.yml"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Ekstrak sinkron-arena-raja-1312-bagian01.zip ke root (timpa), hapus _incoming-arena1312patch + workflow sementara"
+          git push
