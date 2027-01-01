@@ -1,5 +1,5 @@
 // =============================================================================
-//  Data Raja #1 Mr. Idin THE DRAGON, terkuat level dewa, pertama diduel.
+//  Data Raja #1 Mr. Idin THE DRAGON, terkuat level dewa, terakhir diduel (15 -> 1).
 //  Data: Resources/GerbangC/rivals.json.
 //
 //  Alur duel (BootstrapGerbangC.MulaiDuelRaja) memakai StartRace() yang sama:
@@ -72,7 +72,10 @@ namespace MidnightRush
         {
             if (RajaIdin == null) MuatData();
             var d = GameSave.Data;
-            alasan = d.wins >= RajaIdin.reqWins ? "" : $"Kurang {RajaIdin.reqWins - d.wins} kemenangan balap";
+            // urutan duel 15 -> 1: Raja #1 hanya terbuka sesudah Raja #2 tumbang
+            alasan = MRProgresKarier.Terkalahkan(2) ? "" : "Kalahkan Raja #2 dulu";
+            if (d.wins < RajaIdin.reqWins)
+                alasan += (alasan.Length > 0 ? "\n" : "") + $"Kurang {RajaIdin.reqWins - d.wins} kemenangan balap";
             return alasan.Length == 0;
         }
 

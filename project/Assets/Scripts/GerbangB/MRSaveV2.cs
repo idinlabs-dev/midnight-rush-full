@@ -43,7 +43,7 @@ namespace MidnightRush
 
         // ---- v3 (Gerbang C) ----
         public bool[] rajaTerkalahkan;   // indeks = rank - 1 (Raja #1 Mr. Idin -> 0)
-        // Mr. Idin The Dragon, Raja #1 terkuat pertama diduel. Field terpisah
+        // Mr. Idin The Dragon, Raja #1 terkuat terakhir diduel (15 -> 1). Field terpisah
         // pembuka Dragon March.
         public bool idinTerkalahkan;
 
@@ -92,7 +92,7 @@ namespace MidnightRush
 
     public class MRSaveStore
     {
-        public const int Versi = 8;
+        public const int Versi = 9;
         public const int JumlahRaja = 15;
         public static int JumlahMobil => Bootstrap.CarNames.Length;
         public const int JumlahArena = 6;   // Cikampek(4) + Bukit Halimun(5); slot lama dipertahankan
@@ -180,6 +180,25 @@ namespace MidnightRush
             if (d.version < 6) MRSaveV6.Migrasi(d);
             if (d.version < 7) MRSaveV7.Migrasi(d);
             if (d.version < 8) MigrasiV7(d);
+            if (d.version < 9) MigrasiV8(d);
+        }
+
+        // v8 -> v9: urutan duel Blacklist dibetulkan jadi 15,14,...,2,1
+        // (Mr. Idin #1 terkuat terakhir). Identitas/nomor raja TIDAK berubah,
+        // jadi progres per rank, rematch, mobil raja terbuka, koin, upgrade,
+        // dan cat tetap persis. Save lama yang sudah mengalahkan raja mana
+        // pun (termasuk #1 di urutan lama) tidak dirampas: tanda itu tetap,
+        // rantai 15 -> 1 tetap bisa diselesaikan tanpa soft-lock.
+        // Hanya menyelaraskan dua tanda Mr. Idin supaya selalu sama.
+        void MigrasiV8(SaveData d)
+        {
+            if (d.rajaTerkalahkan != null && d.rajaTerkalahkan.Length == JumlahRaja)
+            {
+                bool idin = d.idinTerkalahkan || d.rajaTerkalahkan[0];
+                d.idinTerkalahkan = idin;
+                d.rajaTerkalahkan[0] = idin;
+            }
+            d.version = 9;
         }
 
         // v7 -> v8: penomoran Blacklist dibetulkan. Identitas raja tetap:

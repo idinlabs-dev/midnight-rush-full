@@ -1,10 +1,10 @@
 // =============================================================================
 //  Blacklist: sambungan performa Raja / lawan ke game, kesiapan mobil pemain.
 //  Patch Blacklist Idin 1 Jan 2027 digabung manual ke kondisi lokal:
-//  - Mr. Idin THE DRAGON = Raja #1 terkuat level dewa dan PERTAMA diduel,
-//    pembuka Dragon March. Tabel rasio menang tidak digeser: #15 Raka 91%
-//    turun berurutan sampai #1 Mr. Idin 1%. Sesudah #1 kalah, #2..#15
-//    terbuka berurutan.
+//  - Urutan duel persis 15,14,13,...,2,1. Mr. Idin THE DRAGON = Raja #1
+//    terkuat level dewa dan TERAKHIR diduel, pembuka Dragon March.
+//    Tabel rasio menang tidak digeser: #15 Raka 91% turun berurutan
+//    sampai #1 Mr. Idin 1%.
 //  - Performa mobil Raja dihitung dari sistem kelas lokal (MRKelasMobil,
 //    16 mobil aktif), bukan CarStats lama, supaya stok->maksimum per mobil
 //    konsisten dengan Garasi/Showroom/fisika pemain.
@@ -84,8 +84,8 @@ namespace MidnightRush
 
     public static class MRSpekMobil
     {
-        // Raja #1 terkuat yang pertama diduel; mengalahkan dia membuka Dragon March.
-        public const int RankPembuka = MRRajaIdin.Rank;   // 1
+        // Raja #1 terkuat yang terakhir diduel; mengalahkan dia membuka Dragon March.
+        public const int RankTerakhir = MRRajaIdin.Rank;   // 1
 
         // mobil Raja: stat kelas + tingkat upgrade di data rival (0 Stok..3 Balap)
         public static MRProfilBalap Raja(MRRajaData r, int car)
@@ -152,8 +152,8 @@ namespace MidnightRush
             float kmh = MRKelasMobil.TopNyataMs(p.MaxSpeed, p.Accel) * 3.6f;
             var raja = Raja(r, carRaja);
             string teks = $"Rasio menang pemain {r.rasioMenang}% • Mobil Raja {raja.jelajah * raja.tempo * 3.6f:0} km/j • mobilmu {kmh:0} km/j • saran {r.kmhSaran}+\n";
-            if (r.rank == RankPembuka)
-                return teks + "<color=#FF7A6B>RAJA #1 TERKUAT LEVEL DEWA — kalahkan dia, DRAGON MARCH jadi milikmu.</color>";
+            if (r.rank == RankTerakhir)
+                return teks + "<color=#FF7A6B>RAJA #1 TERKUAT LEVEL DEWA — lawan terakhir, kalahkan dia DRAGON MARCH jadi milikmu.</color>";
             if (kmh >= r.kmhSaran - 3) return teks + "<color=#7CFF9A>SIAP DUEL — tinggal skill.</color>";
             if (kmh >= r.kmhSaran * 0.93f) return teks + "<color=#FFD54F>PAS-PASAN — upgrade mesin/turbo biar aman.</color>";
             return teks + "<color=#FF7A6B>BELUM SANGGUP — upgrade mobilmu dulu!</color>";

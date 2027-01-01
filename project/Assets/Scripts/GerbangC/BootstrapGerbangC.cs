@@ -111,7 +111,7 @@ namespace MidnightRush
             LanjutJelajah();
         }
 
-        // ================= Duel Raja #1..#15 =================
+        // ================= Duel Raja #15..#1 =================
         void MulaiDuelRaja(int rank)
         {
             var target = MRRajaPenuh.Untuk(rank);

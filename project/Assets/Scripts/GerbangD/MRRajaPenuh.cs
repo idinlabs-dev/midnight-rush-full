@@ -1,5 +1,5 @@
-// Blacklist: 15 Raja #1 -> #15 sesuai urutan duel. Mr. Idin #1 terkuat
-// level dewa pertama diduel; tabel rasio menang #15 91% .. #1 1% tidak digeser.
+// Blacklist: urutan duel persis 15,14,13,...,2,1. Mr. Idin #1 terkuat
+// level dewa TERAKHIR diduel; tabel rasio menang #15 91% .. #1 1% tidak digeser.
 // Data: Resources/GerbangD/rivals-penuh.json. Logika murni (diuji di tests/).
 using System;
 using UnityEngine;
@@ -9,7 +9,7 @@ namespace MidnightRush
     public static class MRRajaPenuh
     {
         public const int Jumlah = 15;
-        public static MRRajaData[] Semua { get; private set; }   // urut rank 1..15 (urutan duel)
+        public static MRRajaData[] Semua { get; private set; }   // indeks rank-1; urutan duel 15 -> 1
 
         // Tabel patch Blacklist persis, indeks rank-1: #1 Mr. Idin 1% .. #15 Raka 91%.
         static readonly int[] RasioMenangTabel = { 1, 5, 9, 15, 21, 30, 36, 43, 51, 55, 63, 71, 78, 84, 91 };
@@ -47,9 +47,10 @@ namespace MidnightRush
                 r.reqBounty = 0;   // bounty dibuang: syarat raja hanya urutan + kemenangan
                 urut[r.rank - 1] = r;
             }
-            for (int i = 1; i < Jumlah; i++)
-                if (urut[i].reqWins < urut[i - 1].reqWins)
-                    throw new InvalidOperationException("rivals-penuh: syarat harus naik bertahap, rank " + urut[i].rank);
+            // syarat menang tidak boleh turun sepanjang urutan duel 15 -> 1
+            for (int rank = Jumlah - 1; rank >= 1; rank--)
+                if (urut[rank - 1].reqWins < urut[rank].reqWins)
+                    throw new InvalidOperationException("rivals-penuh: syarat harus naik bertahap, rank " + rank);
             Semua = urut;
         }
 
@@ -66,8 +67,9 @@ namespace MidnightRush
         {
             var d = GameSave.Data;
             alasan = "";
-            if (r.rank > 1 && !MRProgresKarier.Terkalahkan(r.rank - 1))
-                alasan = $"Kalahkan Raja #{r.rank - 1} dulu";
+            // urutan duel 15 -> 1: rank r terbuka sesudah rank r+1 tumbang
+            if (r.rank < Jumlah && !MRProgresKarier.Terkalahkan(r.rank + 1))
+                alasan = $"Kalahkan Raja #{r.rank + 1} dulu";
             if (d.wins < r.reqWins)
                 alasan += (alasan.Length > 0 ? "\n" : "") + $"Kurang {r.reqWins - d.wins} kemenangan balap";
             return alasan.Length == 0;
@@ -80,12 +82,13 @@ namespace MidnightRush
             return r != null && SyaratTerpenuhi(r, out _) ? MRStatusRaja.Terbuka : MRStatusRaja.Terkunci;
         }
 
-        // §8 pengungkapan bertahap: yang sudah kalah, target sekarang, dan satu berikutnya
+        // §8 pengungkapan bertahap: yang sudah kalah, target sekarang (15 -> 1),
+        // dan satu berikutnya dalam urutan duel (rank target - 1)
         public static bool Terungkap(int rank)
         {
             if (MRProgresKarier.Terkalahkan(rank)) return true;
             int berikut = MRKarierLanjut.RankBerikutnya();
-            return berikut == 0 || rank <= berikut + 1;
+            return berikut == 0 || rank >= berikut - 1;
         }
 
         // skill persis tabel: 1.110 (#1 Mr. Idin terkuat) turun sampai 1.040 (#15 Raka)

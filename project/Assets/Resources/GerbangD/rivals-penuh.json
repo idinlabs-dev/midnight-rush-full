@@ -1,5 +1,5 @@
 {
- "_catatan": "Urutan Blacklist persis tabel rasio menang patch: #15 Raka 91%, #14 Dimas 84%, #13 Sinta 78%, #12 Bimo 71%, #11 Rian 63%, #10 Putri 55%, #9 Galih 51%, #8 Nadia 43%, #7 Fajar 36%, #6 Kirana 30%, #5 Yoga 21%, #4 Laras 15%, #3 Dewa 9%, #2 Rara 5%, #1 Mr. Idin THE DRAGON 1% terkuat level dewa dan pertama diduel. Sesudah #1 kalah, #2 sampai #15 terbuka berurutan. Mobil tiap raja tidak bisa dibeli dan terbuka permanen sesudah rajanya kalah. Arena Cikampek saja (4). Rasio adalah target tabel simulasi patch, belum dites HP.",
+ "_catatan": "Urutan Blacklist persis tabel rasio menang patch: #15 Raka 91%, #14 Dimas 84%, #13 Sinta 78%, #12 Bimo 71%, #11 Rian 63%, #10 Putri 55%, #9 Galih 51%, #8 Nadia 43%, #7 Fajar 36%, #6 Kirana 30%, #5 Yoga 21%, #4 Laras 15%, #3 Dewa 9%, #2 Rara 5%, #1 Mr. Idin THE DRAGON 1% terkuat level dewa dan terakhir diduel. Urutan duel 15,14,13,12,11,10,9,8,7,6,5,4,3,2,1. Mobil tiap raja tidak bisa dibeli dan terbuka permanen sesudah rajanya kalah. Arena Cikampek saja (4). Rasio adalah target tabel simulasi patch, belum dites HP.",
  "rivals": [
   {
    "rank": 1,
@@ -13,7 +13,7 @@
    "rewardCoins": 200000,
    "gaya": "dewa",
    "dialog": "Naga tidak menunggu. Menangkan, dan March jadi milikmu.",
-   "keahlian": "Raja #1 terkuat level dewa: pertama diduel, kalahkan dia DRAGON MARCH terbuka permanen",
+   "keahlian": "Raja #1 terkuat level dewa: lawan terakhir, kalahkan dia DRAGON MARCH terbuka permanen",
    "lvMesin": 3,
    "lvBan": 3,
    "lvRem": 3,

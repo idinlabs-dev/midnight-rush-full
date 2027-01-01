@@ -1,6 +1,6 @@
 // =============================================================================
 //  Dragon March (indeks katalog 42) terkunci sampai Raja #1 terkuat
-//  Mr. Idin THE DRAGON dikalahkan. Dia pertama diduel di Blacklist.
+//  Mr. Idin THE DRAGON dikalahkan. Dia terakhir diduel di Blacklist (15 -> 1).
 // =============================================================================
 namespace MidnightRush
 {

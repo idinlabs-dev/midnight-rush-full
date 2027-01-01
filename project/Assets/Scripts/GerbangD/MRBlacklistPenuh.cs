@@ -74,7 +74,7 @@ namespace MidnightRush
 
             for (int i = 0; i < MRRajaPenuh.Jumlah; i++)
             {
-                int rank = i + 1;
+                int rank = MRRajaPenuh.Jumlah - i;   // papan urut duel: #15 di atas .. #1 di bawah
                 var k = b.kartu[i] = new Kartu();
                 var rt = Kotak(b.isi, "Raja" + rank, 0f, 1f, 1f, 1f);
                 float atas = i * (TinggiKartu + Jarak);
@@ -128,7 +128,7 @@ namespace MidnightRush
             for (int i = 0; i < kartu.Length; i++)
             {
                 var k = kartu[i];
-                var r = MRRajaPenuh.Semua[i];
+                var r = MRRajaPenuh.Semua[MRRajaPenuh.Jumlah - 1 - i];   // kartu i = rank 15-i
                 var st = MRRajaPenuh.Status(r.rank);
                 bool tampak = MRRajaPenuh.Terungkap(r.rank);
                 if (st == MRStatusRaja.Terkalahkan) tumbang++;
@@ -177,9 +177,9 @@ namespace MidnightRush
             ringkas.text = tumbang == MRRajaPenuh.Jumlah ? "SEMUA RAJA TUMBANG — KAMU RAJA TENGAH MALAM!"
                 : $"{tumbang}/15 Raja tumbang";
 
-            // gulung otomatis ke target berikutnya
+            // gulung otomatis ke target berikutnya (posisi kartu rank r = 15-r)
             int berikut = MRKarierLanjut.RankBerikutnya();
-            float y = berikut == 0 ? 0f : (berikut - 1) * (TinggiKartu + Jarak);
+            float y = (berikut == 0 ? MRRajaPenuh.Jumlah - 1 : MRRajaPenuh.Jumlah - berikut) * (TinggiKartu + Jarak);
             isi.anchoredPosition = new Vector2(0f, Mathf.Max(0f, y - (TinggiKartu + Jarak)));
         }
     }

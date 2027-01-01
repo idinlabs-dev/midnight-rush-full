@@ -1,5 +1,5 @@
 // =============================================================================
-//  Raja #1 terkuat level dewa: MR. IDIN THE DRAGON, pertama diduel,
+//  Raja #1 terkuat level dewa: MR. IDIN THE DRAGON, terakhir diduel (15 -> 1),
 //  rasio menang pemain 1% (tabel Blacklist), pembuka DRAGON MARCH.
 //  Laju bos memakai Dragon March upgrade maksimum, bukan mengikuti pemain.
 //  ANGKA AWAL, belum dituning di HP.

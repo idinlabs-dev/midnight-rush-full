@@ -22,10 +22,10 @@ namespace MidnightRush
             return false;
         }
 
-        // target duel berikutnya #1 -> #15; 0 = semua tumbang
+        // target duel berikutnya 15 -> 1; 0 = semua tumbang
         public static int RankBerikutnya()
         {
-            for (int rank = 1; rank <= 15; rank++)
+            for (int rank = 15; rank >= 1; rank--)
                 if (!MRProgresKarier.Terkalahkan(rank)) return rank;
             return 0;
         }
