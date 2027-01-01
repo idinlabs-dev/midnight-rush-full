@@ -1,0 +1,43 @@
+name: bersih-temp
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bersih:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hapus file lama sesuai daftar
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          total=$(grep -cve '^\s*$' DAFTAR-HAPUS-20270101.txt)
+          echo "Total path di daftar: $total"
+          count=0
+          missing=0
+          while IFS= read -r p || [ -n "$p" ]; do
+            p=$(printf '%s' "$p" | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
+            [ -z "$p" ] && continue
+            case "$p" in /*|../*|*/../*|*/..|..) echo "TOLAK path berbahaya: $p"; exit 1;; esac
+            if [ -e "$p" ] || [ -L "$p" ]; then
+              git rm -r --quiet --ignore-unmatch -- "$p" || rm -rf -- "$p"
+              count=$((count+1))
+            else
+              echo "Tidak ditemukan: $p"
+              missing=$((missing+1))
+            fi
+          done < DAFTAR-HAPUS-20270101.txt
+          echo "Terhapus dari daftar: $count, tidak ditemukan: $missing"
+          git rm --quiet --ignore-unmatch -- .github/workflows/bersih-temp.yml
+          git add -A
+          echo "Perubahan yang akan di-commit:"
+          git status --short | head -n 500
+          echo "Jumlah file berubah: $(git diff --cached --name-only | wc -l)"
+          if git diff --cached --quiet; then echo "Tidak ada perubahan"; exit 0; fi
+          git commit -m "Bersih 2027-01-01: hapus 361 file lama sesuai DAFTAR-HAPUS-20270101"
+          git push
